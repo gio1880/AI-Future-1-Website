@@ -9,4 +9,4 @@ __pycache__/
 .claude/worktrees/
 
 # Room-scan photos show faces; keep new ones out of this public repo
-guided_room_scan/*_20260606_*.jpg
+guided_room_scan/
