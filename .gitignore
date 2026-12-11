@@ -7,3 +7,6 @@
 .venv/
 __pycache__/
 .claude/worktrees/
+
+# Room-scan photos show faces; keep them out of this public repo
+guided_room_scan/
