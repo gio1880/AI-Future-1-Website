@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Future Coaches Hub - FLL Curriculum Timeline</title>
+  <style>
+    :root{
+      --bg:#f7f3ea;
+      --ink:#101827;
+      --muted:#5b6472;
+      --panel:#ffffff;
+      --line:#d9decb;
+      --blue:#073e77;
+      --gold:#fece00;
+      --green:#4f8f62;
+      --coral:#c6533f;
+      --purple:#6554a6;
+      --shadow:0 14px 34px rgba(16,24,39,.10);
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--ink);
+      background:var(--bg);
+    }
+
+    a{ color:inherit; }
+    .wrap{ width:min(1180px, calc(100% - 36px)); margin:0 auto; }
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:10;
+      background:rgba(247,243,234,.92);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--line);
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:14px 0;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:11px;
+      text-decoration:none;
+      min-width:220px;
+    }
+
+    .mark{
+      width:38px;
+      height:38px;
+      border-radius:8px;
+      background:linear-gradient(135deg,var(--blue) 0 48%,var(--gold) 48% 72%,var(--green) 72%);
+      box-shadow:0 8px 20px rgba(7,62,119,.18);
+    }
+
+    .brand strong{ display:block; font-size:14px; }
+    .brand span{ display:block; color:var(--muted); font-size:12px; margin-top:2px; }
+
+    .navlinks{
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+
+    .navlinks a{
+      text-decoration:none;
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:8px;
+      padding:9px 11px;
+      font-size:13px;
+      font-weight:700;
+    }
+
+    main{ padding:34px 0 54px; }
+
+    .intro{
+      display:grid;
+      grid-template-columns:minmax(0,1fr) 300px;
+      gap:18px;
+      align-items:stretch;
+      margin-bottom:18px;
+    }
+
+    .panel{
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:8px;
+      box-shadow:var(--shadow);
+    }
+
+    .hero{
+      padding:26px;
+      display:grid;
+      align-content:end;
+      min-height:230px;
+      background:
+        linear-gradient(115deg, rgba(7,62,119,.93), rgba(16,24,39,.76)),
+        url("Mission Pictures/fll unearthed map.png");
+      background-size:cover;
+      background-position:center;
+      color:#fff;
+      overflow:hidden;
+    }
+
+    h1{
+      margin:0;
+      font-size:clamp(28px, 5vw, 54px);
+      line-height:1;
+      letter-spacing:0;
+      max-width:850px;
+    }
+
+    .hero p{
+      margin:14px 0 0;
+      max-width:72ch;
+      line-height:1.55;
+      color:rgba(255,255,255,.88);
+      font-size:16px;
+    }
+
+    .summary{
+      padding:18px;
+      display:grid;
+      gap:12px;
+      align-content:start;
+    }
+
+    .metric{
+      border:1px solid var(--line);
+      border-radius:8px;
+      padding:12px;
+      background:#fbfcf7;
+    }
+
+    .metric b{ display:block; font-size:26px; color:var(--blue); line-height:1; }
+    .metric span{ display:block; color:var(--muted); font-size:13px; margin-top:5px; line-height:1.35; }
+
+    .toolbar{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px;
+      margin-bottom:18px;
+    }
+
+    .legend{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      padding:8px 10px;
+      border-radius:8px;
+      background:#fff;
+      border:1px solid var(--line);
+      color:var(--muted);
+      font-size:13px;
+      font-weight:700;
+    }
+
+    .dot{ width:10px; height:10px; border-radius:50%; background:var(--blue); }
+    .dot.robot-game{ background:var(--blue); }
+    .dot.robot-design{ background:var(--green); }
+    .dot.innovation{ background:var(--coral); }
+    .dot.core-values{ background:var(--gold); }
+    .dot.judging{ background:var(--purple); }
+
+    .print{
+      border:0;
+      border-radius:8px;
+      background:var(--blue);
+      color:#fff;
+      font-weight:800;
+      padding:10px 13px;
+      cursor:pointer;
+    }
+
+    .timeline{
+      display:grid;
+      gap:14px;
+    }
+
+    .week{
+      display:grid;
+      grid-template-columns:126px minmax(0,1fr);
+      overflow:hidden;
+    }
+
+    .week-head{
+      padding:16px;
+      color:#fff;
+      background:var(--blue);
+      display:grid;
+      align-content:center;
+      gap:6px;
+    }
+
+    .week-head b{ font-size:20px; line-height:1; }
+    .week-head span{ font-size:12px; color:rgba(255,255,255,.78); line-height:1.3; }
+
+    .assignments{
+      display:grid;
+      grid-template-columns:repeat(5,minmax(0,1fr));
+      border-left:1px solid var(--line);
+    }
+
+    .area{
+      min-height:178px;
+      padding:13px;
+      border-left:1px solid var(--line);
+      display:grid;
+      grid-template-rows:auto 1fr;
+      gap:10px;
+    }
+
+    .area:first-child{ border-left:0; }
+    .area h2{
+      margin:0;
+      display:flex;
+      align-items:center;
+      gap:7px;
+      font-size:13px;
+      line-height:1.2;
+    }
+
+    .area ul{
+      margin:0;
+      padding-left:18px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.42;
+    }
+
+    .area li{ margin-bottom:7px; }
+    .area li:last-child{ margin-bottom:0; }
+
+    .deliverable{
+      margin-top:6px;
+      padding:8px;
+      border-radius:8px;
+      background:#f4f7ec;
+      color:#283321;
+      font-size:12px;
+      font-weight:700;
+      line-height:1.35;
+    }
+
+    .areas-overview{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns:repeat(5,minmax(0,1fr));
+      gap:12px;
+    }
+
+    .area-card{
+      padding:14px;
+      min-height:150px;
+    }
+
+    .area-card h2{
+      margin:0 0 8px;
+      font-size:15px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .area-card p{
+      margin:0;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.45;
+    }
+
+    footer{
+      padding:24px 0 38px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.5;
+    }
+
+    @media (max-width:1040px){
+      .intro{ grid-template-columns:1fr; }
+      .assignments{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .area{ border-top:1px solid var(--line); }
+      .area:nth-child(1), .area:nth-child(2){ border-top:0; }
+      .areas-overview{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+
+    @media (max-width:700px){
+      .nav{ align-items:flex-start; flex-direction:column; }
+      .week{ grid-template-columns:1fr; }
+      .assignments{ grid-template-columns:1fr; border-left:0; }
+      .area{ border-left:0; border-top:1px solid var(--line); }
+      .area:first-child{ border-top:0; }
+      .areas-overview{ grid-template-columns:1fr; }
+      .hero{ min-height:310px; padding:20px; }
+    }
+
+    @media print{
+      body{ background:#fff; }
+      header,.toolbar .print{ display:none; }
+      main{ padding:0; }
+      .wrap{ width:100%; }
+      .panel{ box-shadow:none; break-inside:avoid; }
+      .hero{ color:var(--ink); background:#fff; min-height:auto; }
+      .hero p{ color:var(--muted); }
+      .week{ break-inside:avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="Back to AI Future homepage">
+        <span class="mark" aria-hidden="true"></span>
+        <span>
+          <strong>AI Future Coaches Hub</strong>
+          <span>FLL curriculum timeline</span>
+        </span>
+      </a>
+      <nav class="navlinks" aria-label="Site links">
+        <a href="index.html">Home</a>
+        <a href="newrobot.html">Robot</a>
+        <a href="Rover Iterations/updatedinnovation.html">Innovation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="panel hero">
+        <div>
+          <h1 id="page-title">Curriculum Timeline Overview</h1>
+          <p>Coach-facing view of the FLL season plan, showing weekly assignments across the robot game, robot design, innovation project, core values, and judging preparation.</p>
+        </div>
+      </div>
+
+      <aside class="panel summary" aria-label="Timeline summary">
+        <div class="metric">
+          <b>12</b>
+          <span>week season arc from kickoff through tournament reflection</span>
+        </div>
+        <div class="metric">
+          <b>5</b>
+          <span>FLL work areas tracked side by side</span>
+        </div>
+        <div class="metric">
+          <b>60</b>
+          <span>assignment checkpoints coaches can review or adapt</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="panel toolbar" aria-label="Timeline legend">
+      <div class="legend">
+        <span class="chip"><span class="dot robot-game"></span>Robot Game</span>
+        <span class="chip"><span class="dot robot-design"></span>Robot Design</span>
+        <span class="chip"><span class="dot innovation"></span>Innovation Project</span>
+        <span class="chip"><span class="dot core-values"></span>Core Values</span>
+        <span class="chip"><span class="dot judging"></span>Judging</span>
+      </div>
+      <button class="print" type="button" onclick="window.print()">Print Timeline</button>
+    </section>
+
+    <section class="timeline" aria-label="Weekly curriculum timeline">
+      <article class="panel week">
+        <div class="week-head">
+          <b>Week 1</b>
+          <span>Kickoff and challenge read-through</span>
+        </div>
+        <div class="assignments">
+          <div class="area">
+            <h2><span class="dot robot-game"></span>Robot Game</h2>
+            <ul><li>Read the mission rules and mark high-interest missions.</li><li>Build or inspect the official mission models.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot robot-design"></span>Robot Design</h2>
+            <ul><li>Inventory SPIKE Prime parts, batteries, wheels, and sensors.</li><li>Sketch two possible drivetrain layouts.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot innovation"></span>Innovation Project</h2>
+            <ul><li>Discuss the season theme and list real-world problems.</li><li>Choose three research questions.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot core-values"></span>Core Values</h2>
+            <ul><li>Set team norms for meetings, roles, and decision making.</li><li>Create a team strengths chart.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot judging"></span>Judging</h2>
+            <ul><li>Start the season notebook.</li><li>Save photos from the first build and brainstorming session.</li></ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel week">
+        <div class="week-head">
+          <b>Week 2</b>
+          <span>Research and base robot</span>
+        </div>
+        <div class="assignments">
+          <div class="area">
+            <h2><span class="dot robot-game"></span>Robot Game</h2>
+            <ul><li>Group missions by table area and likely route.</li><li>Pick the first two missions to prototype.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot robot-design"></span>Robot Design</h2>
+            <ul><li>Build a reliable base robot.</li><li>Run straight-line, turn, and attachment clearance tests.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot innovation"></span>Innovation Project</h2>
+            <ul><li>Research the chosen problem with at least three sources.</li><li>Identify who is affected and why it matters.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot core-values"></span>Core Values</h2>
+            <ul><li>Rotate builder, programmer, researcher, and documenter roles.</li><li>Practice giving useful feedback.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot judging"></span>Judging</h2>
+            <ul><li>Add early design choices to the notebook.</li><li>Record one challenge and one improvement.</li></ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel week">
+        <div class="week-head">
+          <b>Week 3</b>
+          <span>First prototypes</span>
+        </div>
+        <div class="assignments">
+          <div class="area">
+            <h2><span class="dot robot-game"></span>Robot Game</h2>
+            <ul><li>Create Run A route draft.</li><li>Measure success rate over five trials.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot robot-design"></span>Robot Design</h2>
+            <ul><li>Design the first attachment for Run A.</li><li>Label what changed between versions.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot innovation"></span>Innovation Project</h2>
+            <ul><li>Brainstorm solution ideas and rank by impact and feasibility.</li><li>Pick one concept to prototype.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot core-values"></span>Core Values</h2>
+            <ul><li>Run a short inclusion check: who has not had hands-on time?</li><li>Adjust roles for balance.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot judging"></span>Judging</h2>
+            <ul><li>Capture photos of failed prototypes.</li><li>Write one sentence explaining each iteration.</li></ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel week">
+        <div class="week-head">
+          <b>Week 4</b>
+          <span>Iteration cycle one</span>
+        </div>
+        <div class="assignments">
+          <div class="area">
+            <h2><span class="dot robot-game"></span>Robot Game</h2>
+            <ul><li>Improve Run A consistency.</li><li>Begin Run B planning with mission order and reset steps.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot robot-design"></span>Robot Design</h2>
+            <ul><li>Test gear, lever, or frame changes.</li><li>Document why the best version is more reliable.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot innovation"></span>Innovation Project</h2>
+            <ul><li>Build a physical, digital, or diagram prototype.</li><li>Prepare questions for an expert or user interview.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot core-values"></span>Core Values</h2>
+            <ul><li>Practice Coopertition by sharing one useful discovery.</li><li>Reflect on how the team handled disagreements.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot judging"></span>Judging</h2>
+            <ul><li>Create the first robot design explanation slide or board section.</li><li>Add data from robot trials.</li></ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel week">
+        <div class="week-head">
+          <b>Week 5</b>
+          <span>Programming reliability</span>
+        </div>
+        <div class="assignments">
+          <div class="area">
+            <h2><span class="dot robot-game"></span>Robot Game</h2>
+            <ul><li>Code Run B and test launch alignment.</li><li>Create a reset checklist for drivers.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot robot-design"></span>Robot Design</h2>
+            <ul><li>Add gyro, sensor, or motor-control notes to code comments.</li><li>Compare attachment speed versus accuracy.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot innovation"></span>Innovation Project</h2>
+            <ul><li>Contact one expert, mentor, or target user.</li><li>Update the prototype based on feedback.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot core-values"></span>Core Values</h2>
+            <ul><li>Assign peer mentors for coding, building, and research.</li><li>Celebrate one teammate's contribution.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot judging"></span>Judging</h2>
+            <ul><li>Draft 60-second summaries for robot and innovation work.</li><li>Choose which evidence photos to keep.</li></ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel week">
+        <div class="week-head">
+          <b>Week 6</b>
+          <span>Midseason review</span>
+        </div>
+        <div class="assignments">
+          <div class="area">
+            <h2><span class="dot robot-game"></span>Robot Game</h2>
+            <ul><li>Run a 2.5-minute practice match.</li><li>Set target, stretch, and backup scoring plans.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot robot-design"></span>Robot Design</h2>
+            <ul><li>Review robot strengths and weak points.</li><li>Pick the next reliability fix.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot innovation"></span>Innovation Project</h2>
+            <ul><li>Explain the problem, users, solution, and improvement path.</li><li>Identify missing research or evidence.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot core-values"></span>Core Values</h2>
+            <ul><li>Hold a team retrospective using start, stop, continue.</li><li>Update meeting roles if needed.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot judging"></span>Judging</h2>
+            <ul><li>Run a mock judging Q&A.</li><li>List questions the team struggled to answer.</li></ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel week">
+        <div class="week-head">
+          <b>Week 7</b>
+          <span>Second routes and user feedback</span>
+        </div>
+        <div class="assignments">
+          <div class="area">
+            <h2><span class="dot robot-game"></span>Robot Game</h2>
+            <ul><li>Build Run C and choose a backup mission.</li><li>Track points scored, penalties, and failure causes.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot robot-design"></span>Robot Design</h2>
+            <ul><li>Simplify one attachment or reduce part count.</li><li>Improve cable and hub access for fast resets.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot innovation"></span>Innovation Project</h2>
+            <ul><li>Share the solution with a user or expert.</li><li>Record their feedback and next changes.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot core-values"></span>Core Values</h2>
+            <ul><li>Practice explaining how team members helped each other learn.</li><li>Add examples of discovery and innovation.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot judging"></span>Judging</h2>
+            <ul><li>Build a one-page evidence map for judges.</li><li>Connect each claim to a photo, test, or quote.</li></ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel week">
+        <div class="week-head">
+          <b>Week 8</b>
+          <span>Integration and presentation draft</span>
+        </div>
+        <div class="assignments">
+          <div class="area">
+            <h2><span class="dot robot-game"></span>Robot Game</h2>
+            <ul><li>Combine runs into a full match sequence.</li><li>Practice launch, retrieval, and attachment swaps.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot robot-design"></span>Robot Design</h2>
+            <ul><li>Prepare a robot walkthrough: drivetrain, attachments, code, strategy.</li><li>Choose final robot improvements.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot innovation"></span>Innovation Project</h2>
+            <ul><li>Create the first presentation draft.</li><li>Show how feedback changed the solution.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot core-values"></span>Core Values</h2>
+            <ul><li>Practice speaking so every student has a visible role.</li><li>Identify one core values story per student.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot judging"></span>Judging</h2>
+            <ul><li>Run a 5-minute presentation draft.</li><li>Time each section and trim repeated ideas.</li></ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel week">
+        <div class="week-head">
+          <b>Week 9</b>
+          <span>Polish and evidence</span>
+        </div>
+        <div class="assignments">
+          <div class="area">
+            <h2><span class="dot robot-game"></span>Robot Game</h2>
+            <ul><li>Run timed matches and log average score.</li><li>Decide when to use backup routes.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot robot-design"></span>Robot Design</h2>
+            <ul><li>Finalize attachments for competition packing.</li><li>Make a quick repair and spare parts list.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot innovation"></span>Innovation Project</h2>
+            <ul><li>Polish prototype visuals, diagrams, or demo script.</li><li>Confirm impact, originality, and sharing evidence.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot core-values"></span>Core Values</h2>
+            <ul><li>Review gracious professionalism examples from the season.</li><li>Practice concise answers with specific evidence.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot judging"></span>Judging</h2>
+            <ul><li>Update slides, boards, or notebooks.</li><li>Prepare judge-friendly handouts if allowed.</li></ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel week">
+        <div class="week-head">
+          <b>Week 10</b>
+          <span>Mock tournament</span>
+        </div>
+        <div class="assignments">
+          <div class="area">
+            <h2><span class="dot robot-game"></span>Robot Game</h2>
+            <ul><li>Run three official-style matches.</li><li>Score, reset, and debrief like tournament day.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot robot-design"></span>Robot Design</h2>
+            <ul><li>Have students explain design choices without coach prompts.</li><li>Fix one remaining high-impact issue.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot innovation"></span>Innovation Project</h2>
+            <ul><li>Present to a guest audience.</li><li>Collect feedback and choose final edits.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot core-values"></span>Core Values</h2>
+            <ul><li>Practice calm recovery after mistakes.</li><li>Assign tournament-day support roles.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot judging"></span>Judging</h2>
+            <ul><li>Complete full mock judging with Q&A.</li><li>Mark weak answers for targeted practice.</li></ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel week">
+        <div class="week-head">
+          <b>Week 11</b>
+          <span>Final readiness</span>
+        </div>
+        <div class="assignments">
+          <div class="area">
+            <h2><span class="dot robot-game"></span>Robot Game</h2>
+            <ul><li>Lock competition run order.</li><li>Practice consistent setup, launch, and recovery language.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot robot-design"></span>Robot Design</h2>
+            <ul><li>Photograph final robot and attachments.</li><li>Pack batteries, charger, cables, parts, and tools.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot innovation"></span>Innovation Project</h2>
+            <ul><li>Finish final script and demo materials.</li><li>Practice answering impact and improvement questions.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot core-values"></span>Core Values</h2>
+            <ul><li>Review team goals and gratitude notes.</li><li>Practice introducing every teammate confidently.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot judging"></span>Judging</h2>
+            <ul><li>Run final presentation under time.</li><li>Check that evidence is easy to find.</li></ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel week">
+        <div class="week-head">
+          <b>Week 12</b>
+          <span>Tournament and reflection</span>
+        </div>
+        <div class="assignments">
+          <div class="area">
+            <h2><span class="dot robot-game"></span>Robot Game</h2>
+            <ul><li>Record official scores and what affected performance.</li><li>Save notes for next season's strategy.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot robot-design"></span>Robot Design</h2>
+            <ul><li>Document final robot strengths and limitations.</li><li>List design ideas to try next.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot innovation"></span>Innovation Project</h2>
+            <ul><li>Reflect on feedback from judges and visitors.</li><li>Decide whether to continue the solution after the season.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot core-values"></span>Core Values</h2>
+            <ul><li>Celebrate each teammate's growth.</li><li>Write thank-you notes to mentors and supporters.</li></ul>
+          </div>
+          <div class="area">
+            <h2><span class="dot judging"></span>Judging</h2>
+            <ul><li>Archive presentation materials, photos, and notebooks.</li><li>Hold a final season debrief.</li></ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="areas-overview" aria-label="FLL area coaching notes">
+      <article class="panel area-card">
+        <h2><span class="dot robot-game"></span>Robot Game</h2>
+        <p>Track mission strategy, route order, launch setup, match score, penalties, and consistency across repeated trials.</p>
+      </article>
+      <article class="panel area-card">
+        <h2><span class="dot robot-design"></span>Robot Design</h2>
+        <p>Capture the design process: problem, prototype, test data, iteration, final choice, and the tradeoffs students can explain.</p>
+      </article>
+      <article class="panel area-card">
+        <h2><span class="dot innovation"></span>Innovation Project</h2>
+        <p>Make the problem, affected users, research, expert feedback, prototype, sharing, and improvement path visible.</p>
+      </article>
+      <article class="panel area-card">
+        <h2><span class="dot core-values"></span>Core Values</h2>
+        <p>Look for evidence of discovery, innovation, impact, inclusion, teamwork, and fun during normal meeting work.</p>
+      </article>
+      <article class="panel area-card">
+        <h2><span class="dot judging"></span>Judging</h2>
+        <p>Build judge readiness gradually with notebooks, photos, short explanations, timed presentations, and authentic Q&A practice.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    Coaches can adapt week numbers, assignments, and deliverables as the season calendar changes.
+  </footer>
+</body>
+</html>
