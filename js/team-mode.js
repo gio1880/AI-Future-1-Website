@@ -15,8 +15,9 @@
 */
 (function () {
 	var KEY = "af1-team-mode";
-	var SLIDES = "bioglow-judging.html";
 	var script = document.currentScript;
+	/* data-present="page.html" picks which slides the button opens (default: the Innovation talk). */
+	var SLIDES = (script && script.getAttribute("data-present")) || "bioglow-judging.html";
 
 	function save(on) {
 		try {
