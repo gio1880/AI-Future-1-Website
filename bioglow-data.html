@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Our robot data, under the microscope · AI Future 1</title>
+	<meta name="description" content="Every robot run and arm move AI Future 1 saved this season, drawn as algae cells and diatoms. Turn on the light to see which ones missed." />
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content="AI Future 1 · FLL Team #65773" />
+	<meta property="og:title" content="Our robot data, under the microscope" />
+	<meta property="og:description" content="Every robot run we saved, drawn as algae cells. Turn on the light to find the problems." />
+	<meta property="og:url" content="https://aifuture1.org/bioglow-data.html" />
+	<meta property="og:image" content="https://aifuture1.org/img/bioglow/run-data-poster.jpg" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<link rel="icon" href="img/favicon.png" type="image/png" />
+	<link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+	<style>
+		body{ font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial; margin:0; background:#04202e; color:#eaf6f4; }
+		.wrap{ max-width:1240px; margin:0 auto; padding:28px 16px 60px; }
+		a{ color:#ffd447; }
+		h1{ font-size:clamp(30px,5vw,58px); line-height:1.08; margin:14px 0 10px; }
+		h2{ font-size:clamp(22px,3vw,32px); margin:38px 0 6px; }
+		p{ line-height:1.55; margin:0 0 12px; max-width:68ch; color:#cfe5e4; }
+		.bar{ position:sticky; top:0; z-index:3; background:#04202ef2; padding:12px 0; display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; }
+		button{ font:inherit; font-weight:700; border:0; border-radius:10px; padding:11px 18px; background:#fece00; color:#072b55; cursor:pointer; }
+		button:focus-visible, a:focus-visible{ outline:3px solid #fff; outline-offset:2px; }
+		.legend{ display:flex; flex-wrap:wrap; gap:6px 16px; font-size:14px; }
+		.legend span{ display:inline-flex; align-items:center; gap:6px; }
+		.legend svg{ width:22px; height:22px; }
+		#chains svg, .shells svg{ display:block; width:100%; height:auto; }
+		.shells{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+		.c{ cursor:pointer; } .c:hover .b, .c.on .b{ stroke:#fff; stroke-width:4; }
+		#tip{ position:fixed; z-index:5; pointer-events:none; background:#fff; color:#0b1220; border-radius:10px; padding:8px 12px; font-size:14px; line-height:1.4; max-width:260px; box-shadow:0 6px 24px #0008; display:none; }
+		table{ border-collapse:collapse; width:100%; max-width:760px; font-size:14px; } th,td{ text-align:right; padding:6px 8px; border-bottom:1px solid #ffffff22; } th:first-child,td:first-child{ text-align:left; }
+		.tw{ overflow-x:auto; } summary{ cursor:pointer; font-weight:700; margin:16px 0; }
+		footer{ margin-top:40px; font-size:13px; color:#a9cdd0; }
+		@media (max-width:700px){ .shells{ grid-template-columns:1fr; } }
+		@media (prefers-reduced-motion:reduce){ .rc *{ transition:none !important; } }
+	</style>
+</head>
+<body>
+	<div class="wrap">
+		<a href="bioglow-robot.html">← Robot Design</a>
+		<main>
+			<h1>Our robot data, under the microscope</h1>
+			<p>We saved <b id="nRuns"></b> robot runs and <b id="nArms"></b> arm moves. We drew them as algae, the living thing our Innovation Project is about. Our buoy shines a light on water to find harmful algae. Our run tracker shines a light on our runs to find problems.</p>
+			<div class="bar"><button type="button" id="light" aria-pressed="false">Turn on the light</button><div class="legend" id="legend"></div></div>
+
+			<h2>Our runs: chains of blue-green algae</h2>
+			<p>One cell is one run. One chain is one practice day. Tap a cell to see its worst drive or turn. The big numbered cells are things we changed.</p>
+			<div id="chains"></div>
+			<ol id="changes" style="line-height:1.6">
+				<li><b>Arms wait until they stop swinging.</b> Before this, the next move started too early.</li>
+				<li><b>A little extra push when speeding up.</b> Turns missed by about 2° on Nov 14, and under 1° on Dec 5.</li>
+				<li><b>We tune arms with our Arm Lab.</b> We move the arm by hand and it saves the spot.</li>
+				<li><b>A new left arm for Run B.</b> On Dec 19 one turn kept stopping short, so that is the next thing to fix.</li>
+			</ol>
+
+			<h2>Our arm moves: diatoms</h2>
+			<p>Diatoms are algae with a glass shell. One rib is one arm move, going clockwise by day. A full rib landed on target. A shorter rib missed by more, so a crack in the shell means the arm got stuck or missed its spot.</p>
+			<div class="shells" id="shells"></div>
+
+			<h2>How we picked the colors</h2>
+			<p>They match our buoy’s warning light, and use the limits from our run tracker. A run gets the color of its worst drive or turn. Green: it faces within 1° of where it should, and drives within 3 mm. Yellow: within 2.5° and 8 mm. Red: more than that. For arms, green is within 2°, yellow is within 5°, and red is more than that or a jam. Clear cells had no drive or turn to score.</p>
+			<details><summary>See the numbers as a table</summary><div class="tw" id="table"></div></details>
+			<p><a href="files/run-data-poster.pdf">Open the poster (PDF, 48 × 36 in)</a></p>
+		</main>
+		<footer>AI Future 1 · FLL Team #65773 · <a href="index.html">Home</a> · <a href="bioglow-innovation.html">SpectraFloat</a><br/>Built by the team with help from Claude.</footer>
+	</div>
+	<div id="tip" role="status"></div>
+	<script src="js/run-cells.js"></script>
+	<script src="js/run-cells-data.js"></script>
+	<script>
+	(function () {
+		var D = window.RUN_DATA, C = window.RunCells, $ = function (i) { return document.getElementById(i); };
+		var st = document.createElement("style"); st.textContent = C.css; document.head.appendChild(st);
+		$("nRuns").textContent = D.runs.length;
+		$("nArms").textContent = (D.arms.left_arm.length + D.arms.right_arm.length).toLocaleString("en-US");
+		$("legend").innerHTML = C.grade.map(function (g, i) { return '<span><svg class="rc" viewBox="0 0 40 40">' + C.cell(20, 20, 13, i) + "</svg>" + g + " (" + D.runs.filter(function (r) { return r[2] === i; }).length + ")</span>"; }).join("");
+		var CH = { "2026-10-28": 1, "2026-12-05": 2, "2026-12-06": 3, "2026-12-19": 4 }, lit = false, small = null;
+		function svg(w, h, label, body) { return '<svg class="rc' + (lit ? "" : " off") + '" viewBox="0 0 ' + w + " " + Math.ceil(h) + '" role="img" aria-label="' + label + '">' + body + "</svg>"; }
+		function draw() {
+			var s = innerWidth < 700; if (s === small) return; small = s;
+			var c = C.chains(D.runs, s ? { width: 760, left: 150, pitch: 36, dayGap: 130, foldGap: 74, wave: 8, waveLen: 420, label: 36, changes: CH }
+				: { width: 2900, left: 250, pitch: 33.5, dayGap: 150, foldGap: 110, wave: 24, waveLen: 640, label: 46, changes: CH });
+			$("chains").innerHTML = svg(s ? 760 : 2900, c.height, D.runs.length + " robot runs drawn as cells, one chain for each practice day", c.svg);
+			$("shells").innerHTML = ["left_arm", "right_arm"].map(function (a) {
+				var t = a.replace("_", " ") + " moves";
+				return svg(1300, 1160, D.arms[a].length + " " + t + " drawn as ribs in a round shell", C.shell(D.arms[a], { cx: 650, cy: 580, r: 460, inner: 155, label: 42, title: t, minLabel: 60 }));
+			}).join("");
+		}
+		function light(on) {
+			lit = on; $("light").textContent = on ? "Turn off the light" : "Turn on the light"; $("light").setAttribute("aria-pressed", on);
+			document.querySelectorAll("#chains .rc, #shells .rc").forEach(function (e) { e.classList.toggle("off", !on); });
+		}
+		draw(); addEventListener("resize", draw);
+		$("light").addEventListener("click", function () { clearTimeout(auto); light(!lit); });
+		var auto = setTimeout(function () { light(true); }, matchMedia("(prefers-reduced-motion:reduce)").matches ? 0 : 1500);
+
+		var tip = $("tip"), on = null;
+		function show(e) {
+			var c = e.target.closest && e.target.closest("#chains .c");
+			if (on) on.classList.remove("on");
+			if (!c) { tip.style.display = "none"; on = null; return; }
+			var r = D.runs[+c.getAttribute("data-i")]; on = c; c.classList.add("on");
+			tip.textContent = ""; var b = document.createElement("b"); b.textContent = C.day(r[0]) + " · " + r[1]; tip.appendChild(b);
+			tip.appendChild(document.createElement("br")); tip.appendChild(document.createTextNode(C.grade[r[2]] + (r[3] ? ". Worst: " + r[3] : "")));
+			tip.style.display = "block";
+			tip.style.left = Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 14)) + "px";
+			tip.style.top = Math.max(8, e.clientY - tip.offsetHeight - 14) + "px";
+		}
+		document.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") show(e); });
+		document.addEventListener("click", show);
+
+		var days = []; D.runs.forEach(function (r) { if (days.indexOf(r[0]) < 0) days.push(r[0]); });
+		function n(l, d, k, i) { return l.filter(function (r) { return r[0] === d && (k == null || r[i] === k); }).length; }
+		$("table").innerHTML = "<table><tr><th>Day</th><th>Runs</th><th>On target</th><th>A little off</th><th>Big miss</th><th>Clear</th><th>Left arm: big misses</th><th>Right arm: big misses</th></tr>" + days.map(function (d) {
+			var A = D.arms; function am(l) { var t = n(l, d); return t ? n(l, d, 2, 3) + " of " + t : "none"; }
+			return "<tr><td>" + C.day(d) + "</td><td>" + n(D.runs, d) + "</td>" + [0, 1, 2, 3].map(function (k) { return "<td>" + n(D.runs, d, k, 2) + "</td>"; }).join("") + "<td>" + am(A.left_arm) + "</td><td>" + am(A.right_arm) + "</td></tr>";
+		}).join("") + "</table>";
+	})();
+	</script>
+</body>
+</html>

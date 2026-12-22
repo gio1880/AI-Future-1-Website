@@ -210,6 +210,9 @@
 		}
 
 		/* Robot Design deck extras */
+		.cells{ background:#04202e; border-radius:16px; padding:10px 16px; box-sizing:border-box; }
+		.visual.cells svg{ max-height:56vh; max-height:56dvh; }
+		#run-light{ font:inherit; font-size:.8em; font-weight:700; border:0; border-radius:10px; padding:6px 16px; background:var(--yellow); color:#072b55; cursor:pointer; }
 		ol.runs{ list-style:none; padding:0; margin:14px auto 0; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:clamp(8px,1.2vw,16px); max-width:1240px; }
 		ol.runs li{ background:#fff; border:2px solid rgba(7,62,119,.15); border-radius:16px; padding:clamp(10px,1.4vw,18px) 8px; }
 		ol.runs li.solo{ border-color:var(--yellow); background:#fffbe6; }
@@ -536,14 +539,9 @@ finish()</pre>
 		<section class="slide" data-part="7 · Testing: run tracker · Marcus">
 			<div class="inner">
 				<p class="kicker">7 · Testing</p>
-				<h2 class="t">Every run is saved</h2>
-				<div class="split">
-					<div class="visual"><img src="img/bioglow/robot-run-dashboard.webp" width="1280" height="860" alt="Our run tracker page: each move of a run has a planned number and a real number, colored green, yellow or red." /></div>
-					<div>
-						<div class="tile hot" style="display:block;"><b>400+</b><span>runs saved so far</span></div>
-						<p class="line" style="margin-top:16px;text-align:left;">Our own run-tracker page lets us compare one try to the next.</p>
-					</div>
-				</div>
+				<h2 class="t"><span id="run-count">Over 650</span> runs saved. Each cell is one run.</h2>
+				<div class="visual cells" id="run-cells"></div>
+				<p class="line wide" style="margin:8px auto 0;">Our run tracker is like our buoy. We shine a light, and the problems turn red. <button type="button" id="run-light">Light on</button></p>
 			</div>
 		</section>
 
@@ -599,7 +597,7 @@ finish()</pre>
 				<h2 class="t" style="font-size:clamp(24px,3vw,40px);">Pictures and help</h2>
 				<ul class="credits">
 					<li><b>Attachment photos:</b> our own, Iteration 1, December 11, 2026.</li>
-					<li><b>Run tracker picture:</b> a screenshot of our own run dashboard.</li>
+					<li><b>Cell picture:</b> drawn from our own saved runs. <a href="bioglow-data.html">See every run</a>.</li>
 					<li><b>Turn numbers:</b> from our saved runs (gyro reading vs. the planned turn), Nov 14 vs. Dec 5–11.</li>
 					<li><b>Drawings:</b> made for this page with help from Claude.</li>
 					<li>More about our robot: <a href="bioglow-robot.html">Robot Design page</a> · Built by the team with help from Claude.</li>
@@ -626,6 +624,31 @@ finish()</pre>
 	</footer>
 
 	<script src="js/team-mode.js"></script>
+	<script src="js/run-cells.js"></script>
+	<script src="js/run-cells-data.js"></script>
+	<script>
+	(function () {
+		/* Slide 17: every saved run as a cell. The light turns on by itself 1.5 s after the slide opens; L or the button switches it. */
+		var C = window.RunCells, D = window.RUN_DATA, box = document.getElementById("run-cells"), btn = document.getElementById("run-light");
+		if (!C || !D) return;
+		var st = document.createElement("style"); st.textContent = C.css; document.head.appendChild(st);
+		document.getElementById("run-count").textContent = D.runs.length;
+		var c = C.chains(D.runs, { width: 3700, left: 300, pitch: 40, dayGap: 112, foldGap: 84, wave: 10, waveLen: 900, label: 52 });
+		box.innerHTML = '<svg class="rc off" viewBox="0 0 3700 ' + Math.ceil(c.height) + '" role="img" aria-label="' + D.runs.length + ' robot runs drawn as cells, one chain for each practice day. Red cells are big misses.">' + c.svg + "</svg>";
+		var svg = box.firstChild, slide = box.closest(".slide"), t = 0, was = false;
+		function light(on) { svg.classList.toggle("off", !on); btn.textContent = on ? "Light off" : "Light on"; }
+		function toggle() { clearTimeout(t); light(svg.classList.contains("off")); }
+		btn.addEventListener("click", function () { toggle(); btn.blur(); });
+		document.addEventListener("keydown", function (e) { if ((e.key === "l" || e.key === "L") && !e.ctrlKey && !e.metaKey && !e.altKey && slide.classList.contains("active")) toggle(); });
+		function check() {
+			var now = slide.classList.contains("active") || !document.body.classList.contains("deck-on");
+			if (now && !was) { light(false); clearTimeout(t); t = setTimeout(function () { light(true); }, 1500); }
+			was = now;
+		}
+		new MutationObserver(check).observe(slide, { attributes: true, attributeFilter: ["class"] });
+		setTimeout(check, 0);
+	})();
+	</script>
 	<script>
 	(function () {
 		/* Slide deck. Add ?all to the address to see every slide on one page. */
