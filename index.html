@@ -16,45 +16,16 @@
 	<meta name="twitter:card" content="summary_large_image" />
 	<link rel="icon" href="img/favicon.png" type="image/png" />
 	<link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+	<link rel="stylesheet" href="css/season.css?v=2026-12-23" />
 	<style>
-		body{ font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial; margin:0; background:#f6f1e6; color:#0b1220; }
-		.wrap{ max-width:900px; margin:48px auto; padding:24px; }
-		header{ display:flex; align-items:center; gap:16px; }
-		.logo{ width:56px; height:56px; border-radius:12px; background:linear-gradient(135deg,#073e77,#fece00); box-shadow:0 8px 30px rgba(7,62,119,.12); flex:none; }
-		h1{ margin:0 0 6px; font-size:28px; }
-		h2{ margin:0 0 8px; }
-		.sub{ font-size:13px; color:rgba(11,18,32,.68); }
-		p.lead{ margin:12px 0 18px; color:#233; line-height:1.5; }
-		.badges{ display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 20px; }
-		.badge{ background:#fff; border:1px solid rgba(11,18,32,.08); padding:8px 12px; border-radius:999px; font-size:13px; }
-		.card{ background:rgba(255,255,255,.9); padding:16px; border-radius:12px; border:1px solid rgba(11,18,32,.06); }
-		.card + .card, .grid + .card, .card + .grid{ margin-top:16px; }
-		.season{ border-left:6px solid #fece00; }
-		.season p{ margin:0 0 10px; line-height:1.55; color:#233; }
-		.now{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:16px; align-items:start; margin:6px 0 4px; }
-		.now figure{ margin:0; }
-		.now img{ display:block; width:100%; height:auto; border-radius:10px; border:1px solid rgba(11,18,32,.08); }
-		.now figcaption{ font-size:13px; color:rgba(11,18,32,.68); margin-top:6px; }
-		.event{ display:flex; gap:14px; align-items:center; margin-top:12px; padding:12px; border-radius:10px; background:#073e77; color:#fff; }
-		.event .date{ text-align:center; min-width:64px; line-height:1.1; }
-		.event .date b{ display:block; font-size:26px; }
-		.event .date span{ font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
-		.event .what{ font-size:14px; line-height:1.45; }
-		.grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start; }
-		.grid > .card + .card{ margin-top:0; }
-		.past img{ width:100%; height:180px; object-fit:cover; border-radius:10px; border:1px solid rgba(11,18,32,.08); }
-		.past ul{ margin:8px 0 0 18px; padding:0; line-height:1.5; }
-		a.btn{ display:inline-block; margin:8px 6px 0 0; padding:10px 14px; border-radius:10px; text-decoration:none; color:#072b55; background:#fece00; font-weight:600; }
-		a.btn.blue{ background:#073e77; color:#fff; }
-		a.btn.plain{ background:#fff; border:1px solid rgba(11,18,32,.12); }
-		.socials{ display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
-		.socials a{ display:inline-block; padding:10px 14px; border-radius:10px; font-weight:700; font-size:13px; text-decoration:none; background:#073e77; color:#fff; }
-		a{ color:#073e77; }
-		@media (max-width:760px){
-			.wrap{ margin:16px auto; padding:16px; }
-			.grid, .now{ grid-template-columns:1fr; }
-		}
-		footer{ margin-top:28px; font-size:13px; color:rgba(11,18,32,.65); line-height:1.6; }
+		.entry{ display:grid; grid-template-columns:1fr 1fr; gap:16px; } .entry > .card{ margin:0; display:flex; flex-direction:column; border-top:5px solid #073e77; min-width:0; }
+		.entry .pic{ height:210px; margin:0 0 12px; } .entry .pic img{ height:210px; border-radius:4px; object-fit:contain; } .entry .pic img.fill{ object-fit:cover; }
+		.entry h3{ margin:6px 0 4px; font-size:15px; } .entry svg{ display:block; width:100%; height:auto; } .entry .sub{ margin:8px 0 6px; } .entry a.btn{ margin-top:auto; align-self:flex-start; }
+		.event{ display:flex; gap:18px; align-items:center; margin:16px 0; padding:14px 20px; border-radius:4px; background:#073e77; color:#fff; font-size:15px; line-height:1.45; }
+		.event b.date{ font:700 22px/1.2 var(--mono); color:#fece00; white-space:nowrap; }
+		.last{ display:grid; grid-template-columns:150px minmax(0,1fr) 210px; gap:20px; align-items:start; } .last img{ display:block; width:150px; height:112px; object-fit:cover; border-radius:4px; border:1px solid var(--rule); } .last h2{ font-size:17px; margin:0 0 6px; } .last p{ font-size:14.5px; margin:0 0 6px; } .links a{ margin-right:14px; white-space:nowrap; } .links{ line-height:1.8 !important; }
+		@media screen and (max-width:760px){ .entry{ grid-template-columns:1fr; } .event{ display:block; } .event b.date{ display:block; margin-bottom:4px; } .last{ grid-template-columns:1fr; } }
+		@media print{ .entry > .card, .event, .last{ break-inside:avoid; } }
 	</style>
 </head>
 <body>
@@ -63,64 +34,59 @@
 			<div class="logo" aria-hidden="true"></div>
 			<div>
 				<h1>AI Future 1</h1>
-				<div class="sub">FIRST LEGO League Challenge · Team #65773 · New York City</div>
+				<div class="sub">BIOGLOW 2026–27 · FIRST LEGO League Challenge · New York City</div>
 			</div>
 		</header>
 
-		<p class="lead">We're a FIRST LEGO League team from AI Future. Each season we design, build and program a LEGO robot, and research a real-world problem for our Innovation Project.</p>
+		<p class="lead">We're a FIRST LEGO League team from AI Future. Each season we design, build and program a LEGO robot, and research a real-world problem for our Innovation Project. This season's theme, BIOGLOW, is about biodiversity: how plants, animals and ecosystems work together.</p>
 
-		<div class="badges">
-			<div class="badge">This season: BIOGLOW 2026–27</div>
-			<div class="badge">Last season: Unearthed, competed at AROC</div>
-		</div>
+		<dl class="spec" aria-label="Our season in numbers">
+			<div><dt>Team</dt><dd>#65773</dd><small>FIRST LEGO League Challenge</small></div>
+			<div><dt>Mission runs</dt><dd>6 + 1</dd><small>six mission runs and one crossing run</small></div>
+			<div><dt>Robot runs saved</dt><dd>680</dd><small>practice runs, Oct 27 to Dec 19</small></div>
+			<div><dt>Attachments</dt><dd>5</dd><small>first versions, December 11</small></div>
+			<div><dt>Expert video calls</dt><dd>2</dd><small>and 7 experts wrote back</small></div>
+			<div><dt>Buoy design</dt><dd>version 2</dd><small>in 3D, not built yet</small></div>
+			<div><dt>Forecast test</dt><dd>14 summers</dd><small>of data from a lake in Oregon</small></div>
+			<div><dt>Next event</dt><dd>Jan 10</dd><small>2027, Manhattan</small></div>
+		</dl>
 
 		<main>
-			<section class="card season" aria-labelledby="season-title">
-				<h2 id="season-title">BIOGLOW 2026–27</h2>
-				<p>This season's theme is biodiversity: how plants, animals and ecosystems work together, and how innovation can support a healthier planet.</p>
-				<div class="now">
-					<figure><img decoding="async" width="900" height="611" src="img/bioglow/robot-talk/robot-side.webp" alt="Our BIOGLOW robot on the field: a low robot with a yellow and white hub, black tires and colorful LEGO beams." /><figcaption>This season's robot, December 2026</figcaption></figure>
-					<div>
-						<p><b>Our robot</b> is low to the ground, with two drive motors and two arm motors. It does its missions in six short runs, plus one run just to cross the field. We have saved 680 test runs so far, so we can see what works and what needs fixing.</p>
-						<p><b>Our Innovation Project is SpectraFloat</b>, a floating sensor buoy to watch a Long Island lake for harmful blue-green algae blooms. It is designed in CAD. The real buoy is not built or tested in water yet.</p>
-					</div>
-				</div>
-				<a class="btn" href="bioglow-innovation.html">Innovation Project: SpectraFloat</a>
-				<a class="btn blue" href="bioglow-robot.html">Robot Design &amp; Programming</a>
-				<div class="event">
-					<div class="date"><span>Jan</span><b>10</b><span>2027</span></div>
-					<div class="what"><b>Next event: NYC FIRST Founders Edition Qualifier 2</b><br/>Sunday, January 10, 2027 · East Harlem Scholars, Manhattan</div>
-				</div>
-			</section>
-
-			<div class="grid">
-				<section class="card past" aria-labelledby="past-title">
-					<h2 id="past-title">Last season: Unearthed</h2>
-					<img loading="lazy" decoding="async" src="img/Robot-Iterations/base-robot-iteration-6.2.webp" alt="Our Unearthed robot, base version 6.2" />
-					<ul>
-						<li>Competed at the American Robotics Open Championship (AROC), New Jersey</li>
-						<li>Built an archaeology rover that maps tunnels with a camera</li>
-					</ul>
-					<a class="btn" href="unearthed.html">See our Unearthed season</a>
+			<div class="entry">
+				<section class="card" aria-labelledby="robot-title">
+					<h2 id="robot-title">Robot Design</h2>
+					<figure class="pic"><img class="fill" decoding="async" width="900" height="611" src="img/bioglow/robot-talk/robot-side.webp" alt="Our BIOGLOW robot on the field: a low robot with a yellow and white hub, black tires and colorful LEGO beams." /></figure>
+					<p>A low robot with two drive motors and two arm motors. Our code checks its direction up to 200 times a second.</p>
+					<h3>Real test data: 93 long drives</h3>
+					<div class="chart"><svg viewBox="0 0 473 220" role="img" aria-label="Heading at the end, compared with the plan. 93 drives, from −0.8 to 0.8°"><path d="M40 178L467 178" stroke="#8a97a8" stroke-width="1"></path><text x="33" y="182" text-anchor="end" font-size="12.5" fill="#4a5a6e">0</text><path d="M40 131.3L467 131.3" stroke="#dfe5ec" stroke-width="1"></path><text x="33" y="135.3" text-anchor="end" font-size="12.5" fill="#4a5a6e">10</text><path d="M40 84.7L467 84.7" stroke="#dfe5ec" stroke-width="1"></path><text x="33" y="88.7" text-anchor="end" font-size="12.5" fill="#4a5a6e">20</text><path d="M40 38L467 38" stroke="#dfe5ec" stroke-width="1"></path><text x="33" y="42" text-anchor="end" font-size="12.5" fill="#4a5a6e">30</text><path d="M53.6 178V177.3q0 -4 4 -4h16q4 0 4 4V178Z" fill="#2f6fb0"></path><path d="M104.7 178V168q0 -4 4 -4h16q4 0 4 4V178Z" fill="#2f6fb0"></path><path d="M155.8 178V121.3q0 -4 4 -4h16q4 0 4 4V178Z" fill="#2f6fb0"></path><path d="M206.9 178V56q0 -4 4 -4h16q4 0 4 4V178Z" fill="#2f6fb0"></path><path d="M258.1 178V42q0 -4 4 -4h16q4 0 4 4V178Z" fill="#2f6fb0"></path><path d="M309.2 178V98q0 -4 4 -4h16q4 0 4 4V178Z" fill="#2f6fb0"></path><path d="M411.4 178V177.3q0 -4 4 -4h16q4 0 4 4V178Z" fill="#2f6fb0"></path><path d="M40 178L40 183" stroke="#8a97a8" stroke-width="1"></path><text x="40" y="197" text-anchor="middle" font-size="12.5" fill="#4a5a6e">−1°</text><path d="M142.3 178L142.3 183" stroke="#8a97a8" stroke-width="1"></path><text x="142.3" y="197" text-anchor="middle" font-size="12.5" fill="#4a5a6e">−0.5°</text><path d="M244.5 178L244.5 183" stroke="#8a97a8" stroke-width="1"></path><text x="244.5" y="197" text-anchor="middle" font-size="12.5" fill="#4a5a6e">0°</text><path d="M346.8 178L346.8 183" stroke="#8a97a8" stroke-width="1"></path><text x="346.8" y="197" text-anchor="middle" font-size="12.5" fill="#4a5a6e">0.5°</text><path d="M449 178L449 183" stroke="#8a97a8" stroke-width="1"></path><text x="449" y="197" text-anchor="middle" font-size="12.5" fill="#4a5a6e">1°</text><text x="12" y="16" text-anchor="start" font-size="12.5" fill="#4a5a6e">Number of drives</text><text x="256.5" y="214" text-anchor="middle" font-size="12.5" fill="#4a5a6e">Heading at the end, compared with the plan</text></svg></div>
+					<p class="sub">Every drive ended within 1° of the planned direction. December 5 to 13, measured by the gyro.</p>
+					<a class="btn blue" href="bioglow-robot.html">Open Robot Design &amp; Programming</a>
 				</section>
-
-				<section class="card" aria-labelledby="explore-title">
-					<h2 id="explore-title">Explore our Unearthed work</h2>
-					<a class="btn" href="INNOVATION.html">Unearthed Innovation Project</a>
-					<a class="btn plain" href="Rover%20Iterations/updatedinnovaiton.html">Innovation visual tour</a>
-					<a class="btn blue" href="ROBOTDESIGN.html">Unearthed Robot Design</a>
-					<a class="btn plain" href="newrobot.html">Robot visual guide</a>
-					<h3 style="margin:18px 0 0;">Shared with other teams</h3>
-					<p style="margin:6px 0 0; line-height:1.5;">We run a shared folder where FLL teams trade photos, designs and code. <a href="unearthed.html#student-shared-folder-title">See the teams it helped</a>.</p>
-
-					<h3 style="margin:18px 0 0;">Follow us</h3>
-					<div class="socials">
-						<a href="https://www.instagram.com/aifutureny" target="_blank" rel="noreferrer">Instagram</a>
-						<a href="https://www.tiktok.com/@aifuturenyc" target="_blank" rel="noreferrer">TikTok</a>
-						<a href="https://www.youtube.com/@AIFutureRobotics" target="_blank" rel="noreferrer">YouTube</a>
-					</div>
+				<section class="card" aria-labelledby="innovation-title">
+					<h2 id="innovation-title">Innovation Project: SpectraFloat</h2>
+					<figure class="pic"><img decoding="async" width="702" height="816" src="img/bioglow/spectrafloat-cad-v2.webp" alt="3D model of the SpectraFloat buoy: a round foam float with a dry box in the middle, a green sensor cage and a black light sensor." /></figure>
+					<p>A floating sensor buoy to watch a Long Island lake for harmful blue-green algae blooms. <b class="open" style="margin:0;">Designed, not built or water-tested yet</b></p>
+					<h3>How it should tell algae from mud</h3>
+					<div class="chart"><svg viewBox="0 0 440 262" role="img" aria-label="How it should work. Blue light: green algae and blue-green algae glow red, mud does not. Orange light: green algae glow a little, blue-green algae glow a lot, mud does not." class="dia"><defs><radialGradient id="rg"><stop offset="0" stop-color="#ff3b3b" stop-opacity=".95"/><stop offset=".55" stop-color="#ff3b3b" stop-opacity=".45"/><stop offset="1" stop-color="#ff3b3b" stop-opacity="0"/></radialGradient></defs><rect width="440" height="262" rx="4" fill="#0b1f3a"/><text x="162" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">Green algae</text><text x="268" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">Blue-green</text><text x="374" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">Mud</text><path d="M14 146H426" stroke="#3a5273"/><circle cx="54" cy="72" r="13" fill="#3b82f6"/><text x="54" y="106" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">Blue light</text><circle cx="54" cy="186" r="13" fill="#f28c28"/><text x="54" y="220" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">Orange light</text><circle cx="162" cy="78" r="42" fill="url(#rg)" opacity="1"/><rect x="145" y="59" width="34" height="38" rx="4" fill="#6aa832" stroke="#fff" stroke-width="1.5"/><circle cx="268" cy="78" r="42" fill="url(#rg)" opacity="1"/><rect x="251" y="59" width="34" height="38" rx="4" fill="#2a9d8f" stroke="#fff" stroke-width="1.5"/><rect x="357" y="59" width="34" height="38" rx="4" fill="#8d6e4f" stroke="#fff" stroke-width="1.5"/><circle cx="162" cy="192" r="32" fill="url(#rg)" opacity="0.6"/><rect x="145" y="173" width="34" height="38" rx="4" fill="#6aa832" stroke="#fff" stroke-width="1.5"/><circle cx="268" cy="192" r="54" fill="url(#rg)" opacity="1"/><rect x="251" y="173" width="34" height="38" rx="4" fill="#2a9d8f" stroke="#fff" stroke-width="1.5"/><rect x="357" y="173" width="34" height="38" rx="4" fill="#8d6e4f" stroke="#fff" stroke-width="1.5"/><text x="162" y="136" text-anchor="middle" font-size="13" font-weight="600" fill="#ffb0b0">glows red</text><text x="268" y="136" text-anchor="middle" font-size="13" font-weight="600" fill="#ffb0b0">glows red</text><text x="374" y="136" text-anchor="middle" font-size="13" font-weight="600" fill="#c7d2de">no glow</text><text x="162" y="250" text-anchor="middle" font-size="13" font-weight="600" fill="#ffb0b0">small glow</text><text x="268" y="250" text-anchor="middle" font-size="13" font-weight="600" fill="#ffb0b0">big glow</text><text x="374" y="250" text-anchor="middle" font-size="13" font-weight="600" fill="#c7d2de">no glow</text></svg></div>
+					<p class="sub">A drawing of the idea, not a test of our sensor.</p>
+					<a class="btn" href="bioglow-innovation.html">Open SpectraFloat</a>
 				</section>
 			</div>
+
+			<div class="event"><b class="date">Jan 10, 2027</b><span><b>Next event: NYC FIRST Founders Edition Qualifier 2</b><br/>Sunday · East Harlem Scholars, Manhattan</span></div>
+
+			<section class="card last" aria-labelledby="past-title">
+				<img loading="lazy" decoding="async" width="150" height="112" src="img/Robot-Iterations/base-robot-iteration-6.2.webp" alt="Our Unearthed robot, base version 6.2" />
+				<div>
+					<h2 id="past-title" style="border:0;padding:0;">Last season: Unearthed</h2>
+					<p>We competed at the American Robotics Open Championship (AROC) in New Jersey, and built an archaeology rover that maps tunnels with a camera.</p>
+					<p class="links"><a href="unearthed.html"><b>See the season</b></a> <a href="INNOVATION.html">Innovation Project</a> <a href="Rover%20Iterations/updatedinnovaiton.html">Innovation visual tour</a> <a href="ROBOTDESIGN.html">Robot Design</a> <a href="newrobot.html">Robot visual guide</a> <a href="unearthed.html#student-shared-folder-title">Shared folder for other teams</a></p>
+				</div>
+				<div>
+					<h2 style="border:0;padding:0;">Follow us</h2>
+					<p class="links"><a href="https://www.instagram.com/aifutureny" target="_blank" rel="noreferrer">Instagram</a> <a href="https://www.tiktok.com/@aifuturenyc" target="_blank" rel="noreferrer">TikTok</a> <a href="https://www.youtube.com/@AIFutureRobotics" target="_blank" rel="noreferrer">YouTube</a></p>
+				</div>
+			</section>
 		</main>
 
 		<footer>
