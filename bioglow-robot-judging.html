@@ -259,6 +259,11 @@
 		.proof b{ font-size:clamp(28px,3.8vw,54px); color:var(--blue); white-space:nowrap; } .proof span{ font-size:clamp(16px,1.8vw,25px); text-align:left; }
 		.split.lab{ max-width:1000px; margin:0 auto; } .split.lab img{ width:auto; max-height:46vh; } .split.lab ul.key li{ margin-bottom:8px; }
 		.tile small{ display:block; font-size:clamp(14px,1.5vw,20px); font-weight:700; color:var(--blue); margin-top:6px; }
+		.anim-btn{ display:inline-block; margin:8px auto 0; font:inherit; font-weight:800; font-size:clamp(17px,1.5vw,22px); line-height:1; border:0; border-radius:12px; padding:11px 26px; background:var(--blue); color:#fff; cursor:pointer; }
+		.anim-btn:focus-visible{ outline:4px solid #fece00; outline-offset:3px; }
+		.pid.small{ margin:6px auto 12px; gap:14px; } .pid.small > div{ display:flex; align-items:center; gap:14px; text-align:left; padding:8px 18px; }
+		.pid.small b{ font-size:clamp(40px,4.4vw,64px); } .pid.small span{ font-size:clamp(16px,1.6vw,23px); line-height:1.2; margin:0; } .pid.small small{ display:block; font-size:.8em; font-weight:700; color:var(--blue); margin-top:3px; }
+		.visual[data-robot-anim=nudge] svg{ max-height:40vh; max-height:40dvh; } .visual.runa svg{ max-height:56vh; max-height:56dvh; } p.line.one{ max-width:none; margin-top:12px; }
 		pre.code{ box-sizing:border-box; }
 		@media screen and (max-height:820px) and (min-width:861px){ pre.code.big-code{ font-size:22px; margin-top:8px; } }
 		@media screen and (max-width:860px){ .gal.four{ grid-template-columns:repeat(2,minmax(0,1fr)); } .gal.four img{ height:170px; } .sides img, .pair img{ height:210px; } .split.lab img{ max-height:34vh; } .gal.duo img{ height:120px; } .gal.duo img.m3d{ height:80px; } }
@@ -281,7 +286,7 @@
 			ol.runs{ grid-template-columns:repeat(3,1fr); gap:18px; } ol.runs li{ padding:22px 8px; } ol.runs .n{ font-size:18px; } ol.runs b{ font-size:40px; } ol.runs li > span:last-child{ font-size:21px; }
 			.sides img, .pair img{ height:430px; } .sides figcaption, .pair figcaption{ font-size:23px; } .sides figure > b{ font-size:30px; }
 			ol.path{ gap:22px; margin-top:22px; } ol.path li{ width:205px; padding:18px 14px; font-size:19px; } ol.path li b{ font-size:28px; } ol.path li .when{ font-size:17px; } ol.path li:not(:last-child)::after{ right:-23px; }
-			.vs b{ font-size:44px; } .vs .when{ font-size:20px; } .vs > div{ padding:60px 36px; } .pid b{ font-size:120px; } .pid span{ font-size:28px; } .pid > div{ padding:36px 24px; }
+			.vs b{ font-size:44px; } .vs .when{ font-size:20px; } .vs > div{ padding:60px 36px; } .pid b{ font-size:120px; } .pid span{ font-size:28px; } .pid > div{ padding:36px 24px; } .pid.small b{ font-size:62px; } .pid.small span{ font-size:21px; } .pid.small > div{ padding:12px 16px; } .visual[data-robot-anim=nudge] svg{ max-height:300px; } .visual.runa svg{ max-height:440px; }
 			ul.key{ font-size:24px; } .split.lab img{ max-height:430px; } pre.code{ font-size:21px; } pre.code.big-code{ font-size:28px; } .proof{ padding:14px 30px; margin:26px auto 14px; } .proof b{ font-size:52px; } .proof span{ font-size:24px; }
 			ul.credits{ font-size:20px; } .visual.cells svg{ max-height:470px; }
 		}
@@ -474,31 +479,32 @@
 		</section>
 
 		<!-- ============ 4. CODE 1: DRIVING STRAIGHT WITH OUR OWN PID (Kyle) ============ -->
-		<section class="slide" data-part="4 · Code 1: our own PID · Kyle">
+		<section class="slide" data-part="4 · Code 1: driving · Kyle">
 			<div class="inner">
 				<p class="kicker">4 · Code 1: driving straight</p>
-				<h2 class="t">We wrote our own driving code</h2>
+				<h2 class="t">Our robot runs custom Python code</h2>
 				<div class="vs">
 					<div><span class="when">Last year</span><b>The robot’s built-in drive commands</b></div>
-					<div class="now"><span class="when">This year</span><b>Our own code, in Python</b></div>
+					<div class="now"><span class="when">This year</span><b>Custom code, in Python</b></div>
 				</div>
 			</div>
 		</section>
 
-		<section class="slide" data-part="4 · Code 1: our own PID · Kyle">
+		<section class="slide" data-part="4 · Code 1: driving · Kyle">
 			<div class="inner">
 				<p class="kicker">4 · Code 1: what is PID?</p>
 				<h2 class="t">PID is like riding a bike</h2>
-				<div class="pid">
-					<div><b>P</b><span>Far off? Steer harder.</span></div>
-					<div><b>I</b><span>Still a little off? Keep fixing it.</span></div>
-					<div><b>D</b><span>Don’t swing too far the other way.</span></div>
+				<div class="pid small">
+					<div><b>P</b><span>Far off? Steer harder.<small>driving + arms</small></span></div>
+					<div><b>I</b><span>Still a little off? Keep pushing.<small>arms only</small></span></div>
+					<div><b>D</b><span>Don’t swing too far the other way.<small>driving + arms</small></span></div>
 				</div>
-				<p class="line wide" style="margin-top:18px;">It’s how the robot fixes its own mistakes while it drives.</p>
+				<div class="visual" data-robot-anim="nudge"></div>
+				<p class="line wide one">Our driving uses <b>P and D</b>. Our arms use <b>all three</b>.</p>
 			</div>
 		</section>
 
-		<section class="slide" data-part="4 · Code 1: our own PID · Kyle">
+		<section class="slide" data-part="4 · Code 1: driving · Kyle">
 			<div class="inner">
 				<p class="kicker">4 · Code 1: the gyro</p>
 				<h2 class="t">About 200 times a second</h2>
@@ -518,22 +524,9 @@
 			<div class="inner">
 				<p class="kicker">5 · Code 2: our arms</p>
 				<h2 class="t">Homing: reset to zero</h2>
-				<div class="visual">
-					<svg viewBox="0 0 1000 330" role="img" class="svgtext" aria-label="The arm swings gently up against a stop. That spot is called zero, like the start of a ruler, so the arm starts in the same place every run.">
-						<rect x="120" y="230" width="260" height="60" rx="12" fill="#fff" stroke="#073e77" stroke-width="5"/>
-						<circle cx="180" cy="230" r="18" fill="#fece00" stroke="#0b1220" stroke-width="4"/>
-						<path d="M180 230 L330 90" stroke="#2a9d8f" stroke-width="18" stroke-linecap="round"/>
-						<rect x="330" y="50" width="22" height="70" rx="5" fill="#d7263d"/>
-						<text x="360" y="45" font-size="24" font-weight="700" fill="#d7263d">stop</text>
-						<g transform="translate(520,140)">
-							<rect width="420" height="70" rx="10" fill="#fff6d6" stroke="#b8962e" stroke-width="4"/>
-							<g stroke="#0b1220" stroke-width="3"><line x1="20" y1="0" x2="20" y2="40"/><line x1="80" y1="0" x2="80" y2="25"/><line x1="140" y1="0" x2="140" y2="40"/><line x1="200" y1="0" x2="200" y2="25"/><line x1="260" y1="0" x2="260" y2="40"/><line x1="320" y1="0" x2="320" y2="25"/><line x1="380" y1="0" x2="380" y2="40"/></g>
-							<text x="20" y="62" font-size="22" font-weight="800" text-anchor="middle" fill="#0b1220">0</text>
-						</g>
-						<text x="730" y="270" text-anchor="middle" font-size="28" font-weight="700" fill="#0b1220">Like a ruler’s zero</text>
-					</svg>
-				</div>
-				<p class="line wide">Our arms use PID too. That’s new this year. Every run, each arm starts in the same place.</p>
+				<div class="visual" data-robot-anim="homing"></div>
+				<p class="line wide">Our arms use PID too. That’s new this year. After homing, the robot knows where the arm is.</p>
+				<p class="note-small">In Run A the left arm goes up to its top stop instead. The numbers still count from the bottom.</p>
 			</div>
 		</section>
 
@@ -561,6 +554,7 @@
 			<div class="inner">
 				<p class="kicker">6 · Code 3: how we write a run</p>
 				<h2 class="t">A run is a list of easy steps</h2>
+				<div class="visual runa" data-robot-anim="runa">
 <pre class="code big-code">start("RUN A")
 left_arm(132, speed=30)   <em># move the arm</em>
 drive(866, 60)            <em># drive 866 mm</em>
@@ -571,8 +565,9 @@ turn(-12)
 drive(-194, 30)           <em># back up</em>
 ...
 finish()</pre>
-				<p class="note-small">The start of Run A (missions 4 + 5), saved Dec 21. Speed-up settings left out.</p>
-				<p class="line wide">The hard code lives in one file, so all of us can write runs.</p>
+				</div>
+				<p class="note-small">Run A (missions 4 + 5), saved Dec 21. The drawing shows the planned moves, sped up. Some arm settings are left out.</p>
+				<p class="line wide one">The hard code lives in one file, so all of us can write runs.</p>
 			</div>
 		</section>
 
@@ -693,6 +688,7 @@ finish()</pre>
 	</footer>
 
 	<script src="js/team-mode.js"></script>
+	<script src="js/anim/robot-talk.js?v=2026-12-22"></script>
 	<script>
 	(function () {
 		/* Slide deck. Add ?all to the address to see every slide on one page. */
