@@ -29,7 +29,7 @@ window.AF1_EXPERTS = {
 			org: "Stony Brook University, School of Marine and Atmospheric Sciences",
 			orgUrl: "https://www.stonybrook.edu/somas/",
 			how: "Email · Oct 30",
-			said: "The sound-wave buoys tried on Lake Agawam in 2021 were “largely unsuccessful.” The lake’s buoy shares its readings online."
+			said: "The sound-wave buoys tried on Lake Agawam in 2021 were “largely unsuccessful.” The lake’s own buoy has an online data page."
 		},
 		magyar: {
 			name: "Meghan Magyar",

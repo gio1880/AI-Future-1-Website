@@ -31,12 +31,17 @@
 		.card + .card, .grid + .card, .card + .grid{ margin-top:16px; }
 		.season{ border-left:6px solid #fece00; }
 		.season p{ margin:0 0 10px; line-height:1.55; color:#233; }
+		.now{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:16px; align-items:start; margin:6px 0 4px; }
+		.now figure{ margin:0; }
+		.now img{ display:block; width:100%; height:auto; border-radius:10px; border:1px solid rgba(11,18,32,.08); }
+		.now figcaption{ font-size:13px; color:rgba(11,18,32,.68); margin-top:6px; }
 		.event{ display:flex; gap:14px; align-items:center; margin-top:12px; padding:12px; border-radius:10px; background:#073e77; color:#fff; }
 		.event .date{ text-align:center; min-width:64px; line-height:1.1; }
 		.event .date b{ display:block; font-size:26px; }
 		.event .date span{ font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
 		.event .what{ font-size:14px; line-height:1.45; }
 		.grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start; }
+		.grid > .card + .card{ margin-top:0; }
 		.past img{ width:100%; height:180px; object-fit:cover; border-radius:10px; border:1px solid rgba(11,18,32,.08); }
 		.past ul{ margin:8px 0 0 18px; padding:0; line-height:1.5; }
 		a.btn{ display:inline-block; margin:8px 6px 0 0; padding:10px 14px; border-radius:10px; text-decoration:none; color:#072b55; background:#fece00; font-weight:600; }
@@ -47,7 +52,7 @@
 		a{ color:#073e77; }
 		@media (max-width:760px){
 			.wrap{ margin:16px auto; padding:16px; }
-			.grid{ grid-template-columns:1fr; }
+			.grid, .now{ grid-template-columns:1fr; }
 		}
 		footer{ margin-top:28px; font-size:13px; color:rgba(11,18,32,.65); line-height:1.6; }
 	</style>
@@ -73,7 +78,13 @@
 			<section class="card season" aria-labelledby="season-title">
 				<h2 id="season-title">BIOGLOW 2026–27</h2>
 				<p>This season's theme is biodiversity: how plants, animals and ecosystems work together, and how innovation can support a healthier planet.</p>
-				<p>Our Innovation Project is <b>SpectraFloat</b>, a floating sensor buoy that watches a Long Island lake for harmful blue-green algae blooms. It's designed in CAD, and we're printing and building it next. Our robot is programmed with easy commands, and every run is logged so we can compare our tries.</p>
+				<div class="now">
+					<figure><img decoding="async" width="900" height="611" src="img/bioglow/robot-talk/robot-side.webp" alt="Our BIOGLOW robot on the field: a low robot with a yellow and white hub, black tires and colorful LEGO beams." /><figcaption>This season's robot, December 2026</figcaption></figure>
+					<div>
+						<p><b>Our robot</b> is low to the ground, with two drive motors and two arm motors. It does its missions in six short runs, plus one run just to cross the field. We have saved 680 test runs so far, so we can see what works and what needs fixing.</p>
+						<p><b>Our Innovation Project is SpectraFloat</b>, a floating sensor buoy to watch a Long Island lake for harmful blue-green algae blooms. It is designed in CAD. The real buoy is not built or tested in water yet.</p>
+					</div>
+				</div>
 				<a class="btn" href="bioglow-innovation.html">Innovation Project: SpectraFloat</a>
 				<a class="btn blue" href="bioglow-robot.html">Robot Design &amp; Programming</a>
 				<div class="event">

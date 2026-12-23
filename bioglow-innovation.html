@@ -111,7 +111,7 @@
 		<p class="lead">SpectraFloat is a floating sensor buoy we are designing to watch a small Long Island lake, Lake Agawam, for harmful blue-green algae blooms. Our goal: <b>monitor</b> the water all the time, <b>predict</b> a bloom before it happens, and one day help <b>treat</b> it early.</p>
 
 		<div class="badges">
-			<div class="badge status">Status: designed in CAD · printing and building next</div>
+			<div class="badge status">Status: designed in CAD · real buoy not built or water-tested yet</div>
 			<div class="badge">Lake Agawam, Southampton, NY</div>
 			<div class="badge">2 expert calls · 7 experts wrote back</div>
 		</div>
@@ -219,7 +219,24 @@
 							<ul>
 								<li>The sound-wave (ultrasound) buoys tried on the lake in 2021 were "largely unsuccessful".</li>
 								<li>Hydrogen peroxide worked well, but only for a few days.</li>
-								<li>The lake has its own buoy, and it shares its readings online. Next, our AI can learn from our real lake.</li>
+								<li>The lake has its own buoy with an online data page. We hope our AI can learn from it.</li>
+							</ul>
+						</div>
+					</li>
+					<li>
+						<div class="when">By Dec 8</div>
+						<div>
+							<p><b>We tried our ideas on a small scale.</b> We used a LEGO color sensor with safe algae powder to practice sensing, and we tested containers of different shapes and sizes to find a good body for a buoy. We also built a LEGO model. These were practice tests, not tests of the real buoy.</p>
+						</div>
+					</li>
+					<li>
+						<div class="when">Dec 22</div>
+						<div>
+							<p><b>The CAD became version 2, made for a real box.</b> The first design guessed the size of the waterproof box. Version 2 fits a box we can buy (Adafruit 905, about 175 × 128 × 75 mm). What changed, with help from Claude:</p>
+							<ul>
+								<li>Three cable seals, not five. They moved from the bottom of the box to one end, above the waterline.</li>
+								<li>We first put the seals at the light sensor end. The computer check showed the buoy would lean 1.9°. At the other end it leans only 0.7°.</li>
+								<li>A first version of the phone and tablet page and the buoy's code. It works with a pretend buoy on a computer. It has not run on real parts.</li>
 							</ul>
 						</div>
 					</li>
@@ -235,6 +252,7 @@
 
 			<section class="card" aria-labelledby="buoy-title">
 				<h2 id="buoy-title">Our solution: the SpectraFloat buoy</h2>
+				<div class="note"><p><b>This is a design.</b> The pictures and numbers below come from our CAD model, version 2 (December 22, 2026). The real buoy is not built yet, and it has not been in the water.</p></div>
 				<div class="steps" role="list">
 					<div class="step" role="listitem"><b>1. Monitor</b><span>Measures the water all day: temperature, cloudiness and algae glow.</span></div>
 					<div class="step" role="listitem"><b>2. Predict</b><span>An AI model guesses the chance of a bloom in the next 5 days.</span></div>
@@ -249,11 +267,11 @@
 					<li><b>Only blue-green algae have a pigment called phycocyanin</b>, which soaks up orange light. So blue-green algae glow much more under an orange light than other algae do.</li>
 					<li><b>Two lights, one sensor:</b> mud, ordinary green algae, and harmful blue-green algae all look different.</li>
 				</ul>
-				<p>The buoy also measures water temperature, because blue-green blooms come with warm, calm summer water. A warning light on top turns <b>green, yellow or red</b>, and a phone page shows the readings. The real warning about toxins still comes from a lab test; the buoy's job is to say "test here, now" sooner.</p>
+				<p>The buoy also measures water temperature, because blue-green blooms come with warm, calm summer water. A warning light on top will turn <b>green, yellow or red</b>, and a phone page will show the readings. The real warning about toxins still comes from a lab test; the buoy's job is to say "test here, now" sooner.</p>
 
 				<h3>Inside the buoy</h3>
 				<figure>
-					<a href="img/bioglow/spectrafloat-exploded-view.webp"><img class="tall" loading="lazy" decoding="async" width="655" height="1175" src="img/bioglow/spectrafloat-exploded-view.webp" alt="3D CAD drawing of the SpectraFloat buoy with its parts pulled apart, from the lid clamps at the top to the weights at the bottom. Yellow numbered circles mark 15 parts, listed below." /></a>
+					<a href="img/bioglow/spectrafloat-exploded-view-v2.webp"><img class="tall" loading="lazy" decoding="async" width="916" height="1175" src="img/bioglow/spectrafloat-exploded-view-v2.webp" alt="3D CAD drawing of the SpectraFloat buoy with its parts pulled apart, from the lid clamps at the top to the weights at the bottom. Yellow numbered circles mark 16 parts, listed below." /></a>
 					<figcaption>The whole buoy in CAD, with the parts pulled apart so you can see each one.</figcaption>
 				</figure>
 				<ol class="key">
@@ -265,7 +283,8 @@
 					<li>Battery</li>
 					<li>Waterproof dry box with a clear lid</li>
 					<li>Foam float ring</li>
-					<li>Bottom plate with waterproof cable seals</li>
+					<li>Three waterproof cable seals, in the end of the box</li>
+					<li>Bottom plate</li>
 					<li>Sensor cage</li>
 					<li>Cloudiness sensor</li>
 					<li>Temperature sensor</li>
@@ -276,7 +295,7 @@
 
 				<h3>Will it float upright?</h3>
 				<figure>
-					<a href="img/bioglow/spectrafloat-side-cut.webp"><img loading="lazy" decoding="async" width="1260" height="1268" src="img/bioglow/spectrafloat-side-cut.webp" alt="CAD side view of the buoy cut in half, showing the float ring, the dry box, the battery, the waterline, the float point, the heavy point far below it, the sensor cage, the weights and the light sensor. Numbered circles mark 12 parts, listed below." /></a>
+					<a href="img/bioglow/spectrafloat-side-cut-v2.webp"><img loading="lazy" decoding="async" width="1260" height="1200" src="img/bioglow/spectrafloat-side-cut-v2.webp" alt="CAD side view of the buoy cut in half, showing the float ring, the dry box, the battery, the waterline, the float point, the heavy point far below it, the sensor cage, the weights and the light sensor. Numbered circles mark 12 parts, listed below." /></a>
 					<figcaption>The buoy cut in half, seen from the side.</figcaption>
 				</figure>
 				<ol class="key">
@@ -293,7 +312,7 @@
 					<li>Dark hood</li>
 					<li>Waterproof cable seal</li>
 				</ol>
-				<p>The heavy point (7) sits well <b>below</b> the float point (6), like the weight at the bottom of a punching toy, so the buoy should pop back up if a wave tips it. The CAD model says the buoy weighs about <b>2.4 kg</b> and that the float ring should sit about <b>2 cm</b> deep in the water. These are computer numbers; we still have to check them with a real float test.</p>
+				<p>The heavy point (7) sits well <b>below</b> the float point (6), like the weight at the bottom of a punching toy, so the buoy should pop back up if a wave tips it. The CAD model says the buoy weighs about <b>2.4 kg</b>, that the float ring should sit about <b>2 cm</b> deep in the water, and that it should lean less than 1°. These are computer numbers; we still have to check them with a real float test.</p>
 
 				<h3>How the light sensor keeps sunlight out</h3>
 				<figure>
@@ -328,7 +347,7 @@
 							<tr><td>Boat trips and lab tests</td><td>Accurate, but costly and not very often</td></tr>
 							<tr><td>DEC's bloom map</td><td>Tells the public where blooms were reported or confirmed</td></tr>
 							<tr><td>Buoys on Lake Agawam (2021)</td><td>The DEC put three solar-powered buoys on the lake that monitor water quality and send out ultrasound. A scientist who studies the lake told us they were "largely unsuccessful".</td></tr>
-							<tr><td>Lake Agawam's own buoy (since 2020)</td><td>Measures the lake all the time, including blue-green algae and temperature, and <a href="https://lakeagawam.org/real-time-data/" target="_blank" rel="noreferrer">shares its readings online</a></td></tr>
+							<tr><td>Lake Agawam's own buoy (since 2020)</td><td>Measures the lake all the time, including blue-green algae and temperature, and <a href="https://lakeagawam.org/real-time-data/" target="_blank" rel="noreferrer">has an online data page</a></td></tr>
 							<tr><td>A Columbia University team</td><td>A robot boat that collects water samples, plus a sensor buoy</td></tr>
 							<tr><td>A Cornell University team</td><td>A large buoy that collects data, aims to predict blooms, and works as a weather station</td></tr>
 						</tbody>
@@ -342,7 +361,7 @@
 				<p><b>The question:</b> can a computer warn us about a blue-green algae bloom <b>before</b> it happens?</p>
 
 				<h3>What data it learns from</h3>
-				<p>Lake Agawam has its own buoy that <a href="https://lakeagawam.org/real-time-data/" target="_blank" rel="noreferrer">shares its readings online</a> (a scientist who studies the lake sent us the link on Oct 30). We haven't used those readings yet. So far the model practices on the best public data we found before that: a US Geological Survey sensor in <b>Upper Klamath Lake, Oregon</b>. Like Lake Agawam, that lake is shallow, full of nutrients, and gets a big blue-green bloom every summer. The sensor measures the blue-green glow (phycocyanin, the same pigment our orange light looks for) and water temperature every day from May to October, 2011–2026 (2020 and 2023 are missing). We added free weather history for the same days: sun, rain and wind.</p>
+				<p>Lake Agawam has its own buoy with an <a href="https://lakeagawam.org/real-time-data/" target="_blank" rel="noreferrer">online data page</a> (a scientist who studies the lake sent us the link on Oct 30). We haven't used its readings yet: when we checked on December 22, we could not find Lake Agawam's readings there, so we need to ask. So far the model practices on the best public data we found before that: a US Geological Survey sensor in <b>Upper Klamath Lake, Oregon</b>. Like Lake Agawam, that lake is shallow, full of nutrients, and gets a big blue-green bloom every summer. The sensor measures the blue-green glow (phycocyanin, the same pigment our orange light looks for) and water temperature every day from May to October, 2011–2026 (2020 and 2023 are missing). We added free weather history for the same days: sun, rain and wind.</p>
 
 				<h3>What it predicts</h3>
 				<p>Every summer day becomes one row with <b>7 clues</b>: water temperature this week, whether the water is warming up, algae glow today, how much the glow changed in 3 days, and sun, rain and wind in the last 3 days. The answer it learns: <b>will the glow go above our bloom level in the next 5 days?</b> (We set the bloom level at about 10 times the early-summer glow.)</p>
@@ -387,15 +406,18 @@
 						<ul>
 							<li>Problem research and the switch to Lake Agawam</li>
 							<li>Two expert calls (Oct 14 and Oct 18), and 7 experts wrote back by email, including the group that takes care of Lake Agawam (Oct 30)</li>
-							<li>The whole buoy designed in CAD, with computer checks that the parts fit and that it should float upright (Oct 22)</li>
+							<li>The whole buoy designed in CAD, with computer checks that the parts fit and that it should float upright (version 2, Dec 22)</li>
+							<li>Practice tests with a LEGO color sensor and different containers, and a LEGO model</li>
+							<li>A first phone and tablet page, tested with a pretend buoy on a computer</li>
 							<li>A first AI bloom forecast, tested on real lake data</li>
 						</ul>
 					</div>
 					<div>
 						<p class="todo">Not done yet</p>
 						<ul>
-							<li>Nothing is printed or built yet</li>
-							<li>No sensor tests yet</li>
+							<li>The real buoy is not built yet</li>
+							<li>No tests with the buoy's own light sensor yet. Until we set it up with test cups, the buoy will only say "can't tell"</li>
+							<li>The buoy's code has not run on real parts</li>
 							<li>No leak test, float test or real-water test yet</li>
 							<li>The deeper second sensor is only an idea</li>
 						</ul>
@@ -407,12 +429,12 @@
 					<li><b>Light sensor test:</b> blue and orange lights with the light sensor in a dark cup. We test spirulina powder (a real blue-green alga, safe to use) against chlorella powder (a green alga) and muddy water.</li>
 					<li><b>Print, cut and build</b> the parts, then a <b>leak test</b>: the empty box under water for 30 minutes with a paper towel inside.</li>
 					<li><b>Float and tilt test:</b> does it float level and pop back up?</li>
-					<li><b>Code:</b> the green / yellow / red alert and the phone page, then a full "bloom" demo.</li>
+					<li><b>Code:</b> put the green / yellow / red alert and the phone page on the real parts, then a full "bloom" demo.</li>
 					<li><b>Mud test:</b> muddy water should show yellow, not a red bloom alarm.</li>
 					<li><b>Share it again</b> with the experts. Once it passes the leak test, the Columbia team offered to test it with their boat on a pond in New York City.</li>
-					<li><b>Use Lake Agawam's own buoy readings</b> (they are online) so the AI can learn from our real lake.</li>
+					<li><b>Ask for Lake Agawam's own buoy readings</b>, so the AI can learn from our real lake.</li>
 				</ul>
-				<p style="margin:0;">Our first event is a <b>practice tournament on December 13, 2026</b> (Bethpage). Then comes the <b>NYC FIRST Founders Edition Qualifier 2 on January 10, 2027</b>. We'll update this page as we build and test.</p>
+				<p style="margin:0;">Our practice tournament was on December 13, 2026 (Bethpage). Next is the <b>NYC FIRST Founders Edition Qualifier 2 on January 10, 2027</b>. We'll update this page as we build and test.</p>
 			</section>
 
 			<section class="card" aria-labelledby="sources-title">

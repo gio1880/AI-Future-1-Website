@@ -4,7 +4,7 @@
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width,initial-scale=1" />
 	<title>Robot Design &amp; Programming · BIOGLOW 2026–27 · AI Future 1</title>
-	<meta name="description" content="How AI Future 1 programs its SPIKE Prime robot for BIOGLOW 2026–27: easy commands, gyro and PID driving, tuning experiments and a dashboard that logs every run." />
+	<meta name="description" content="How AI Future 1 programs its SPIKE Prime robot for BIOGLOW 2026–27: easy commands, gyro and PID driving, tuning experiments, our attachments and our test results." />
 	<meta property="og:type" content="website" />
 	<meta property="og:site_name" content="AI Future 1 · FLL Team #65773" />
 	<meta property="og:title" content="Robot Design &amp; Programming 2026–27 · AI Future 1" />
@@ -64,6 +64,14 @@
 			.loop{ grid-template-columns:1fr 1fr; }
 			pre{ font-size:13px; }
 		}
+		.robotpics{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+		.atts{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin:10px 0; }
+		.robotpics figure, .atts figure{ margin:0; }
+		.robotpics img{ aspect-ratio:4/3; object-fit:cover; }
+		.atts img{ aspect-ratio:3/4; object-fit:cover; }
+		.atts figcaption{ font-size:13px; line-height:1.35; }
+		td.num{ white-space:nowrap; }
+		@media (max-width:760px){ .robotpics{ grid-template-columns:1fr; } .atts{ grid-template-columns:1fr 1fr; } }
 		footer{ margin-top:28px; font-size:13px; color:rgba(11,18,32,.65); line-height:1.6; }
 	</style>
 </head>
@@ -78,18 +86,52 @@
 			</div>
 		</header>
 
-		<p class="lead">Our robot is a LEGO SPIKE Prime robot that we program in Python with <a href="https://pybricks.com/" target="_blank" rel="noreferrer">Pybricks</a>. This season we write our missions with short, easy commands. A library underneath keeps the robot driving straight, and every run is saved so we can compare our tries with real numbers.</p>
+		<p class="lead">Our robot is a LEGO SPIKE Prime robot that we program in Python with <a href="https://pybricks.com/" target="_blank" rel="noreferrer">Pybricks</a>. This season we write our missions with short, easy commands. Custom code underneath keeps the robot driving straight, and our runs are saved so we can compare our tries with real numbers.</p>
 
 		<div class="badges">
 			<div class="badge">SPIKE Prime + Pybricks (Python)</div>
 			<div class="badge">2 drive motors + 2 arm motors</div>
-			<div class="badge">Every run logged</div>
+			<div class="badge">6 mission runs + 1 crossing run</div>
+			<div class="badge">680 runs saved</div>
 		</div>
 
 		<main>
-			<section class="card season" aria-labelledby="easy-title">
+			<section class="card season" aria-labelledby="robot-title">
+				<h2 id="robot-title">Our robot and attachments</h2>
+				<div class="robotpics">
+					<figure><img decoding="async" width="900" height="611" src="img/bioglow/robot-talk/robot-side.webp" alt="Our robot on the BIOGLOW field, seen from the side. It is low, with black tires and colorful beams." /><figcaption>Low to the ground, so it doesn't tip over and it drives straighter.</figcaption></figure>
+					<figure><img decoding="async" width="1300" height="963" src="img/bioglow/robot-talk/robot-top.webp" alt="Our robot from above: two black wheels, two tan arm gears in the middle and the white hub." /><figcaption>From above: two drive wheels, two arm gears and the hub.</figcaption></figure>
+				</div>
+				<h3>Five attachments, five ways to connect</h3>
+				<p>A lot of teams use one big plate that every attachment snaps onto. We don't. Each attachment has its own way to connect to the robot, so we can build it exactly for its mission. These are our first versions. We call them <b>Iteration 1</b> (December 11), so we can compare when we change them.</p>
+				<div class="atts">
+					<figure><img loading="lazy" decoding="async" width="675" height="900" src="img/bioglow/attachments-v1/attachment-1-v1.webp" alt="Attachment 1. A yellow and a black frame with a long brown arm, a black blade and a yellow hook." /><figcaption><b>1.</b> Long arm with a black blade, and an arm with a hook</figcaption></figure>
+					<figure><img loading="lazy" decoding="async" width="675" height="900" src="img/bioglow/attachments-v1/attachment-2-v1.webp" alt="Attachment 2. A geared arm with a green and yellow hook on its own frame." /><figcaption><b>2.</b> Geared arm with a green and yellow hook</figcaption></figure>
+					<figure><img loading="lazy" decoding="async" width="675" height="900" src="img/bioglow/attachments-v1/attachment-3-v1.webp" alt="Attachment 3. A blue frame with an orange and black arm that reaches down to a yellow hook." /><figcaption><b>3.</b> Blue frame with an arm that reaches down</figcaption></figure>
+					<figure><img loading="lazy" decoding="async" width="675" height="900" src="img/bioglow/attachments-v1/attachment-4-v1.webp" alt="Attachment 4. A blue frame with a long gray and yellow arm that reaches to the side." /><figcaption><b>4.</b> Blue frame with a long side arm</figcaption></figure>
+					<figure><img loading="lazy" decoding="async" width="675" height="900" src="img/bioglow/attachments-v1/attachment-5-v1.webp" alt="Attachment 5. A frame with a red and white fork in front and an orange cup on a rod." /><figcaption><b>5.</b> Red and white fork, and an orange cup</figcaption></figure>
+				</div>
+				<h3>Our runs, in match order</h3>
+				<p>Tricky missions can throw the robot off course. So those get their own run (★): the robot comes back and starts fresh.</p>
+				<div class="tablewrap">
+					<table>
+						<thead><tr><th>Order</th><th>Run</th><th>Missions</th><th>Side of the field</th></tr></thead>
+						<tbody>
+							<tr><td>1</td><td class="num"><b>Run E</b></td><td>6, 7, 11, 12, 13</td><td>Blue</td></tr>
+							<tr><td>2</td><td class="num"><b>Run H</b></td><td>No mission: it drives the robot across the field</td><td>Blue to red</td></tr>
+							<tr><td>3</td><td class="num"><b>Run F ★</b></td><td>3</td><td>Red</td></tr>
+							<tr><td>4</td><td class="num"><b>Run B ★</b></td><td>2</td><td>Red</td></tr>
+							<tr><td>5</td><td class="num"><b>Run A</b></td><td>4, 5</td><td>Red</td></tr>
+							<tr><td>6</td><td class="num"><b>Run D</b></td><td>8, 9</td><td>Red</td></tr>
+							<tr><td>7</td><td class="num"><b>Run G</b></td><td>1, then across the field</td><td>Red</td></tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+
+			<section class="card" aria-labelledby="easy-title">
 				<h2 id="easy-title">How we program: easy commands</h2>
-				<p>Our coach wrote two files for us. <code>robot_master.py</code> does all the hard math. <code>robot.py</code> turns it into easy commands. We write each mission run in its own short file, using only the easy commands. Here is an example run:</p>
+				<p>Our robot runs custom Python code. One file, <code>robot_master.py</code>, does all the hard math. Another file, <code>robot.py</code>, turns it into easy commands. We write each mission run in its own short file, using the easy commands. Here is an example:</p>
 <pre><code>from robot import *
 
 gears(left=[20, [12, 12], 12])  <span class="c"># the gears on the left arm, motor first</span>
@@ -114,6 +156,8 @@ finish()            <span class="c"># relax the arms and print a summary</span><
 							<tr><td><code>left_arm(90)</code></td><td>Move an arm <b>to</b> an angle. The code works out the gears for us.</td></tr>
 							<tr><td><code>left_arm.by(-20)</code></td><td>Move an arm <b>by</b> an amount from where it is.</td></tr>
 							<tr><td><code>left_arm(90, wait=False)</code></td><td>Start the arm and keep going, so the arm moves while the robot drives.</td></tr>
+							<tr><td><code>left_arm(90, speed=60, accel=1500, decel=900)</code></td><td>An arm move tuned in our Arm Lab: how fast it goes, speeds up and slows down.</td></tr>
+							<tr><td><code>left_arm.homing("up")</code></td><td>Before the run, find the arm's top stop instead of the bottom one.</td></tr>
 							<tr><td><code>square()</code></td><td>Back gently into a wall to straighten up.</td></tr>
 							<tr><td><code>start("Run 1")</code> / <code>finish()</code></td><td>Start and end every run. The name is what the dashboard shows.</td></tr>
 						</tbody>
@@ -137,13 +181,15 @@ finish()            <span class="c"># relax the arms and print a summary</span><
 					<li><b>D (derivative):</b> watch how fast the robot is turning. If it is already swinging back, ease off so it doesn't wobble from side to side.</li>
 					<li><b>I (integral):</b> if a small error stays for a long time, push a bit harder. Our arms use this (through the motor's own controller) so they don't sag under a load.</li>
 				</ul>
+				<p>So our <b>driving uses P and D</b>, and our <b>arms use all three</b>.</p>
 				<h3>More tricks in the library</h3>
 				<ul>
 					<li><b>A speed plan:</b> every drive speeds up smoothly, cruises, then slows down to stop exactly at the distance. The code knows where the robot <i>should</i> be at each moment and catches up if it falls behind.</li>
 					<li><b>Turns don't add up errors:</b> every turn is measured from where the robot is <i>supposed</i> to be facing, not where it ended up, so a small miss doesn't grow over a run.</li>
 					<li><b>Start-up checks:</b> before a run it checks the battery and waits until the robot is perfectly still before it zeroes the gyro.</li>
 					<li><b>Wall squaring:</b> <code>square()</code> backs gently into a wall until both wheels touch, which fixes any gyro drift.</li>
-					<li><b>Arm homing:</b> at the start, an arm lowers gently onto its stop and calls that spot 0, so arm angles mean the same thing every run.</li>
+					<li><b>Arm homing:</b> at the start, an arm moves gently onto a stop, so the code knows where it is and arm angles mean the same thing every run.</li>
+					<li><b>Slip warning:</b> if the wheels and the gyro disagree by more than 4°, the code warns us that a wheel slipped.</li>
 					<li><b>Safety stops:</b> if the robot turns way off course, or an arm gets stuck, the code stops it and prints a note instead of crashing into things.</li>
 				</ul>
 			</section>
@@ -172,13 +218,15 @@ finish()            <span class="c"># relax the arms and print a summary</span><
 					<li><b>Our first top speed was impossible.</b> 650 mm per second was set, but the motors top out near 540. It is now 480.</li>
 					<li><b>Fast turns overshot by 2–4°.</b> Turning speed went down from 500 to 300 degrees per second.</li>
 					<li><b>The tape measure was not the best answer.</b> One turning number measured with a tape measure was 2.73, but testing showed 2.5 works better.</li>
-					<li><b>Batteries matter.</b> Tuning was done on a charged battery, so the robot now warns us (and turns its light orange) when the battery is low.</li>
+					<li><b>Batteries matter.</b> Tuning was done on a charged battery, so the robot now warns us (and turns its light orange) when the battery is below 7.5 volts.</li>
+					<li><b>Turns needed an extra push</b> (December 2). On November 14 our turns missed by 2.0° on average. Now the wheels get a little extra power while they speed up.</li>
+					<li><b>Homing pushed too softly</b> (December 5). The left arm stopped before it reached the bottom. It now pushes twice as hard.</li>
 				</ul>
 			</section>
 
 			<section class="card" aria-labelledby="data-title">
 				<h2 id="data-title">The run dashboard: every run is logged</h2>
-				<p>After every move, the robot prints one line of data: how far it really drove, what each wheel did, what the gyro says, the arm angle and the time. When we run from our laptop, a small program saves each run as a spreadsheet file (CSV), and a dashboard page shows them all.</p>
+				<p>After every move, the robot prints one line of data: how far it really drove, what each wheel did, what the gyro says, the arm angle and the time. When we run from our laptop, a small program saves each run as a spreadsheet file (CSV), and a dashboard page shows them.</p>
 				<figure>
 					<a href="robot-code/2026-27/robot-data/dashboard.html#run=2026-10-27_212817_RUN-A_4&amp;name=RUN%20A"><img loading="lazy" decoding="async" width="1280" height="860" src="img/bioglow/robot-run-dashboard.webp" alt="Screenshot of the robot run dashboard showing five tries of Run A. One try is open: driving off by 0.5 mm (Great), turning off by 0.9 degrees (Great), arms off by 8.3 degrees (Needs work), and a table of all ten moves with planned and real values." /></a>
 					<figcaption>The dashboard showing one try of Run A. Each move has a "planned" and a "did" number, and green, yellow or red tells us if it was close enough.</figcaption>
@@ -193,28 +241,52 @@ finish()            <span class="c"># relax the arms and print a summary</span><
 					<li><b>The fix:</b> now an arm move only counts as done when the arm is within 2 motor degrees of its target and has almost stopped moving.</li>
 					<li>The right arm also got stuck on one try. It was measured 3 times with a setup program, and its homing direction was fixed the next day.</li>
 				</ul>
+				<h3>December tests</h3>
+				<p>After the December 2 change we tested again. "Average miss" is how far our turns ended from the plan, measured by the robot's gyro (turns of 10° or more).</p>
+				<div class="tablewrap">
+					<table>
+						<thead><tr><th>Day</th><th>Runs saved</th><th>Average turn miss</th><th>What happened</th></tr></thead>
+						<tbody>
+							<tr><td class="num">Nov 14</td><td>44</td><td>2.0°</td><td>Before the change</td></tr>
+							<tr><td class="num">Dec 5</td><td>113</td><td>0.9°</td><td>First test after the change. We also measured how far the left arm can move.</td></tr>
+							<tr><td class="num">Dec 6</td><td>27</td><td>0.5°</td><td>Run B. Only 8 turns were measured.</td></tr>
+							<tr><td class="num">Dec 11</td><td>39</td><td>1.0°</td><td>Runs D and G</td></tr>
+							<tr><td class="num">Dec 12</td><td>156</td><td>1.1°</td><td>Our biggest test day: all seven runs</td></tr>
+							<tr><td class="num">Dec 13</td><td>34</td><td>1.1°</td><td>Practice tournament. The arms got stuck more than the driving went wrong.</td></tr>
+							<tr><td class="num"><b>Dec 19</b></td><td>46</td><td><b>5.5°</b></td><td>Run B with a new arm. A new problem!</td></tr>
+						</tbody>
+					</table>
+				</div>
+				<ul>
+					<li><b>Long drives stay straight:</b> from December 5 to 13, all 64 long drives (about 86 cm) ended less than 1° off.</li>
+					<li><b>The December 19 problem:</b> Run B's last turn should be 75°, but it stopped at 62.8° on average (26 tries). It comes right after the robot backs up, and all 46 runs that day had a low battery. We don't know the reason yet. Next we test with a full battery and change one thing at a time.</li>
+					<li><b>To be fair:</b> the days used different runs and different turns, so this is not a perfect before-and-after test.</li>
+				</ul>
+				<p class="sub">The dashboard and files below are a copy with our October 27 runs.</p>
 				<a class="btn blue" href="robot-code/2026-27/robot-data/dashboard.html">Open the run dashboard</a>
-				<a class="btn plain" href="https://github.com/gio1880/AI-Future-1-Website/tree/main/robot-code/2026-27/robot-data/runs" target="_blank" rel="noreferrer">All run files (CSV)</a>
+				<a class="btn plain" href="https://github.com/gio1880/AI-Future-1-Website/tree/main/robot-code/2026-27/robot-data/runs" target="_blank" rel="noreferrer">October 27 run files (CSV)</a>
 			</section>
 
 			<section class="card" aria-labelledby="status-title">
 				<h2 id="status-title">Where we are now</h2>
 				<ul>
-					<li>The easy commands, the driving and arm library, and the run logging all work.</li>
-					<li>Our first mission run (Run A) is written and tested. More mission runs are next.</li>
-					<li>Both arms are set up with their gears. The right arm's range is measured; the left arm's top limit is still a placeholder.</li>
+					<li><b>Working:</b> all six mission runs and the crossing run are written, and we have test data for each one.</li>
+					<li><b>Working:</b> the left arm's range was measured on December 5, and we tune arm moves in our Arm Lab.</li>
+					<li><b>To fix:</b> Run B's last turn stops short, arms sometimes get stuck, and Run A doesn't work often enough yet.</li>
+					<li><b>To do:</b> charge the battery before every practice, and test the Run B turn again.</li>
 				</ul>
 				<p style="margin:0;">Our next event is the <b>NYC FIRST Founders Edition Qualifier 2 on January 10, 2027</b>.</p>
 			</section>
 
 			<section class="card" aria-labelledby="code-title">
 				<h2 id="code-title">Our code on GitHub</h2>
+				<p>This is a copy from October 29. Our newer code is not in it yet.</p>
 				<ul class="files">
 					<li><a href="https://github.com/gio1880/AI-Future-1-Website/blob/main/robot-code/2026-27/robot.py" target="_blank" rel="noreferrer">robot.py</a>: the easy commands and the cheat sheet</li>
 					<li><a href="https://github.com/gio1880/AI-Future-1-Website/blob/main/robot-code/2026-27/robot_master.py" target="_blank" rel="noreferrer">robot_master.py</a>: gyro-straight driving, PID, arm homing, gear ratios, run logging</li>
-					<li><a href="https://github.com/gio1880/AI-Future-1-Website/blob/main/robot-code/2026-27/run_easy_template.py" target="_blank" rel="noreferrer">run_easy_template.py</a> and <a href="https://github.com/gio1880/AI-Future-1-Website/blob/main/robot-code/2026-27/Run_A.py" target="_blank" rel="noreferrer">Run_A.py</a>: a template and our first mission run</li>
+					<li><a href="https://github.com/gio1880/AI-Future-1-Website/blob/main/robot-code/2026-27/run_easy_template.py" target="_blank" rel="noreferrer">run_easy_template.py</a> and <a href="https://github.com/gio1880/AI-Future-1-Website/blob/main/robot-code/2026-27/Run_A.py" target="_blank" rel="noreferrer">Run_A.py</a>: a template and the first version of Run A</li>
 					<li><a href="https://github.com/gio1880/AI-Future-1-Website/tree/main/robot-code/2026-27/tuning-tests" target="_blank" rel="noreferrer">tuning-tests/</a>: the PID and feed-forward experiments</li>
-					<li><a href="https://github.com/gio1880/AI-Future-1-Website/tree/main/robot-code/2026-27/robot-data" target="_blank" rel="noreferrer">robot-data/</a>: the run saver, the dashboard and every run</li>
+					<li><a href="https://github.com/gio1880/AI-Future-1-Website/tree/main/robot-code/2026-27/robot-data" target="_blank" rel="noreferrer">robot-data/</a>: the run saver, the dashboard and our October 27 runs</li>
 					<li><a href="https://github.com/gio1880/AI-Future-1-Website/tree/main/robot-code/2026-27" target="_blank" rel="noreferrer">The whole 2026–27 code folder</a></li>
 				</ul>
 			</section>

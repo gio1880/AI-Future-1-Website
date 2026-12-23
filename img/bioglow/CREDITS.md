@@ -9,6 +9,9 @@ Add a row here before adding any new picture. No images are hotlinked; every fil
 | `spectrafloat-exploded-view.webp` | Our SpectraFloat 3D model with the parts pulled apart | Rendered from the team's own Onshape model (milestone 3, Oct 22, 2026) | AI Future 1 | Team's own work |
 | `spectrafloat-side-cut.webp` | Our 3D model cut in half, side view (float point, heavy point, waterline) | Team's own Onshape model | AI Future 1 | Team's own work |
 | `spectrafloat-light-sensor-top-cut.webp` | The algae light sensor and dark hood, cut in half, top view | Team's own Onshape model | AI Future 1 | Team's own work |
+| `spectrafloat-exploded-view-v2.webp`, `spectrafloat-side-cut-v2.webp` | Version 2 of our 3D model (Adafruit 905 box), parts pulled apart and cut in half | Rendered from the team's FreeCAD model, Dec 22, 2026, with help from Claude | AI Future 1 | Team's own work |
+| `robot-talk/robot-side.webp`, `robot-talk/robot-top.webp` | This season's robot, December 2026 | Team photos and videos | AI Future 1 | Team's own work |
+| `attachments-v1/*.webp` | Our five attachments, Iteration 1, December 11, 2026 | Team photos | AI Future 1 | Team's own work |
 | `robot-run-dashboard.webp` | Our robot run-data dashboard | Team's own robot code | AI Future 1 | Team's own work |
 
 ## Drawings made in the page code (no image file)
