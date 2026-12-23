@@ -14,6 +14,7 @@
 	<meta property="og:image" content="https://aifuture1.org/img/share-preview.jpg" />
 	<meta name="twitter:card" content="summary_large_image" />
 	<link rel="icon" href="img/favicon.png" type="image/png" />
+	<script defer src="js/anim/robot-talk.js?v=2026-12-22"></script>
 	<link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
 	<style>
 		:root{
@@ -171,7 +172,7 @@
 		.deck-on footer.pagefoot{ display:none; }
 
 		/* Short screens (a 1280×720 projector): tighter spacing so each slide fits without scrolling. */
-		@media (max-height:820px) and (min-width:861px){
+		@media screen and (max-height:820px) and (min-width:861px){
 			.slide{ padding-top:12px; padding-bottom:66px; }
 			.kicker{ margin-bottom:6px; padding:3px 10px; }
 			h2.t{ font-size:clamp(26px,3.8vw,50px); margin-bottom:4px; }
@@ -187,7 +188,7 @@
 			.xgrid.one .xcard .xsaid{ font-size:clamp(15px,1.5vw,19px); }
 		}
 
-		@media (max-width:860px){
+		@media screen and (max-width:860px){
 			.xgrid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
 			.helps{ grid-template-columns:repeat(2,minmax(0,1fr)); }
 			.split{ grid-template-columns:1fr; text-align:center; }
@@ -201,7 +202,7 @@
 			ul.parts{ grid-template-columns:1fr; }
 			nav.controls .hide-sm{ display:none; }
 		}
-		@media (max-width:560px){
+		@media screen and (max-width:560px){
 			.xgrid, .xgrid.two{ grid-template-columns:1fr; }
 			.frames{ grid-template-columns:1fr; }
 			ol.path li{ width:calc(50% - 10px); }
@@ -235,11 +236,81 @@
 		pre.code{ text-align:left; display:inline-block; background:#0b1220; color:#e6edf3; border-radius:14px; padding:clamp(12px,1.6vw,22px) clamp(16px,2vw,28px); font-size:clamp(14px,1.6vw,22px); line-height:1.45; margin:18px auto 6px; max-width:100%; overflow-x:auto; }
 		pre.code em{ color:#fece00; font-style:normal; }
 		pre.code.big-code{ font-size:clamp(16px,2.1vw,30px); }
-		@media (max-width:860px){
+		@media screen and (max-width:860px){
 			ol.runs{ grid-template-columns:repeat(2,minmax(0,1fr)); }
 			.gal{ grid-template-columns:repeat(2,minmax(0,1fr)); }
 			.vs, .pid{ grid-template-columns:1fr; }
 		}
+
+		/* Talk pictures (Dec 22) */
+		.gal.four{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+		.gal.four img{ height:clamp(160px,46vh,440px); }
+		.gal.duo img{ height:clamp(120px,27vh,300px); }
+		.gal.duo img.m3d{ height:clamp(90px,20vh,220px); object-fit:contain; background:#fff; }
+		.pin-photo{ position:relative; }
+		ul.key li.pic{ display:block; margin:0; } ul.key li.pic img{ width:100%; max-width:380px; max-height:30vh; object-fit:cover; border-radius:14px; }
+		.split .pin-photo img{ width:100%; max-height:none; }
+		.pin-photo span{ position:absolute; width:1.7em; height:1.7em; line-height:1.55em; box-sizing:border-box; text-align:center; border-radius:50%; background:var(--yellow); border:2px solid var(--ink); font-weight:800; font-size:clamp(16px,1.8vw,26px); }
+		.sides, .pair{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(10px,2vw,28px); max-width:1160px; margin:0 auto; }
+		.sides figure, .pair figure{ margin:0; }
+		.sides figure > b{ display:block; color:#fff; font-size:clamp(20px,2.4vw,34px); padding:6px; border-radius:14px 14px 0 0; }
+		.sides .blue > b, .sides .blue i{ background:#1f5fbf; } .sides .red > b, .sides .red i{ background:#c21f35; }
+		.sides img, .pair img{ display:block; width:100%; height:clamp(180px,46vh,460px); object-fit:cover; }
+		.sides img{ border-radius:0 0 14px 14px; } .pair img{ border-radius:14px; object-position:50% 70%; }
+		.sides figcaption, .pair figcaption{ font-weight:700; font-size:clamp(16px,1.8vw,25px); margin-top:10px; }
+		.sides i{ display:inline-block; font-style:normal; color:#fff; border-radius:50%; width:1.7em; line-height:1.7em; margin:0 2px; }
+		.proof{ display:inline-flex; align-items:center; gap:18px; background:#fffbe6; border:2px solid var(--yellow); border-radius:18px; padding:8px 24px; margin-top:16px; }
+		.proof b{ font-size:clamp(28px,3.8vw,54px); color:var(--blue); white-space:nowrap; } .proof span{ font-size:clamp(16px,1.8vw,25px); text-align:left; }
+		.split.lab{ max-width:1000px; margin:0 auto; } .split.lab img{ width:auto; max-height:46vh; } .split.lab ul.key li{ margin-bottom:8px; }
+		.tile small{ display:block; font-size:clamp(14px,1.5vw,20px); font-weight:700; color:var(--blue); margin-top:6px; }
+		.anim-btn{ display:inline-block; margin:8px auto 0; font:inherit; font-weight:800; font-size:clamp(17px,1.5vw,22px); line-height:1; border:0; border-radius:12px; padding:11px 26px; background:var(--blue); color:#fff; cursor:pointer; }
+		.anim-btn:focus-visible{ outline:4px solid #fece00; outline-offset:3px; }
+		.pid.small{ margin:6px auto 12px; gap:14px; } .pid.small > div{ display:flex; align-items:center; gap:14px; text-align:left; padding:8px 18px; }
+		.pid.small b{ font-size:clamp(40px,4.4vw,64px); } .pid.small span{ font-size:clamp(16px,1.6vw,23px); line-height:1.2; margin:0; } .pid.small small{ display:block; font-size:.8em; font-weight:700; color:var(--blue); margin-top:3px; }
+		.visual[data-robot-anim=nudge] svg{ max-height:40vh; max-height:40dvh; } .visual.runa svg{ max-height:56vh; max-height:56dvh; } p.line.one{ max-width:none; margin-top:12px; }
+		pre.code{ box-sizing:border-box; }
+		@media screen and (max-height:820px) and (min-width:861px){ pre.code.big-code{ font-size:22px; margin-top:8px; } }
+		@media screen and (max-width:860px){ .gal.four{ grid-template-columns:repeat(2,minmax(0,1fr)); } .gal.four img{ height:170px; } .sides img, .pair img{ height:210px; } .split.lab img{ max-height:34vh; } .gal.duo img{ height:120px; } .gal.duo img.m3d{ height:80px; } }
+		@media screen and (max-width:560px){ .sides, .pair{ grid-template-columns:1fr; } .proof{ flex-direction:column; gap:2px; } .proof span{ text-align:center; } }
+
+		/* Real values on the slides, and backup slides (press B) */
+		ol.path li code{ display:block; margin-top:8px; font:700 clamp(13px,1.15vw,17px)/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:var(--blue); }
+		.slide .credit{ max-width:none; } @media screen and (max-height:760px) and (min-width:861px){ .visual.runa svg{ max-height:52vh; } }
+		.backup .visual svg{ max-height:70vh; max-height:70dvh; background:#fff; border:1px solid #b9c4d2; border-radius:6px; padding:8px; box-sizing:border-box; width:100%; }
+		.gears{ display:grid; grid-template-columns:1fr 1fr; gap:18px; max-width:1100px; margin:0 auto; }
+		table.log{ border-collapse:collapse; margin:10px auto; background:#fff; border:1px solid #b9c4d2; font-size:clamp(15px,1.6vw,23px); text-align:left; } table.log th, table.log td{ padding:.32em 1em; border-bottom:1px solid #dfe5ec; } table.log td{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; } table.log td:nth-child(n+2), table.log th:nth-child(n+2){ text-align:right; } table.log .bad td{ background:#fff3f4; font-weight:700; }
+		@media screen and (max-width:860px){ .gears{ grid-template-columns:1fr; } table.log th, table.log td{ padding:.4em .5em; } table.log{ font-size:14px; } .backup .scroll{ overflow-x:auto; } .backup .scroll svg{ width:760px; max-width:none; max-height:none; } }
+		@media print{ ol.path li code{ font-size:16px; } .backup .visual svg{ max-height:540px; } .slide.backup::after{ content:"AI Future 1 · Team 65773 · Backup"; } }
+
+		/* Printing: Letter paper, landscape, one slide on each page. */
+		@page{ size:11in 8.5in; margin:0; }
+		@media print{
+			*, *::before, *::after{ animation:none !important; transition:none !important; -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+			html, body{ width:11in; background:var(--cream); overflow:visible; }
+			nav.controls, .progress, footer.pagefoot, .hint-keys, .slide button{ display:none !important; }
+			.slide, .deck-on .slide{ display:flex !important; position:relative; inset:auto; width:11in; height:8.5in; min-height:0; overflow:hidden; padding:.45in .6in .55in; border:0; break-after:page; break-inside:avoid; counter-increment:slide; background:var(--cream); }
+			.slide:last-child{ break-after:auto; }
+			.slide::after{ content:"AI Future 1 · Team 65773 · " counter(slide); position:absolute; right:.6in; bottom:.28in; font-size:12px; font-weight:700; color:var(--blue); }
+			.slide > .inner{ max-width:none; }
+			.kicker{ font-size:17px; } h2.t{ font-size:48px; margin-bottom:10px; } p.line, p.line.wide{ font-size:28px; max-width:34em; margin-bottom:14px; } .big{ font-size:92px; }
+			.visual svg{ max-height:480px; } .visual img, .split img{ width:auto; max-height:520px; } .note-small, .credit{ font-size:16px; margin-top:12px; } .team{ font-size:22px; }
+			.gal.four img{ height:300px; } .gal figcaption{ font-size:24px; } .gal.duo img{ height:260px; } .gal.duo img.m3d{ height:150px; }
+			.tile{ padding:30px 20px; min-width:200px; } .tile b{ font-size:78px; } .tile span{ font-size:24px; } .tile small{ font-size:18px; } .tiles{ flex-wrap:nowrap; gap:14px; margin-top:24px; }
+			ol.runs{ grid-template-columns:repeat(3,1fr); gap:18px; } ol.runs li{ padding:22px 8px; } ol.runs .n{ font-size:18px; } ol.runs b{ font-size:40px; } ol.runs li > span:last-child{ font-size:21px; }
+			.sides img, .pair img{ height:430px; } .sides figcaption, .pair figcaption{ font-size:23px; } .sides figure > b{ font-size:30px; }
+			ol.path{ gap:22px; margin-top:22px; } ol.path li{ width:205px; padding:18px 14px; font-size:19px; } ol.path li b{ font-size:28px; } ol.path li .when{ font-size:17px; } ol.path li:not(:last-child)::after{ right:-23px; }
+			.vs b{ font-size:44px; } .vs .when{ font-size:20px; } .vs > div{ padding:60px 36px; } .pid b{ font-size:120px; } .pid span{ font-size:28px; } .pid > div{ padding:36px 24px; } .pid.small b{ font-size:62px; } .pid.small span{ font-size:21px; } .pid.small > div{ padding:12px 16px; } .visual[data-robot-anim=nudge] svg{ max-height:300px; } .visual.runa svg{ max-height:440px; }
+			ul.key{ font-size:24px; } .split.lab img{ max-height:430px; } pre.code{ font-size:21px; } pre.code.big-code{ font-size:28px; } .proof{ padding:14px 30px; margin:26px auto 14px; } .proof b{ font-size:52px; } .proof span{ font-size:24px; }
+			ul.credits{ font-size:20px; } .visual.cells svg{ max-height:470px; }
+		}
+		/* Photos of our team, next to the words. */
+		.withpic{ display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:clamp(16px,2.6vw,40px); align-items:center; max-width:1240px; margin:0 auto; } .withpic .shot{ display:block; width:100%; height:clamp(220px,50vh,520px); object-fit:cover; object-position:50% 35%; border-radius:14px; }
+		.shot.end{ display:block; margin:18px auto 0; width:auto; max-width:100%; height:clamp(180px,42vh,440px); object-fit:cover; border-radius:14px; }
+		.withpic .shot.whole{ width:auto; max-width:100%; height:min(62vh,640px); margin:0 auto; }
+		@media screen and (max-width:860px){ .withpic .shot.whole{ height:34vh; } } @media print{ .withpic ol.path{ flex-wrap:nowrap; } .withpic ol.path li{ width:150px; padding:14px 8px; } .withpic ol.path li b{ font-size:24px; } .withpic .shot.whole{ height:520px; } }
+		.shotcap{ font-size:clamp(14px,1.3vw,18px); color:var(--soft); margin:8px 0 0; }
+		@media screen and (max-width:860px){ .withpic{ grid-template-columns:1fr; } .withpic .shot{ height:30vh; } .shot.end{ height:30vh; } }
+		@media print{ .withpic .shot{ height:470px; } .shot.end{ height:400px; } .shotcap{ font-size:18px; } }
 	</style>
 </head>
 <body>
@@ -298,10 +369,13 @@
 				<p class="kicker">1 · How our robot started</p>
 				<h2 class="t">It started in the summer</h2>
 				<p class="line wide">We built a few different robots to see what worked.</p>
-				<div class="frames" style="max-width:1100px;margin:0 auto;">
-					<div class="frame"><b>Summer robot photo</b><small>Team: add a photo here (robot only, no faces)</small></div>
-					<div class="frame"><b>Another summer robot</b><small>Team: add a photo here (robot only, no faces)</small></div>
+				<div class="gal four">
+					<figure><img src="img/bioglow/robot-talk/summer-robot-1.webp" width="700" height="710" alt="A summer robot with big black grippy tires and an orange and black front." /><figcaption>Big grippy tires</figcaption></figure>
+					<figure><img src="img/bioglow/robot-talk/summer-robot-2.webp" width="700" height="710" alt="A summer robot with thin blue wheels and an orange, black and yellow side." /><figcaption>Thin blue wheels</figcaption></figure>
+					<figure><img src="img/bioglow/robot-talk/summer-robot-3.webp" width="700" height="710" alt="A summer robot with thin blue wheels, a blue front and a black side plate." /><figcaption>Thin blue wheels</figcaption></figure>
+					<figure><img src="img/bioglow/robot-talk/summer-robot-4.webp" width="700" height="506" alt="A summer robot with big black grippy tires, two tan gears and a navy, orange and purple front." /><figcaption>Big grippy tires</figcaption></figure>
 				</div>
+				<p class="note-small">From our videos, July 21, 2026. We posted one and asked people to vote for the best robot.</p>
 			</div>
 		</section>
 
@@ -311,24 +385,16 @@
 				<h2 class="t">The one we liked best</h2>
 				<div class="split">
 					<div class="visual">
-						<svg viewBox="0 0 520 420" role="img" class="svgtext" aria-label="A drawing of our robot from the top: a low body, two drive wheels and two arms, each arm with its own motor.">
-							<rect x="110" y="90" width="300" height="250" rx="26" fill="#fff" stroke="#073e77" stroke-width="6"/>
-							<rect x="190" y="160" width="140" height="110" rx="14" fill="#fece00" stroke="#0b1220" stroke-width="4"/>
-							<text x="260" y="222" text-anchor="middle" font-size="26" font-weight="800" fill="#0b1220">HUB</text>
-							<rect x="62" y="230" width="48" height="100" rx="12" fill="#233" /><rect x="410" y="230" width="48" height="100" rx="12" fill="#233" />
-							<rect x="140" y="110" width="40" height="40" rx="8" fill="#2a9d8f"/><rect x="340" y="110" width="40" height="40" rx="8" fill="#2a9d8f"/>
-							<path d="M160 110 V40 H130" fill="none" stroke="#2a9d8f" stroke-width="12" stroke-linecap="round"/>
-							<path d="M360 110 V40 H390" fill="none" stroke="#2a9d8f" stroke-width="12" stroke-linecap="round"/>
-							<g font-size="22" font-weight="700" fill="#0b1220" text-anchor="middle">
-								<text x="86" y="365">wheel</text><text x="434" y="365">wheel</text>
-								<text x="160" y="25">arm</text><text x="360" y="25">arm</text>
-							</g>
-						</svg>
+						<div class="pin-photo">
+							<img src="img/bioglow/robot-talk/robot-top.webp" width="1300" height="963" alt="Our robot from above: the hub in the middle, a drive wheel on each side and two tan arm gears in front." />
+							<span style="left:3%;top:24%">2</span><span style="left:77%;top:24%">2</span><span style="left:27%;top:22%">3</span><span style="left:54%;top:22%">3</span>
+						</div>
 					</div>
 					<ul class="key">
 						<li><i>1</i><span><b>Low to the ground</b>, so it doesn’t tip over and drives straighter</span></li>
 						<li><i>2</i><span><b>Two drive wheels</b>, grippy so they don’t slide on the mat</span></li>
 						<li><i>3</i><span><b>Two arms</b>, and each arm has its own motor</span></li>
+						<li class="pic"><img src="img/bioglow/robot-talk/robot-side.webp" width="900" height="611" alt="Our robot from the side, low on the mat." /></li>
 					</ul>
 				</div>
 			</div>
@@ -340,7 +406,10 @@
 				<p class="kicker">2 · Our strategy</p>
 				<h2 class="t">A blue side and a red side</h2>
 				<p class="line wide">First, we split the field into two sides.</p>
-				<div class="frame" style="max-width:1000px;margin:0 auto;min-height:clamp(220px,44vh,520px);flex-direction:column;gap:8px;"><b>Our field map, blue side and red side</b><small>Team: add a photo of your marked-up field map here</small></div>
+				<div class="sides">
+					<figure class="blue"><b>Blue side</b><img src="img/bioglow/robot-talk/blue-side.webp" width="1000" height="676" alt="Our robot leaving the blue launch area." /><figcaption>Missions <i>6</i><i>7</i><i>11</i><i>12</i><i>13</i></figcaption></figure>
+					<figure class="red"><b>Red side</b><img src="img/bioglow/robot-talk/red-side.webp" width="1000" height="676" alt="Our robot in the red launch area." /><figcaption>Missions <i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>8</i><i>9</i></figcaption></figure>
+				</div>
 			</div>
 		</section>
 
@@ -364,14 +433,14 @@
 				<h2 class="t">Tricky missions get their own run</h2>
 				<p class="line wide">The seed (mission 2) and the rock flip (mission 3) throw the robot off course. So we come back and start fresh.</p>
 				<ol class="runs">
-					<li class="solo"><span class="n">1</span><b>Run F</b><span>Mission 3</span></li>
-					<li class="solo"><span class="n">2</span><b>Run B</b><span>Mission 2</span></li>
-					<li><span class="n">3</span><b>Run A</b><span>Missions 4 + 5</span></li>
-					<li><span class="n">4</span><b>Run D</b><span>Missions 8 + 9</span></li>
-					<li><span class="n">5</span><b>Run G</b><span>Mission 1 + cross the field</span></li>
-					<li><span class="n">6</span><b>Run E</b><span>Missions 6, 7, 11, 12, 13</span></li>
+					<li><span class="n">1 · blue</span><b>Run E</b><span>Missions 6, 7, 11, 12, 13</span></li>
+					<li class="solo"><span class="n">2 · red</span><b>Run F</b><span>Mission 3 ★</span></li>
+					<li class="solo"><span class="n">3 · red</span><b>Run B</b><span>Mission 2 ★</span></li>
+					<li><span class="n">4 · red</span><b>Run A</b><span>Missions 4 + 5</span></li>
+					<li><span class="n">5 · red</span><b>Run D</b><span>Missions 8 + 9</span></li>
+					<li><span class="n">6 · red</span><b>Run G</b><span>Mission 1 + cross the field</span></li>
 				</ol>
-				<p class="note-small">Our match order. Yellow = a run with only one tricky mission.</p>
+				<p class="note-small">Our match order. ★ = one tricky mission by itself. After Run E, a short Run H drives the robot across the field to the red side.</p>
 			</div>
 		</section>
 
@@ -383,14 +452,14 @@
 				<div class="visual">
 					<svg viewBox="0 0 1000 380" role="img" class="svgtext" aria-label="Left: many teams snap every attachment onto one big plate. Right: each of our attachments has its own way to connect, so each one has its own shape.">
 						<g transform="translate(40,20)">
-							<rect width="420" height="300" rx="24" fill="#fff" stroke="#c9d6e3" stroke-width="3"/>
+							<rect width="420" height="320" rx="24" fill="#fff" stroke="#c9d6e3" stroke-width="3"/>
 							<rect x="60" y="170" width="300" height="40" rx="8" fill="#9aa5b1"/>
 							<rect x="90" y="110" width="60" height="60" rx="8" fill="#d7263d" opacity=".8"/><rect x="180" y="110" width="60" height="60" rx="8" fill="#d7263d" opacity=".8"/><rect x="270" y="110" width="60" height="60" rx="8" fill="#d7263d" opacity=".8"/>
 							<text x="210" y="260" text-anchor="middle" font-size="28" font-weight="700" fill="#0b1220">Many teams:</text>
 							<text x="210" y="292" text-anchor="middle" font-size="24" fill="#233">one plate, same shape</text>
 						</g>
 						<g transform="translate(540,20)">
-							<rect width="420" height="300" rx="24" fill="#fff" stroke="#073e77" stroke-width="4"/>
+							<rect width="420" height="320" rx="24" fill="#fff" stroke="#073e77" stroke-width="4"/>
 							<path d="M60 200 h70 v-90 h30" fill="none" stroke="#2a9d8f" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
 							<path d="M190 200 l40 -80 l40 80" fill="none" stroke="#fece00" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
 							<path d="M300 200 v-90 m0 0 h60 m-60 40 h40" fill="none" stroke="#073e77" stroke-width="14" stroke-linecap="round"/>
@@ -407,14 +476,14 @@
 			<div class="inner">
 				<p class="kicker">3 · Our attachments · Iteration 1</p>
 				<h2 class="t">Our first attachments</h2>
-				<div class="gal">
-					<figure><img src="img/bioglow/attachments-v1/attachment-1-v1.webp" width="675" height="900" alt="Attachment 1: a yellow and black frame with gears, a long brown arm with a black blade, and a grey arm with a yellow hook." /><figcaption>1</figcaption></figure>
-					<figure><img src="img/bioglow/attachments-v1/attachment-2-v1.webp" width="675" height="900" alt="Attachment 2: a colorful geared arm with a green and yellow hook on its own frame." /><figcaption>2</figcaption></figure>
-					<figure><img src="img/bioglow/attachments-v1/attachment-3-v1.webp" width="675" height="900" alt="Attachment 3: a blue frame with an orange and black arm that reaches down with a yellow hook." /><figcaption>3</figcaption></figure>
-					<figure><img src="img/bioglow/attachments-v1/attachment-4-v1.webp" width="900" height="675" alt="Attachment 4: a blue frame with a long grey and yellow arm that reaches out to the side." /><figcaption>4</figcaption></figure>
-					<figure><img src="img/bioglow/attachments-v1/attachment-5-v1.webp" width="675" height="900" alt="Attachment 5: a frame with a red and white fork in front and an orange cup on a long rod." /><figcaption>5</figcaption></figure>
+				<div class="gal duo">
+					<figure><img src="img/bioglow/attachments-v1/attachment-1-v1.webp" width="675" height="900" alt="Attachment 1: a yellow and black frame with gears, a long brown arm with a black blade, and a grey arm with a yellow hook." /><figcaption>1</figcaption><img class="m3d" src="img/bioglow/robot-talk/robot-with-attachment-1-3d.webp" width="700" height="525" alt="3D model of our robot with attachment 1 on it." /></figure>
+					<figure><img src="img/bioglow/attachments-v1/attachment-2-v1.webp" width="675" height="900" alt="Attachment 2: a colorful geared arm with a green and yellow hook on its own frame." /><figcaption>2</figcaption><img class="m3d" src="img/bioglow/robot-talk/robot-with-attachment-2-3d.webp" width="700" height="525" alt="3D model of our robot with attachment 2 on it." /></figure>
+					<figure><img src="img/bioglow/attachments-v1/attachment-3-v1.webp" width="675" height="900" alt="Attachment 3: a blue frame with an orange and black arm that reaches down with a yellow hook." /><figcaption>3</figcaption><img class="m3d" src="img/bioglow/robot-talk/robot-with-attachment-3-3d.webp" width="700" height="525" alt="3D model of our robot with attachment 3 on it." /></figure>
+					<figure><img src="img/bioglow/attachments-v1/attachment-4-v1.webp" width="900" height="675" alt="Attachment 4: a blue frame with a long grey and yellow arm that reaches out to the side." /><figcaption>4</figcaption><img class="m3d" src="img/bioglow/robot-talk/robot-with-attachment-4-3d.webp" width="700" height="525" alt="3D model of our robot with attachment 4 on it." /></figure>
+					<figure><img src="img/bioglow/attachments-v1/attachment-5-v1.webp" width="675" height="900" alt="Attachment 5: a frame with a red and white fork in front and an orange cup on a long rod." /><figcaption>5</figcaption><img class="m3d" src="img/bioglow/robot-talk/robot-with-attachment-5-3d.webp" width="700" height="525" alt="3D model of our robot with attachment 5 on it." /></figure>
 				</div>
-				<p class="note-small">Iteration 1, photographed December 11, 2026. We will photograph every new version so we can compare.</p>
+				<p class="note-small">Top: Iteration 1 photos, December 11, 2026. Bottom: 3D models of each one on our robot, made with help from Claude. Some hidden pieces are a best guess.</p>
 			</div>
 		</section>
 
@@ -422,46 +491,56 @@
 			<div class="inner">
 				<p class="kicker">3 · Our attachments</p>
 				<h2 class="t">Each one has its own mount</h2>
-				<div class="visual"><img src="img/bioglow/attachments-v1/attachment-4-v1.webp" width="900" height="675" alt="Attachment 4 up close: its own blue frame is the mount that connects it to the robot." /></div>
+				<div class="pair">
+					<figure><img src="img/bioglow/attachments-v1/attachment-4-v1.webp" width="900" height="675" alt="Attachment 4 up close: its own blue frame is the mount that connects it to the robot." /><figcaption>Attachment 4 has its own frame</figcaption></figure>
+					<figure><img src="img/bioglow/robot-talk/attachment-swap.webp" width="1000" height="1220" alt="One attachment sits on the robot while a hand holds the next one above it." /><figcaption>Changing attachments, Nov 14</figcaption></figure>
+				</div>
 				<p class="line wide">So we’re not stuck with one shape. We build each attachment exactly for its mission.</p>
 			</div>
 		</section>
 
 		<!-- ============ 4. CODE 1: DRIVING STRAIGHT WITH OUR OWN PID (Kyle) ============ -->
-		<section class="slide" data-part="4 · Code 1: our own PID · Kyle">
+		<section class="slide" data-part="4 · Code 1: driving · Kyle">
 			<div class="inner">
 				<p class="kicker">4 · Code 1: driving straight</p>
-				<h2 class="t">We wrote our own driving code</h2>
+				<h2 class="t">Our robot runs custom Python code</h2>
+				<div class="withpic">
 				<div class="vs">
 					<div><span class="when">Last year</span><b>The robot’s built-in drive commands</b></div>
-					<div class="now"><span class="when">This year</span><b>Our own code, in Python</b></div>
+					<div class="now"><span class="when">This year</span><b>Custom code, in Python</b></div>
+				</div>
+					<img class="shot" width="900" height="1152" src="img/people/coding.webp" alt="A student types code on a laptop, next to LEGO models." />
 				</div>
 			</div>
 		</section>
 
-		<section class="slide" data-part="4 · Code 1: our own PID · Kyle">
+		<section class="slide" data-part="4 · Code 1: driving · Kyle">
 			<div class="inner">
 				<p class="kicker">4 · Code 1: what is PID?</p>
 				<h2 class="t">PID is like riding a bike</h2>
-				<div class="pid">
-					<div><b>P</b><span>Far off? Steer harder.</span></div>
-					<div><b>I</b><span>Still a little off? Keep fixing it.</span></div>
-					<div><b>D</b><span>Don’t swing too far the other way.</span></div>
+				<div class="pid small">
+					<div><b>P</b><span>Far off? Steer harder.<small>driving: 15 for each 1° off</small></span></div>
+					<div><b>I</b><span>Still a little off? Keep pushing.<small>driving: not used · arms: yes</small></span></div>
+					<div><b>D</b><span>Don’t swing too far the other way.<small>driving: 0.1 × turning speed</small></span></div>
 				</div>
-				<p class="line wide" style="margin-top:18px;">It’s how the robot fixes its own mistakes while it drives.</p>
+				<div class="visual" data-robot-anim="nudge"></div>
+				<p class="note-small">A drawing of the idea, not a measurement. The numbers are the settings in our code.</p>
+				<p class="line wide one">Our driving uses <b>P and D</b>. Our arms use <b>all three</b>.</p>
 			</div>
 		</section>
 
-		<section class="slide" data-part="4 · Code 1: our own PID · Kyle">
+		<section class="slide" data-part="4 · Code 1: driving · Kyle">
 			<div class="inner">
 				<p class="kicker">4 · Code 1: the gyro</p>
 				<h2 class="t">About 200 times a second</h2>
 				<ol class="path">
-					<li><span class="when">1</span><b>Measure</b> the gyro says which way we point</li>
-					<li><span class="when">2</span><b>Compare</b> how far off are we?</li>
-					<li><span class="when">3</span><b>Fix</b> speed up one wheel, slow the other</li>
-					<li><span class="when">4</span><b>Repeat</b></li>
+					<li><span class="when">1</span><b>Measure</b> the gyro says which way we point <code>1° right</code></li>
+					<li><span class="when">2</span><b>Compare</b> how far off are we? <code>0° − 1° = −1°</code></li>
+					<li><span class="when">3</span><b>Fix</b> speed up one wheel, slow the other <code>left −37.5 °/s<br/>right +37.5 °/s</code></li>
+					<li><span class="when">4</span><b>Repeat</b> up to 200 times a second <code>wait 5 ms</code></li>
 				</ol>
+				<p class="note-small">Example: 1° off × 15 (our P) × 2.5 (robot degrees to wheel degrees) = 37.5 °/s</p>
+				<div class="proof"><b>64 of 64</b><span>long drives (86 cm) ended less than 1° off, Dec 5 to 13</span></div>
 				<p class="line wide" style="margin-top:18px;">The gyro is a sensor in the hub that works like a compass. If the wheels and the gyro disagree, our code warns us: a wheel slipped.</p>
 			</div>
 		</section>
@@ -471,22 +550,9 @@
 			<div class="inner">
 				<p class="kicker">5 · Code 2: our arms</p>
 				<h2 class="t">Homing: reset to zero</h2>
-				<div class="visual">
-					<svg viewBox="0 0 1000 330" role="img" class="svgtext" aria-label="The arm swings gently up against a stop. That spot is called zero, like the start of a ruler, so the arm starts in the same place every run.">
-						<rect x="120" y="230" width="260" height="60" rx="12" fill="#fff" stroke="#073e77" stroke-width="5"/>
-						<circle cx="180" cy="230" r="18" fill="#fece00" stroke="#0b1220" stroke-width="4"/>
-						<path d="M180 230 L330 90" stroke="#2a9d8f" stroke-width="18" stroke-linecap="round"/>
-						<rect x="330" y="50" width="22" height="70" rx="5" fill="#d7263d"/>
-						<text x="360" y="45" font-size="24" font-weight="700" fill="#d7263d">stop</text>
-						<g transform="translate(520,140)">
-							<rect width="420" height="70" rx="10" fill="#fff6d6" stroke="#b8962e" stroke-width="4"/>
-							<g stroke="#0b1220" stroke-width="3"><line x1="20" y1="0" x2="20" y2="40"/><line x1="80" y1="0" x2="80" y2="25"/><line x1="140" y1="0" x2="140" y2="40"/><line x1="200" y1="0" x2="200" y2="25"/><line x1="260" y1="0" x2="260" y2="40"/><line x1="320" y1="0" x2="320" y2="25"/><line x1="380" y1="0" x2="380" y2="40"/></g>
-							<text x="20" y="62" font-size="22" font-weight="800" text-anchor="middle" fill="#0b1220">0</text>
-						</g>
-						<text x="730" y="270" text-anchor="middle" font-size="28" font-weight="700" fill="#0b1220">Like a ruler’s zero</text>
-					</svg>
-				</div>
-				<p class="line wide">Our arms use PID too. That’s new this year. Every run, each arm starts in the same place.</p>
+				<div class="visual" data-robot-anim="homing"></div>
+				<p class="line wide">Our arms use PID too. That’s new this year. After homing, the robot knows where the arm is.</p>
+				<p class="note-small">The motor turns slowly (60 °/s) and pushes gently (100 mNm at most) until it can’t move for about 0.15 s. In Run A the left arm goes up to its top stop instead. The code calls that spot 191°, counted from the bottom.</p>
 			</div>
 		</section>
 
@@ -494,15 +560,18 @@
 			<div class="inner">
 				<p class="kicker">5 · Code 2: the Arm Lab</p>
 				<h2 class="t">The Arm Lab tunes our arms</h2>
-				<ol class="path">
-					<li><span class="when">1</span><b>Move the arm by hand</b></li>
-					<li><span class="when">2</span><b>It remembers the spot</b></li>
-					<li><span class="when">3</span><b>Slide the speed</b></li>
-					<li><span class="when">4</span><b>Watch the graph</b></li>
-					<li class="end"><span class="when">5</span><b>It writes our code</b></li>
-				</ol>
+				<div class="split lab">
+					<div class="visual"><img src="img/bioglow/robot-talk/arm-lab.webp" width="1300" height="1227" alt="Our Arm Lab page: sliders for top speed, speed up and slow down, and two graphs of the arm." /></div>
+					<ul class="key">
+						<li><i>1</i><span><b>Move the arm</b> by hand</span></li>
+						<li><i>2</i><span>It <b>remembers</b> the spot</span></li>
+						<li><i>3</i><span><b>Slide</b> the speed</span></li>
+						<li><i>4</i><span><b>Watch</b> the graph</span></li>
+						<li><i>5</i><span>It <b>writes our code</b></span></li>
+					</ul>
+				</div>
 				<pre class="code">left_arm(132, speed=30, accel=1500, decel=1500)   <em># landed exactly</em></pre>
-				<p class="note-small">A real line from our Run A, made with the Arm Lab on December 5.</p>
+				<p class="note-small">A real line from our Run A, made with the Arm Lab on December 5. The picture shows practice mode (no robot connected).</p>
 			</div>
 		</section>
 
@@ -511,14 +580,20 @@
 			<div class="inner">
 				<p class="kicker">6 · Code 3: how we write a run</p>
 				<h2 class="t">A run is a list of easy steps</h2>
+				<div class="visual runa" data-robot-anim="runa">
 <pre class="code big-code">start("RUN A")
 left_arm(132, speed=30)   <em># move the arm</em>
-drive(860, 60)            <em># drive 860 mm</em>
-turn(12)                  <em># turn 12 degrees</em>
+drive(866, 60)            <em># drive 866 mm</em>
+turn(14)                  <em># turn 14 degrees</em>
 left_arm(39, speed=100)
-drive(-250, 30)           <em># back up</em>
+drive(50, 40)
+turn(-12)
+drive(-194, 30)           <em># back up</em>
+...
 finish()</pre>
-				<p class="line wide">The hard code lives in one file, so all of us can write runs.</p>
+				</div>
+				<p class="note-small">Run A (missions 4 + 5), saved Dec 21. The drawing shows the planned moves, sped up. Some arm settings are left out.<br/><b>drive(866, 60)</b> = 866 mm at 60% of 480 mm/s = 288 mm/s · <b>turn(14)</b> = 14° right · <b>turn(-12)</b> = 12° left</p>
+				<p class="line wide one">The hard code lives in one file, so all of us can write runs.</p>
 			</div>
 		</section>
 
@@ -527,9 +602,9 @@ finish()</pre>
 				<p class="kicker">6 · Code 3: start-up checks</p>
 				<h2 class="t">Before every run, the robot checks itself</h2>
 				<div class="tiles">
-					<div class="tile"><b>🔋</b><span>Battery charged?</span></div>
-					<div class="tile"><b>✋</b><span>Sitting still?</span></div>
-					<div class="tile"><b>🧭</b><span>Compass at zero?</span></div>
+					<div class="tile"><b>🔋</b><span>Battery charged?</span><small>7.5 volts or more</small></div>
+					<div class="tile"><b>✋</b><span>Sitting still?</span><small>0.3 seconds with no moving</small></div>
+					<div class="tile"><b>🧭</b><span>Compass at zero?</span><small>0° before we go</small></div>
 				</div>
 				<p class="line wide" style="margin-top:20px;">Battery low? The light turns <b style="color:#c46a00;">orange</b>, so we know to charge it.</p>
 			</div>
@@ -548,24 +623,33 @@ finish()</pre>
 		<section class="slide" data-part="7 · Testing: run tracker · Marcus">
 			<div class="inner">
 				<p class="kicker">7 · Testing</p>
-				<h2 class="t">The data showed our turns went too far</h2>
+				<h2 class="t">The data found the problem</h2>
 				<div class="visual">
-					<svg viewBox="0 0 1000 340" role="img" class="svgtext" aria-label="Bar chart. On November 14 our turns missed by about 2 degrees on average. After our fix, December 5 to 11, they missed by under 1 degree.">
-						<line x1="120" y1="270" x2="900" y2="270" stroke="#0b1220" stroke-width="3"/>
-						<rect x="220" y="70" width="200" height="200" rx="10" fill="#d7263d"/>
-						<rect x="580" y="180" width="200" height="90" rx="10" fill="#2e9e44"/>
-						<g font-weight="800" text-anchor="middle" fill="#0b1220">
-							<text x="320" y="55" font-size="40">about 2°</text>
-							<text x="680" y="165" font-size="40">under 1°</text>
+					<svg viewBox="0 0 1000 366" role="img" class="svgtext" aria-label="Bar chart: how far our turns missed on average each practice day. November 14: 2.0 degrees. After the fix, December 5: 0.9, December 6: 0.5, December 11: 1.0, December 12: 1.1, December 13: 1.1. December 19: 5.5, when Run B's last turn stopped short.">
+						<g text-anchor="middle" fill="#0b1220">
+							<rect x="30" y="239" width="60" height="51" rx="5" fill="#8b9bb0"/><text x="60" y="318" font-size="19">Oct 27</text>
+							<rect x="109" y="248" width="60" height="42" rx="5" fill="#8b9bb0"/><text x="139" y="318" font-size="19">Oct 28</text>
+							<rect x="188" y="239" width="60" height="51" rx="5" fill="#8b9bb0"/><text x="218" y="318" font-size="19">Oct 30</text>
+							<rect x="267" y="239" width="60" height="51" rx="5" fill="#8b9bb0"/><text x="297" y="318" font-size="19">Oct 31</text>
+							<rect x="346" y="134" width="60" height="156" rx="5" fill="#8b9bb0"/><text x="376" y="318" font-size="19">Nov 7</text>
+							<rect x="425" y="208" width="60" height="82" rx="5" fill="#d7263d"/><text x="455" y="318" font-size="19">Nov 14</text>
+							<rect x="504" y="253" width="60" height="37" rx="5" fill="#073e77"/><text x="534" y="318" font-size="19">Dec 5</text>
+							<rect x="583" y="270" width="60" height="20" rx="5" fill="#073e77"/><text x="613" y="318" font-size="19">Dec 6</text>
+							<rect x="662" y="250" width="60" height="40" rx="5" fill="#073e77"/><text x="692" y="318" font-size="19">Dec 11</text>
+							<rect x="741" y="243" width="60" height="47" rx="5" fill="#073e77"/><text x="771" y="318" font-size="19">Dec 12</text>
+							<rect x="820" y="242" width="60" height="48" rx="5" fill="#073e77"/><text x="850" y="318" font-size="19">Dec 13</text>
+							<rect x="899" y="59" width="60" height="231" rx="5" fill="#c46a00"/><text x="929" y="318" font-size="19">Dec 19</text>
 						</g>
-						<g font-size="26" text-anchor="middle" fill="#233">
-							<text x="320" y="308">Before: Nov 14</text>
-							<text x="680" y="308">After the fix: Dec 5–11</text>
-						</g>
-						<text x="900" y="336" text-anchor="end" font-size="18" fill="#233">How far a turn missed, on average</text>
+						<g text-anchor="middle" font-size="16" fill="#4a5a6e"><text x="60" y="340">n = 36</text><text x="139" y="340">n = 4</text><text x="218" y="340">n = 117</text><text x="297" y="340">n = 73</text><text x="376" y="340">n = 153</text><text x="455" y="340">n = 133</text><text x="534" y="340">n = 98</text><text x="613" y="340">n = 8</text><text x="692" y="340">n = 131</text><text x="771" y="340">n = 416</text><text x="850" y="340">n = 97</text><text x="929" y="340">n = 76</text></g>
+						<text x="24" y="24" font-size="19" font-weight="700" fill="#0b1220">Average turn miss (degrees)</text>
+						<line x1="20" y1="290" x2="980" y2="290" stroke="#0b1220" stroke-width="3"/>
+						<line x1="20" y1="248" x2="980" y2="248" stroke="#1d7a34" stroke-width="3" stroke-dasharray="10 7"/><text x="24" y="190" font-size="18" font-weight="700" fill="#1d7a34">Dashed line = 1° off</text>
+						<line x1="494" y1="50" x2="494" y2="290" stroke="#0b1220" stroke-width="3"/><rect x="490" y="22" width="230" height="38" rx="8" fill="#fece00"/><text x="605" y="49" font-size="23" font-weight="800" text-anchor="middle" fill="#0b1220">The fix: extra push</text>
+						<g text-anchor="middle" fill="#0b1220"><text x="60" y="229" font-size="22" font-weight="800" stroke="#f6f1e6" stroke-width="7" paint-order="stroke">1.2°</text><text x="139" y="238" font-size="22" font-weight="800" stroke="#f6f1e6" stroke-width="7" paint-order="stroke">1.0°</text><text x="218" y="229" font-size="22" font-weight="800" stroke="#f6f1e6" stroke-width="7" paint-order="stroke">1.2°</text><text x="297" y="229" font-size="22" font-weight="800" stroke="#f6f1e6" stroke-width="7" paint-order="stroke">1.2°</text><text x="376" y="124" font-size="22" font-weight="800" stroke="#f6f1e6" stroke-width="7" paint-order="stroke">3.7°</text><text x="455" y="198" font-size="22" font-weight="800" stroke="#f6f1e6" stroke-width="7" paint-order="stroke">2.0°</text><text x="534" y="243" font-size="22" font-weight="800" stroke="#f6f1e6" stroke-width="7" paint-order="stroke">0.9°</text><text x="613" y="260" font-size="22" font-weight="800" stroke="#f6f1e6" stroke-width="7" paint-order="stroke">0.5°</text><text x="692" y="240" font-size="22" font-weight="800" stroke="#f6f1e6" stroke-width="7" paint-order="stroke">1.0°</text><text x="771" y="233" font-size="22" font-weight="800" stroke="#f6f1e6" stroke-width="7" paint-order="stroke">1.1°</text><text x="850" y="232" font-size="22" font-weight="800" stroke="#f6f1e6" stroke-width="7" paint-order="stroke">1.1°</text><text x="929" y="49" font-size="22" font-weight="800" stroke="#f6f1e6" stroke-width="7" paint-order="stroke">5.5°</text></g>
 					</svg>
 				</div>
-				<p class="line wide">So we gave the wheels a little extra push when they speed up, and tested again.</p>
+				<p class="credit">Planned turn compared with the gyro, turns of 10° or more. n = turns measured that day. Days had different turns. Dec 19: average 5.5°, but the middle turn missed by 1.4°.</p>
+				<p class="line wide" style="margin-top:8px;">Nov 14: our turns missed by about 2°. So we gave the wheels a little extra push when they speed up. Next to fix: Run B’s big turn on Dec 19 stopped short.</p>
 			</div>
 		</section>
 
@@ -573,12 +657,17 @@ finish()</pre>
 		<section class="slide" data-part="8 · What we learned · Kyle">
 			<div class="inner">
 				<p class="kicker">8 · What we learned</p>
+				<div class="withpic">
+					<div>
 				<p class="big">A robot is never perfect the first time.</p>
 				<ol class="path" style="margin-top:22px;">
 					<li><b>Test</b></li>
 					<li><b>Look at the data</b></li>
 					<li class="end"><b>Fix it</b></li>
 				</ol>
+					</div>
+					<img class="shot whole" width="900" height="1152" src="img/people/robot-check.webp" alt="Two students get the robot ready in the home area of the field." />
+				</div>
 			</div>
 		</section>
 
@@ -587,6 +676,7 @@ finish()</pre>
 				<div class="logo" aria-hidden="true"></div>
 				<p class="big">Thank you!</p>
 				<p class="line wide" style="margin-top:16px;">Do you have any questions?</p>
+				<img class="shot end" width="900" height="1152" src="img/people/at-the-field.webp" alt="Two students smile at the robot on the BIOGLOW field." />
 				<p class="team">AI Future 1 · Team 65773 · Queens · aifuture1.org</p>
 			</div>
 		</section>
@@ -599,9 +689,36 @@ finish()</pre>
 					<li><b>Attachment photos:</b> our own, Iteration 1, December 11, 2026.</li>
 					<li><b>Cell picture:</b> drawn from our own saved runs. <a href="bioglow-data.html">See every run</a>.</li>
 					<li><b>Turn numbers:</b> from our saved runs (gyro reading vs. the planned turn), Nov 14 vs. Dec 5–11.</li>
-					<li><b>Drawings:</b> made for this page with help from Claude.</li>
+					<li><b>Drawings and 3D models:</b> made with help from Claude. The 3D models come from our photos and videos, and some hidden pieces are a best guess.</li>
+					<li><b>Robot photos and videos:</b> our own, July 21 to December 11, 2026.</li>
+					<li><b>Turn chart and long drives:</b> from our saved runs, October 27 to December 19, 2026.</li>
 					<li>More about our robot: <a href="bioglow-robot.html">Robot Design page</a> · Built by the team with help from Claude.</li>
 				</ul>
+			</div>
+		</section>
+
+		<!-- ============ BACKUP SLIDES for judges' questions. Not in the count. Press B, or use the Backup button. ============ -->
+		<section class="slide backup" data-part="Control loop">
+			<div class="inner">
+				<h2 class="t">Backup: the control loop</h2>
+				<div class="visual scroll"><svg viewBox="0 0 1000 520" role="img" aria-label="Control loop for driving straight. The speed plan gives a planned speed, with a small feed-forward push, plus 6 times the distance error. The target heading minus the gyro heading gives a heading error. P is 15 times that error and D is 0.1 times the turning speed. The fix is added to the left wheel and taken away from the right wheel. D is taken away, so it calms the turn. Wheel sensors and the gyro measure what happened and the loop repeats." class="dia "><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#073e77"/></marker></defs><text x="20" y="34" text-anchor="start" font-size="13" font-weight="700" fill="#073e77">DISTANCE: how far, how fast</text><text x="20" y="266" text-anchor="start" font-size="13" font-weight="700" fill="#073e77">HEADING: which way we point</text><rect x="20" y="50" width="170" height="80" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="105.0" y="86" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">Speed plan</text><text x="105.0" y="105" text-anchor="middle" font-size="13.5" fill="#4a5a6e">speed up · cruise · slow</text><rect x="250" y="50" width="175" height="80" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="337.5" y="86" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">Feed-forward</text><text x="337.5" y="105" text-anchor="middle" font-size="13.5" fill="#4a5a6e">speed + 0.01 s × accel.</text><path d="M190 90H248" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M425 90H484" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><rect x="250" y="160" width="175" height="62" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="337.5" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">P: 6 × error</text><text x="337.5" y="206" text-anchor="middle" font-size="13.5" fill="#4a5a6e">distance error, mm</text><path d="M105 130V182H248" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M425 180H500V106" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><circle cx="500" cy="90" r="14" fill="#fece00" stroke="#073e77" stroke-width="1.6"/><text x="500" y="96" text-anchor="middle" font-size="18" font-weight="700" fill="#0b1220">+</text><rect x="545" y="50" width="135" height="80" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="612.5" y="86" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">× 2.08</text><text x="612.5" y="105" text-anchor="middle" font-size="13.5" fill="#4a5a6e">mm → wheel °</text><path d="M514 90H543" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M680 90H744" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><rect x="20" y="290" width="170" height="80" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="105.0" y="326" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">Target heading</text><text x="105.0" y="345" text-anchor="middle" font-size="13.5" fill="#4a5a6e">for example 0°</text><rect x="250" y="282" width="175" height="54" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="337.5" y="305" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">P: 15 × error</text><text x="337.5" y="324" text-anchor="middle" font-size="13.5" fill="#4a5a6e">heading error, °</text><rect x="250" y="350" width="175" height="54" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="337.5" y="373" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">D: 0.1 × speed</text><text x="337.5" y="392" text-anchor="middle" font-size="13.5" fill="#4a5a6e">turning speed, °/s</text><path d="M190 306H248" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M425 309H500V314" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M425 377H500V346" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><text x="512" y="366" text-anchor="start" font-size="20" font-weight="700" fill="#0b1220">−</text><text x="512" y="310" text-anchor="start" font-size="18" font-weight="700" fill="#0b1220">+</text><circle cx="500" cy="330" r="14" fill="#fece00" stroke="#073e77" stroke-width="1.6"/><text x="500" y="336" text-anchor="middle" font-size="18" font-weight="700" fill="#0b1220">Σ</text><rect x="545" y="290" width="135" height="80" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="612.5" y="326" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">× 2.5</text><text x="612.5" y="345" text-anchor="middle" font-size="13.5" fill="#4a5a6e">robot ° → wheel °</text><path d="M514 330H543" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M680 330H744" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><circle cx="720" cy="90" r="4" fill="#073e77"/><circle cx="700" cy="330" r="4" fill="#073e77"/><path d="M720 90V280H760V314" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M700 330V150H760V106" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><circle cx="760" cy="90" r="14" fill="#fece00" stroke="#073e77" stroke-width="1.6"/><text x="760" y="96" text-anchor="middle" font-size="18" font-weight="700" fill="#0b1220">+</text><circle cx="760" cy="330" r="14" fill="#fece00" stroke="#073e77" stroke-width="1.6"/><text x="760" y="336" text-anchor="middle" font-size="18" font-weight="700" fill="#0b1220">−</text><rect x="820" y="50" width="150" height="80" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="895.0" y="86" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">Left motor</text><text x="895.0" y="105" text-anchor="middle" font-size="13.5" fill="#4a5a6e">port A</text><rect x="820" y="290" width="150" height="80" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="895.0" y="326" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">Right motor</text><text x="895.0" y="345" text-anchor="middle" font-size="13.5" fill="#4a5a6e">port E</text><path d="M774 90H818" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M774 330H818" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><rect x="250" y="440" width="175" height="56" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="337.5" y="464" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">Gyro</text><text x="337.5" y="483" text-anchor="middle" font-size="13.5" fill="#4a5a6e">measured heading</text><rect x="545" y="440" width="180" height="56" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="635.0" y="464" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">Wheel sensors</text><text x="635.0" y="483" text-anchor="middle" font-size="13.5" fill="#4a5a6e">measured distance</text><path d="M970 90H985V330M970 330H985V468" fill="none" stroke="#073e77" stroke-width="1.8"/><path d="M985 468H727" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M985 468V510H337V498" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><text x="860" y="460" text-anchor="middle" font-size="13.5" font-weight="400" fill="#4a5a6e">the robot moves</text><path d="M545 468H458V208H427" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M337 440V406" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M250 468H222V322H248" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/></svg></div>
+				<p class="note-small">Real settings from our code. It checks up to 200 times a second. Turns use a similar loop with P = 8.</p>
+			</div>
+		</section>
+
+		<section class="slide backup" data-part="Gear math">
+			<div class="inner">
+				<h2 class="t">Backup: gear math</h2>
+				<div class="visual gears"><svg viewBox="0 0 420 300" role="img" aria-label="Left arm: motor gear 20 teeth, then 12 and 12 teeth on one axle, then arm gear 12 teeth. The arm turns 1.67 times faster than the motor." class="dia "><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#073e77"/></marker></defs><text x="14" y="24" text-anchor="start" font-size="13" font-weight="700" fill="#073e77">LEFT ARM</text><path d="M152.8 107.0L160.9 108.9L160.9 115.1L152.8 117.0L151.5 125.1L158.7 129.4L156.7 135.3L148.4 134.6L144.7 141.9L150.2 148.2L146.5 153.3L138.8 150.0L133.0 155.8L136.3 163.5L131.2 167.2L124.9 161.7L117.6 165.4L118.3 173.7L112.4 175.7L108.1 168.5L100.0 169.8L98.1 177.9L91.9 177.9L90.0 169.8L81.9 168.5L77.6 175.7L71.7 173.7L72.4 165.4L65.1 161.7L58.8 167.2L53.7 163.5L57.0 155.8L51.2 150.0L43.5 153.3L39.8 148.2L45.3 141.9L41.6 134.6L33.3 135.3L31.3 129.4L38.5 125.1L37.2 117.0L29.1 115.1L29.1 108.9L37.2 107.0L38.5 98.9L31.3 94.6L33.3 88.7L41.6 89.4L45.3 82.1L39.8 75.8L43.5 70.7L51.2 74.0L57.0 68.2L53.7 60.5L58.8 56.8L65.1 62.3L72.4 58.6L71.7 50.3L77.6 48.3L81.9 55.5L90.0 54.2L91.9 46.1L98.1 46.1L100.0 54.2L108.1 55.5L112.4 48.3L118.3 50.3L117.6 58.6L124.9 62.3L131.2 56.8L136.3 60.5L133.0 68.2L138.8 74.0L146.5 70.7L150.2 75.8L144.7 82.1L148.4 89.4L156.7 88.7L158.7 94.6L151.5 98.9Z" fill="#cfdcea" stroke="#0b1220" stroke-width="1.5"/><circle cx="95" cy="112" r="5" fill="#0b1220"/><path d="M227.1 107.2L235.3 108.8L235.3 115.2L227.1 116.8L225.0 124.3L231.4 129.7L228.2 135.3L220.3 132.6L214.8 138.1L217.5 146.0L211.9 149.2L206.5 142.8L199.0 144.9L197.4 153.1L191.0 153.1L189.4 144.9L181.9 142.8L176.5 149.2L170.9 146.0L173.6 138.1L168.1 132.6L160.2 135.3L157.0 129.7L163.4 124.3L161.3 116.8L153.1 115.2L153.1 108.8L161.3 107.2L163.4 99.7L157.0 94.3L160.2 88.7L168.1 91.4L173.6 85.9L170.9 78.0L176.5 74.8L181.9 81.2L189.4 79.1L191.0 70.9L197.4 70.9L199.0 79.1L206.5 81.2L211.9 74.8L217.5 78.0L214.8 85.9L220.3 91.4L228.2 88.7L231.4 94.3L225.0 99.7Z" fill="#fff" stroke="#0b1220" stroke-width="1.5"/><circle cx="194.2" cy="112" r="5" fill="#0b1220"/><circle cx="194.2" cy="112" r="17" fill="#fece00" stroke="#0b1220" stroke-width="1.5"/><circle cx="194.2" cy="112" r="5" fill="#0b1220"/><path d="M301.5 107.2L309.7 108.8L309.7 115.2L301.5 116.8L299.4 124.3L305.8 129.7L302.6 135.3L294.7 132.6L289.2 138.1L291.9 146.0L286.3 149.2L280.9 142.8L273.4 144.9L271.8 153.1L265.4 153.1L263.8 144.9L256.3 142.8L250.9 149.2L245.3 146.0L248.0 138.1L242.5 132.6L234.6 135.3L231.4 129.7L237.8 124.3L235.7 116.8L227.5 115.2L227.5 108.8L235.7 107.2L237.8 99.7L231.4 94.3L234.6 88.7L242.5 91.4L248.0 85.9L245.3 78.0L250.9 74.8L256.3 81.2L263.8 79.1L265.4 70.9L271.8 70.9L273.4 79.1L280.9 81.2L286.3 74.8L291.9 78.0L289.2 85.9L294.7 91.4L302.6 88.7L305.8 94.3L299.4 99.7Z" fill="#cfdcea" stroke="#0b1220" stroke-width="1.5"/><circle cx="268.6" cy="112" r="5" fill="#0b1220"/><text x="95" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#0b1220">20T</text><text x="95" y="224" text-anchor="middle" font-size="13" font-weight="400" fill="#4a5a6e">motor</text><text x="194.2" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#0b1220">12T + 12T</text><text x="194.2" y="224" text-anchor="middle" font-size="13" font-weight="400" fill="#4a5a6e">one axle</text><text x="268.6" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#0b1220">12T</text><text x="268.6" y="224" text-anchor="middle" font-size="13" font-weight="400" fill="#4a5a6e">arm</text><text x="14" y="258" text-anchor="start" font-size="15.5" font-weight="700" fill="#0b1220">(12 ÷ 20) × (12 ÷ 12) = 0.6 motor ° per arm °</text><text x="14" y="282" text-anchor="start" font-size="14" font-weight="400" fill="#4a5a6e">The arm turns 1.67 times faster than the motor.</text></svg><svg viewBox="0 0 420 300" role="img" aria-label="Right arm: motor gear 12 teeth, then 20 and 12 teeth on one axle, then arm gear 12 teeth. The arm turns slower, so it can push harder." class="dia "><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#073e77"/></marker></defs><text x="14" y="24" text-anchor="start" font-size="13" font-weight="700" fill="#073e77">RIGHT ARM</text><path d="M127.9 107.2L136.1 108.8L136.1 115.2L127.9 116.8L125.8 124.3L132.2 129.7L129.0 135.3L121.1 132.6L115.6 138.1L118.3 146.0L112.7 149.2L107.3 142.8L99.8 144.9L98.2 153.1L91.8 153.1L90.2 144.9L82.7 142.8L77.3 149.2L71.7 146.0L74.4 138.1L68.9 132.6L61.0 135.3L57.8 129.7L64.2 124.3L62.1 116.8L53.9 115.2L53.9 108.8L62.1 107.2L64.2 99.7L57.8 94.3L61.0 88.7L68.9 91.4L74.4 85.9L71.7 78.0L77.3 74.8L82.7 81.2L90.2 79.1L91.8 70.9L98.2 70.9L99.8 79.1L107.3 81.2L112.7 74.8L118.3 78.0L115.6 85.9L121.1 91.4L129.0 88.7L132.2 94.3L125.8 99.7Z" fill="#cfdcea" stroke="#0b1220" stroke-width="1.5"/><circle cx="95" cy="112" r="5" fill="#0b1220"/><path d="M252.0 107.0L260.1 108.9L260.1 115.1L252.0 117.0L250.7 125.1L257.9 129.4L255.9 135.3L247.6 134.6L243.9 141.9L249.4 148.2L245.7 153.3L238.0 150.0L232.2 155.8L235.5 163.5L230.4 167.2L224.1 161.7L216.8 165.4L217.5 173.7L211.6 175.7L207.3 168.5L199.2 169.8L197.3 177.9L191.1 177.9L189.2 169.8L181.1 168.5L176.8 175.7L170.9 173.7L171.6 165.4L164.3 161.7L158.0 167.2L152.9 163.5L156.2 155.8L150.4 150.0L142.7 153.3L139.0 148.2L144.5 141.9L140.8 134.6L132.5 135.3L130.5 129.4L137.7 125.1L136.4 117.0L128.3 115.1L128.3 108.9L136.4 107.0L137.7 98.9L130.5 94.6L132.5 88.7L140.8 89.4L144.5 82.1L139.0 75.8L142.7 70.7L150.4 74.0L156.2 68.2L152.9 60.5L158.0 56.8L164.3 62.3L171.6 58.6L170.9 50.3L176.8 48.3L181.1 55.5L189.2 54.2L191.1 46.1L197.3 46.1L199.2 54.2L207.3 55.5L211.6 48.3L217.5 50.3L216.8 58.6L224.1 62.3L230.4 56.8L235.5 60.5L232.2 68.2L238.0 74.0L245.7 70.7L249.4 75.8L243.9 82.1L247.6 89.4L255.9 88.7L257.9 94.6L250.7 98.9Z" fill="#fff" stroke="#0b1220" stroke-width="1.5"/><circle cx="194.2" cy="112" r="5" fill="#0b1220"/><path d="M227.1 107.2L235.3 108.8L235.3 115.2L227.1 116.8L225.0 124.3L231.4 129.7L228.2 135.3L220.3 132.6L214.8 138.1L217.5 146.0L211.9 149.2L206.5 142.8L199.0 144.9L197.4 153.1L191.0 153.1L189.4 144.9L181.9 142.8L176.5 149.2L170.9 146.0L173.6 138.1L168.1 132.6L160.2 135.3L157.0 129.7L163.4 124.3L161.3 116.8L153.1 115.2L153.1 108.8L161.3 107.2L163.4 99.7L157.0 94.3L160.2 88.7L168.1 91.4L173.6 85.9L170.9 78.0L176.5 74.8L181.9 81.2L189.4 79.1L191.0 70.9L197.4 70.9L199.0 79.1L206.5 81.2L211.9 74.8L217.5 78.0L214.8 85.9L220.3 91.4L228.2 88.7L231.4 94.3L225.0 99.7Z" fill="#fece00" stroke="#0b1220" stroke-width="1.5"/><circle cx="194.2" cy="112" r="5" fill="#0b1220"/><path d="M301.5 107.2L309.7 108.8L309.7 115.2L301.5 116.8L299.4 124.3L305.8 129.7L302.6 135.3L294.7 132.6L289.2 138.1L291.9 146.0L286.3 149.2L280.9 142.8L273.4 144.9L271.8 153.1L265.4 153.1L263.8 144.9L256.3 142.8L250.9 149.2L245.3 146.0L248.0 138.1L242.5 132.6L234.6 135.3L231.4 129.7L237.8 124.3L235.7 116.8L227.5 115.2L227.5 108.8L235.7 107.2L237.8 99.7L231.4 94.3L234.6 88.7L242.5 91.4L248.0 85.9L245.3 78.0L250.9 74.8L256.3 81.2L263.8 79.1L265.4 70.9L271.8 70.9L273.4 79.1L280.9 81.2L286.3 74.8L291.9 78.0L289.2 85.9L294.7 91.4L302.6 88.7L305.8 94.3L299.4 99.7Z" fill="#cfdcea" stroke="#0b1220" stroke-width="1.5"/><circle cx="268.6" cy="112" r="5" fill="#0b1220"/><text x="95" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#0b1220">12T</text><text x="95" y="224" text-anchor="middle" font-size="13" font-weight="400" fill="#4a5a6e">motor</text><text x="194.2" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#0b1220">20T + 12T</text><text x="194.2" y="224" text-anchor="middle" font-size="13" font-weight="400" fill="#4a5a6e">one axle</text><text x="268.6" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#0b1220">12T</text><text x="268.6" y="224" text-anchor="middle" font-size="13" font-weight="400" fill="#4a5a6e">arm</text><text x="14" y="258" text-anchor="start" font-size="15.5" font-weight="700" fill="#0b1220">(20 ÷ 12) × (12 ÷ 12) = 1.67 motor ° per arm °</text><text x="14" y="282" text-anchor="start" font-size="14" font-weight="400" fill="#4a5a6e">The arm turns slower, so it can push harder.</text></svg></div>
+				<p class="line wide one">left_arm(132): 132 × 0.6 = <b>79.2</b> motor degrees<br/>right_arm(-90): −90 × 1.67 = <b>−150</b> motor degrees</p>
+			</div>
+		</section>
+
+		<section class="slide backup" data-part="Run log">
+			<div class="inner">
+				<h2 class="t">Backup: one real run log</h2>
+				<table class="log"><thead><tr><th>Command</th><th>Planned</th><th>Measured</th><th>Missed by</th></tr></thead><tbody><tr><td>drive(860, 60)</td><td>860 mm</td><td>857.9 mm</td><td>−2.1 mm</td></tr><tr><td>turn(12)</td><td>12°</td><td>12.8°</td><td>+0.8°</td></tr><tr><td>left_arm(39)</td><td>39°</td><td>35.0°</td><td>−4.0°</td></tr><tr><td>drive(50, 40)</td><td>50 mm</td><td>49.4 mm</td><td>−0.6 mm</td></tr><tr><td>turn(-12)</td><td>−12°</td><td>−11.5°</td><td>+0.5°</td></tr><tr><td>drive(-194, 30)</td><td>−194 mm</td><td>−194.4 mm</td><td>−0.4 mm</td></tr><tr><td>turn(-48)</td><td>−48°</td><td>−48.9°</td><td>−0.9°</td></tr><tr class=bad><td>right_arm(-90)</td><td>−90°</td><td>−61.2°</td><td>+28.8° stuck</td></tr></tbody></table>
+				<p class="note-small">Run A, December 13, 10:15 AM: 8 of its 16 moves. Measured by the robot’s own motors and gyro. The code has changed since.</p>
 			</div>
 		</section>
 	</main>
@@ -613,6 +730,8 @@ finish()</pre>
 		</div>
 		<div class="where" aria-live="polite"><b class="count">1 / 1</b> <span class="part hide-sm"></span></div>
 		<div class="group">
+			<button type="button" class="ghost" data-go="backup" aria-label="Backup slides for questions">Backup</button>
+			<button type="button" class="ghost hide-sm" data-go="print" aria-label="Print the slides">Print</button>
 			<button type="button" class="ghost hide-sm" data-go="full" aria-label="Full screen">Full screen</button>
 			<button type="button" data-go="next" aria-label="Next slide">Next →</button>
 		</div>
@@ -653,7 +772,8 @@ finish()</pre>
 	(function () {
 		/* Slide deck. Add ?all to the address to see every slide on one page. */
 		if (/[?&]all\b/.test(location.search)) return;
-		var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+		var slides = Array.prototype.slice.call(document.querySelectorAll(".slide")), last = 0;
+		var total = slides.filter(function (s) { return !s.classList.contains("backup"); }).length; /* backup slides come after these and are not counted */
 		var count = document.querySelector(".controls .count");
 		var part = document.querySelector(".controls .part");
 		var bar = document.querySelector(".progress");
@@ -661,16 +781,22 @@ finish()</pre>
 		document.body.classList.add("deck-on");
 
 		function show(n, fromHash) {
-			i = Math.max(0, Math.min(slides.length - 1, n));
+			var extra = n >= total; i = Math.max(0, Math.min(slides.length - 1, n));
+			if (!extra) last = i;
 			slides.forEach(function (s, k) { s.classList.toggle("active", k === i); s.setAttribute("aria-hidden", k === i ? "false" : "true"); });
 			slides[i].scrollTop = 0;
-			count.textContent = (i + 1) + " / " + slides.length;
+			count.textContent = extra ? "Backup " + (i - total + 1) + " / " + (slides.length - total) : (i + 1) + " / " + total;
+			document.querySelector("[data-go=backup]").textContent = extra ? "Back to talk" : "Backup";
 			part.textContent = "· " + (slides[i].getAttribute("data-part") || "");
-			bar.style.width = (100 * (i + 1) / slides.length) + "%";
-			if (!fromHash) history.replaceState(null, "", "#" + (i + 1));
+			bar.style.width = Math.min(100, 100 * (i + 1) / total) + "%";
+			if (!fromHash) history.replaceState(null, "", "#" + (extra ? "b" + (i - total + 1) : i + 1));
 		}
+		/* Next and Back stay inside the talk, or inside the backup slides. */
+		function step(d) { var n = i + d; if (i < total) show(Math.min(total - 1, n)); else if (n < total) show(last); else show(n); }
+		function backup() { show(i < total ? total : last); }
 		function fromHash() {
-			var n = parseInt(location.hash.slice(1), 10);
+			var b = /^#b(\d)$/.exec(location.hash); if (b) return show(total + +b[1] - 1, true);
+			var n = parseInt(location.hash.slice(1), 10); if (n > total) n = total;
 			show(isNaN(n) ? 0 : n - 1, true);
 		}
 		function full() {
@@ -681,23 +807,24 @@ finish()</pre>
 		document.addEventListener("keydown", function (e) {
 			if (e.altKey || e.ctrlKey || e.metaKey) return;
 			var k = e.key;
-			if (k === "ArrowRight" || k === "ArrowDown" || k === "PageDown" || (k === " " && !e.shiftKey) || k === "Enter") { e.preventDefault(); show(i + 1); }
-			else if (k === "ArrowLeft" || k === "ArrowUp" || k === "PageUp" || (k === " " && e.shiftKey) || k === "Backspace") { e.preventDefault(); show(i - 1); }
+			if (k === "ArrowRight" || k === "ArrowDown" || k === "PageDown" || (k === " " && !e.shiftKey) || k === "Enter") { e.preventDefault(); step(1); }
+			else if (k === "ArrowLeft" || k === "ArrowUp" || k === "PageUp" || (k === " " && e.shiftKey) || k === "Backspace") { e.preventDefault(); step(-1); }
 			else if (k === "Home") { e.preventDefault(); show(0); }
-			else if (k === "End") { e.preventDefault(); show(slides.length - 1); }
+			else if (k === "End") { e.preventDefault(); show(total - 1); }
+			else if (k === "b" || k === "B") { backup(); }
 			else if (k === "f" || k === "F") { full(); }
 		});
 		document.querySelector(".controls").addEventListener("click", function (e) {
 			var b = e.target.closest("[data-go]");
 			if (!b) return;
 			var g = b.getAttribute("data-go");
-			if (g === "next") show(i + 1); else if (g === "prev") show(i - 1); else full();
+			if (g === "next") step(1); else if (g === "prev") step(-1); else if (g === "backup") backup(); else if (g === "print") window.print(); else full();
 		});
 		/* A click on a slide moves forward (on a laptop). Links still work. */
 		document.getElementById("deck").addEventListener("click", function (e) {
 			if (e.target.closest("a, button")) return;
 			if (window.matchMedia("(max-width: 860px)").matches) return;
-			show(i + 1);
+			step(1);
 		});
 		/* Swipe left or right on a phone or tablet. */
 		var x0 = null, y0 = null;
@@ -705,8 +832,12 @@ finish()</pre>
 		document.addEventListener("touchend", function (e) {
 			if (x0 === null) return;
 			var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
-			if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) show(i + (dx < 0 ? 1 : -1));
+			if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
 			x0 = null;
+		});
+		/* Printing shows finished pictures: turn on anything that waits for its slide to open. */
+		window.addEventListener("beforeprint", function () {
+			document.querySelectorAll(".rc.off").forEach(function (e) { e.classList.remove("off"); });
 		});
 		window.addEventListener("hashchange", fromHash);
 		fromHash();
