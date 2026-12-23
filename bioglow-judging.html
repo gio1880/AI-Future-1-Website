@@ -171,7 +171,7 @@
 		.deck-on footer.pagefoot{ display:none; }
 
 		/* Short screens (a 1280×720 projector): tighter spacing so each slide fits without scrolling. */
-		@media (max-height:820px) and (min-width:861px){
+		@media screen and (max-height:820px) and (min-width:861px){
 			.slide{ padding-top:12px; padding-bottom:66px; }
 			.kicker{ margin-bottom:6px; padding:3px 10px; }
 			h2.t{ font-size:clamp(26px,3.8vw,50px); margin-bottom:4px; }
@@ -187,7 +187,7 @@
 			.xgrid.one .xcard .xsaid{ font-size:clamp(15px,1.5vw,19px); }
 		}
 
-		@media (max-width:860px){
+		@media screen and (max-width:860px){
 			.xgrid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
 			.helps{ grid-template-columns:repeat(2,minmax(0,1fr)); }
 			.split{ grid-template-columns:1fr; text-align:center; }
@@ -201,12 +201,23 @@
 			ul.parts{ grid-template-columns:1fr; }
 			nav.controls .hide-sm{ display:none; }
 		}
-		@media (max-width:560px){
+		@media screen and (max-width:560px){
 			.xgrid, .xgrid.two{ grid-template-columns:1fr; }
 			.frames{ grid-template-columns:1fr; }
 			ol.path li{ width:calc(50% - 10px); }
 			ol.path li:not(:last-child)::after{ display:none; }
 			.beacon-static{ grid-template-columns:1fr; }
+		}
+		/* Printing: Letter paper, landscape, one slide on each page. Animations print as finished pictures (js/anim/print.js). */
+		@page{ size:11in 8.5in; margin:0; }
+		@media print{
+			*, *::before, *::after{ transition:none !important; -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+			html, body{ width:11in; background:var(--cream); overflow:visible; }
+			nav.controls, .progress, footer.pagefoot, .hint-keys, .slide button{ display:none !important; }
+			.slide, .deck-on .slide{ display:flex !important; position:relative; inset:auto; width:11in; height:8.5in; min-height:0; overflow:hidden; padding:.45in .6in .55in; border:0; break-after:page; break-inside:avoid; background:var(--cream); }
+			.slide:last-child{ break-after:auto; }
+			.slide > .inner{ max-width:none; }
+			.visual svg, .visual svg[class]{ max-height:460px !important; } .visual img{ width:auto; max-height:500px; }
 		}
 	</style>
 </head>
@@ -277,7 +288,7 @@
 				<p class="kicker">1 · Our problem</p>
 				<h2 class="t">What is a bloom?</h2>
 				<p class="line">Blue-green algae grow too much. Some make poison.</p>
-				<div class="visual">
+				<div class="visual" data-anim="bloom"><!-- Static fallback; js/anim/bloom.js replaces it with the playable version. -->
 					<svg viewBox="0 0 1000 330" role="img" aria-label="Three steps. One: blue-green algae grow too much. Two: some blooms make poison. Three: the poison can make people and dogs sick." class="svgtext">
 						<g transform="translate(40,20)">
 							<rect width="250" height="220" rx="22" fill="#fff" stroke="#c9d6e3" stroke-width="3"/>
@@ -368,7 +379,7 @@
 				<p class="kicker">3 · Video call · Oct 14</p>
 				<h2 class="t"><span data-expert-name="sarah">A bloom scientist at NY State DEC</span><span data-named-only="sarah">, NY State DEC</span></h2>
 				<p class="line wide">Boat and lab tests are slow and cost a lot.</p>
-				<div class="visual">
+				<div class="visual" data-anim="slowtest"><!-- Static fallback; js/anim/slowtest.js replaces it. -->
 					<svg viewBox="0 0 960 300" role="img" aria-label="Testing by hand: a boat goes out, people fill a bottle with lake water, and a lab tests it. It is slow and costs a lot." class="svgtext">
 						<g transform="translate(40,10)">
 							<rect width="240" height="200" rx="22" fill="#fff" stroke="#c9d6e3" stroke-width="3"/>
@@ -569,11 +580,21 @@
 							<li><i>1</i>Foam float ring</li>
 							<li><i>5</i>Waterline</li>
 							<li><i>6</i>Float point</li>
-							<li><i>7</i>Heavy point, far below</li>
+							<li><i>7</i>Heavy point, just below</li>
 							<li><i>9</i>Weights</li>
 						</ul>
 					</div>
 				</div>
+			</div>
+		</section>
+
+		<section class="slide" data-part="5 · Our 3D model">
+			<div class="inner">
+				<p class="kicker">5 · Our 3D model</p>
+				<h2 class="t">Why it doesn’t tip over</h2>
+				<p class="line wide">Foam pushes up. Weights pull it back.</p>
+				<div class="visual" data-anim="upright" data-anim-mode="float"></div>
+				<p class="note-small">Drawing, not a test. In our design the two points are much closer together.</p>
 			</div>
 		</section>
 
@@ -601,7 +622,7 @@
 				<p class="kicker">5 · Our 3D model</p>
 				<h2 class="t">The two-light trick</h2>
 				<p class="line">Algae glow. Mud does not!</p>
-				<div class="visual">
+				<div class="visual" data-anim="twolight"><!-- Static fallback; js/anim/twolight.js replaces it. -->
 					<svg viewBox="0 0 1000 520" style="max-height:56dvh" role="img" aria-label="Under blue light, green algae and blue-green algae both glow red, and mud does not glow. Under orange light, blue-green algae glow much more than green algae, and mud still does not glow." class="svgtext">
 						<g font-size="26" font-weight="800" text-anchor="middle" fill="#0b1220">
 							<text x="380" y="40">Green algae</text>
@@ -645,6 +666,15 @@
 					</svg>
 				</div>
 				<p class="credit">Two lights and one sensor tell mud, green algae and blue-green algae apart.</p>
+			</div>
+		</section>
+
+		<section class="slide" data-part="5 · Our 3D model">
+			<div class="inner">
+				<p class="kicker">5 · Our 3D model</p>
+				<h2 class="t">The zigzag path</h2>
+				<p class="line">A dark hood keeps sunlight out.</p>
+				<div class="visual" data-anim="darkhood"></div>
 			</div>
 		</section>
 
@@ -751,6 +781,16 @@
 					</svg>
 				</div>
 				<p class="credit">A simple drawing of our 3D model, not to scale.</p>
+			</div>
+		</section>
+
+		<section class="slide" data-part="6 · What experts said about our design">
+			<div class="inner">
+				<p class="kicker">6 · What experts said about our design</p>
+				<h2 class="t">Why low and wide?</h2>
+				<p class="line wide">Low and wide rocks less in the waves.</p>
+				<div class="visual" data-anim="upright" data-anim-mode="compare"></div>
+				<p class="note-small">Drawing of the idea, not test results.</p>
 			</div>
 		</section>
 
@@ -874,6 +914,13 @@
 
 	<script src="js/bioglow-experts.js?v=2026-11-03b"></script>
 	<script src="js/team-mode.js"></script>
+	<!-- Playable animations (press Play on the slide). Each mounts on its [data-anim] box. -->
+	<script src="js/anim/bloom.js?v=2026-12-22"></script>
+	<script src="js/anim/slowtest.js?v=2026-12-22"></script>
+	<script src="js/anim/upright.js?v=2026-12-22"></script>
+	<script src="js/anim/twolight.js?v=2026-12-22"></script>
+	<script src="js/anim/darkhood.js?v=2026-12-22"></script>
+	<script src="js/anim/print.js?v=2026-12-22"></script>
 	<script>
 	(function () {
 		var X = window.AF1_EXPERTS;
