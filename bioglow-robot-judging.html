@@ -300,6 +300,14 @@
 			ul.key{ font-size:24px; } .split.lab img{ max-height:430px; } pre.code{ font-size:21px; } pre.code.big-code{ font-size:28px; } .proof{ padding:14px 30px; margin:26px auto 14px; } .proof b{ font-size:52px; } .proof span{ font-size:24px; }
 			ul.credits{ font-size:20px; } .visual.cells svg{ max-height:470px; }
 		}
+		/* Photos of our team, next to the words. */
+		.withpic{ display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:clamp(16px,2.6vw,40px); align-items:center; max-width:1240px; margin:0 auto; } .withpic .shot{ display:block; width:100%; height:clamp(220px,50vh,520px); object-fit:cover; object-position:50% 35%; border-radius:14px; }
+		.shot.end{ display:block; margin:18px auto 0; width:auto; max-width:100%; height:clamp(180px,42vh,440px); object-fit:cover; border-radius:14px; }
+		.withpic .shot.whole{ width:auto; max-width:100%; height:min(62vh,640px); margin:0 auto; }
+		@media screen and (max-width:860px){ .withpic .shot.whole{ height:34vh; } } @media print{ .withpic ol.path{ flex-wrap:nowrap; } .withpic ol.path li{ width:150px; padding:14px 8px; } .withpic ol.path li b{ font-size:24px; } .withpic .shot.whole{ height:520px; } }
+		.shotcap{ font-size:clamp(14px,1.3vw,18px); color:var(--soft); margin:8px 0 0; }
+		@media screen and (max-width:860px){ .withpic{ grid-template-columns:1fr; } .withpic .shot{ height:30vh; } .shot.end{ height:30vh; } }
+		@media print{ .withpic .shot{ height:470px; } .shot.end{ height:400px; } .shotcap{ font-size:18px; } }
 	</style>
 </head>
 <body>
@@ -493,9 +501,12 @@
 			<div class="inner">
 				<p class="kicker">4 · Code 1: driving straight</p>
 				<h2 class="t">Our robot runs custom Python code</h2>
+				<div class="withpic">
 				<div class="vs">
 					<div><span class="when">Last year</span><b>The robot’s built-in drive commands</b></div>
 					<div class="now"><span class="when">This year</span><b>Custom code, in Python</b></div>
+				</div>
+					<img class="shot" width="900" height="1152" src="img/people/coding.webp" alt="A student types code on a laptop, next to LEGO models." />
 				</div>
 			</div>
 		</section>
@@ -648,12 +659,17 @@ finish()</pre>
 		<section class="slide" data-part="8 · What we learned · Kyle">
 			<div class="inner">
 				<p class="kicker">8 · What we learned</p>
+				<div class="withpic">
+					<div>
 				<p class="big">A robot is never perfect the first time.</p>
 				<ol class="path" style="margin-top:22px;">
 					<li><b>Test</b></li>
 					<li><b>Look at the data</b></li>
 					<li class="end"><b>Fix it</b></li>
 				</ol>
+					</div>
+					<img class="shot whole" width="900" height="1152" src="img/people/robot-check.webp" alt="Two students get the robot ready in the home area of the field." />
+				</div>
 			</div>
 		</section>
 
@@ -662,6 +678,7 @@ finish()</pre>
 				<div class="logo" aria-hidden="true"></div>
 				<p class="big">Thank you!</p>
 				<p class="line wide" style="margin-top:16px;">Do you have any questions?</p>
+				<img class="shot end" width="900" height="1152" src="img/people/at-the-field.webp" alt="Two students smile at the robot on the BIOGLOW field." />
 				<p class="team">AI Future 1 · Team 65773 · Queens · aifuture1.org</p>
 			</div>
 		</section>
