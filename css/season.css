@@ -65,3 +65,9 @@ footer{ margin-top:28px; font-size:13px; color:rgba(11,18,32,.65); line-height:1
 .status{ display:flex; gap:12px; align-items:center; background:#fece00; color:#0b1220; border-radius:4px; padding:11px 16px; margin:0 0 14px; font-size:15.5px; line-height:1.45; }
 .status b{ font-family:var(--mono); white-space:nowrap; }
 @media screen and (max-width:760px){ .status{ display:block; } .status b{ display:block; } }
+/* Photos of our team at work. */
+.people{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; } .people figure{ margin:0; } .people img{ height:300px; object-fit:cover; object-position:50% 40%; border-radius:4px; }
+.people.two{ grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:14px; } .people.two img{ height:380px; object-position:50% 8%; }
+.people.wide{ grid-template-columns:2.2fr 1fr; } .people.wide img{ height:400px; }
+@media screen and (max-width:760px){ .people, .people.wide, .people.two{ grid-template-columns:1fr; } .people img, .people.wide img, .people.two img{ height:auto; } }
+@media print{ .people img, .people.wide img, .people.two img{ height:230px; } }
