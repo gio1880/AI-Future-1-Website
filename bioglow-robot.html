@@ -4,7 +4,7 @@
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width,initial-scale=1" />
 	<title>Robot Design &amp; Programming · BIOGLOW 2026–27 · AI Future 1</title>
-	<meta name="description" content="How AI Future 1 programs its SPIKE Prime robot for BIOGLOW 2026–27: easy commands, gyro and PID driving, tuning experiments and a dashboard that logs every run." />
+	<meta name="description" content="How AI Future 1 programs its SPIKE Prime robot for BIOGLOW 2026–27: easy commands, gyro and PID driving, tuning experiments, our attachments and our test results." />
 	<meta property="og:type" content="website" />
 	<meta property="og:site_name" content="AI Future 1 · FLL Team #65773" />
 	<meta property="og:title" content="Robot Design &amp; Programming 2026–27 · AI Future 1" />
@@ -16,55 +16,35 @@
 	<meta name="twitter:card" content="summary_large_image" />
 	<link rel="icon" href="img/favicon.png" type="image/png" />
 	<link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+	<link rel="stylesheet" href="css/season.css?v=2026-12-23c" />
 	<style>
-		body{ font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial; margin:0; background:#f6f1e6; color:#0b1220; }
-		.wrap{ max-width:900px; margin:48px auto; padding:24px; }
-		header{ display:flex; align-items:center; gap:16px; }
-		.logo{ width:56px; height:56px; border-radius:12px; background:linear-gradient(135deg,#073e77,#fece00); box-shadow:0 8px 30px rgba(7,62,119,.12); flex:none; }
-		h1{ margin:0 0 6px; font-size:28px; }
-		h2{ margin:0 0 10px; }
-		h3{ margin:18px 0 6px; font-size:17px; }
-		.sub{ font-size:13px; color:rgba(11,18,32,.68); }
-		.back{ display:inline-block; margin:0 0 14px; font-size:14px; }
-		p{ line-height:1.55; color:#233; margin:0 0 10px; }
-		p.lead{ margin:12px 0 18px; }
-		ul, ol{ line-height:1.55; color:#233; margin:0 0 10px; padding-left:22px; }
-		li{ margin:3px 0; }
-		.badges{ display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 20px; }
-		.badge{ background:#fff; border:1px solid rgba(11,18,32,.08); padding:8px 12px; border-radius:999px; font-size:13px; }
-		.card{ background:rgba(255,255,255,.9); padding:16px; border-radius:12px; border:1px solid rgba(11,18,32,.06); }
-		.card + .card{ margin-top:16px; }
-		.season{ border-left:6px solid #fece00; }
-		.note{ background:#fff8d6; border-left:4px solid #fece00; padding:10px 12px; border-radius:8px; margin:10px 0; }
-		.note p:last-child{ margin:0; }
-		.grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start; }
 		pre{ background:#0b1f3a; color:#e8eef8; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:14px; line-height:1.5; margin:8px 0 12px; }
 		code{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 		p code, li code, td code{ background:#efe8d8; padding:1px 5px; border-radius:4px; font-size:.92em; }
 		pre .c{ color:#9fb3cf; }
-		table{ border-collapse:collapse; width:100%; font-size:14px; }
-		th, td{ text-align:left; padding:7px 8px; border-bottom:1px solid rgba(11,18,32,.08); vertical-align:top; }
-		th{ font-size:13px; color:rgba(11,18,32,.68); }
-		.tablewrap{ overflow-x:auto; }
-		figure{ margin:14px 0 6px; }
-		figure a{ display:block; }
-		figure img{ display:block; width:100%; height:auto; background:#fff; border-radius:10px; border:1px solid rgba(11,18,32,.08); }
-		figcaption{ font-size:14px; color:#233; margin-top:8px; line-height:1.5; }
 		.loop{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:10px 0 14px; }
 		.loop div{ background:#fff; border:1px solid rgba(11,18,32,.08); border-radius:10px; padding:10px 12px; font-size:14px; line-height:1.4; }
 		.loop b{ display:block; color:#073e77; font-size:15px; margin-bottom:3px; }
-		a.btn{ display:inline-block; margin:8px 6px 0 0; padding:10px 14px; border-radius:10px; text-decoration:none; color:#072b55; background:#fece00; font-weight:600; }
-		a.btn.blue{ background:#073e77; color:#fff; }
-		a.btn.plain{ background:#fff; border:1px solid rgba(11,18,32,.12); }
-		a{ color:#073e77; }
 		.files li{ font-size:14px; }
-		@media (max-width:760px){
-			.wrap{ margin:16px auto; padding:16px; }
-			.grid{ grid-template-columns:1fr; }
-			.loop{ grid-template-columns:1fr 1fr; }
-			pre{ font-size:13px; }
-		}
-		footer{ margin-top:28px; font-size:13px; color:rgba(11,18,32,.65); line-height:1.6; }
+		.robotpics{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+		.atts{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin:10px 0; }
+		.robotpics figure, .atts figure{ margin:0; }
+		.robotpics img{ aspect-ratio:4/3; object-fit:cover; }
+		.atts img{ aspect-ratio:3/4; object-fit:cover; }
+		.atts figcaption{ font-size:13px; line-height:1.35; }
+		td.num{ white-space:nowrap; }
+		@media (max-width:760px){ .robotpics{ grid-template-columns:1fr; } .atts{ grid-template-columns:1fr 1fr; } }
+		.ex button:focus-visible, input[type=range]:focus-visible{ outline:3px solid #fece00; outline-offset:2px; }
+		.ex{ border:1px solid var(--rule); border-radius:4px; padding:14px; margin:12px 0; }
+		.ex button{ font:inherit; font-size:15px; font-weight:600; border:1px solid var(--navy); background:#fff; color:var(--navy); border-radius:4px; padding:9px 14px; cursor:pointer; } .ex button[aria-pressed=true], #ex-play{ background:var(--navy); color:#fff; }
+		#ex-pick, .ctl{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; } .ctl input{ flex:1 1 200px; accent-color:var(--navy); min-height:32px; } #ex-play{ min-width:98px; }
+		.exgrid{ display:grid; grid-template-columns:minmax(0,1fr) 250px; gap:18px; margin:12px 0; align-items:start; } #ex-map svg{ display:block; width:100%; height:auto; max-height:460px; border:1px solid var(--rule); background:#fff; }
+		.read b{ display:block; font:700 17px/1.35 var(--mono); margin:2px 0 10px; overflow-wrap:anywhere; color:var(--navy); } .read dl{ display:grid; grid-template-columns:auto 1fr; gap:7px 12px; margin:0; font-size:14.5px; } .read dt{ color:#4a5a6e; } .read dd{ margin:0; text-align:right; font:700 15.5px var(--mono); } #ex-slip{ font-size:14px; margin:12px 0 0; min-height:62px; }
+		.ok{ color:#1d6b33; } .mid{ color:#7a5200; } .bad{ color:#b3261e; } td.ok, td.mid, td.bad{ font-weight:700; white-space:nowrap; } tr.on td{ background:#fff3b8; } #ex-table td, #turn-table td{ font-variant-numeric:tabular-nums; }
+		.calc{ background:#eef3f8; padding:12px 16px; border-radius:4px; } .calc input{ width:100%; accent-color:var(--navy); } .calc output, .calc b{ font-family:var(--mono); color:var(--navy); }
+		@media (max-width:760px){ .loop{ grid-template-columns:1fr 1fr; } pre{ font-size:13px; } }
+		@media screen and (max-width:760px){ .exgrid{ grid-template-columns:1fr; } #ex-slip{ min-height:0; } }
+		@media print{ .ex .ctl, #ex-pick, .calc{ display:none; } .ex{ break-inside:avoid; } .atts{ grid-template-columns:repeat(5,1fr); } .robotpics{ grid-template-columns:1fr 1fr; } }
 	</style>
 </head>
 <body>
@@ -78,18 +58,80 @@
 			</div>
 		</header>
 
-		<p class="lead">Our robot is a LEGO SPIKE Prime robot that we program in Python with <a href="https://pybricks.com/" target="_blank" rel="noreferrer">Pybricks</a>. This season we write our missions with short, easy commands. A library underneath keeps the robot driving straight, and every run is saved so we can compare our tries with real numbers.</p>
+		<p class="lead">Our robot is a LEGO SPIKE Prime robot that we program in Python with <a href="https://pybricks.com/" target="_blank" rel="noreferrer">Pybricks</a>. This season we write our missions with short, easy commands. Custom code underneath keeps the robot driving straight, and our runs are saved so we can compare our tries with real numbers.</p>
 
-		<div class="badges">
-			<div class="badge">SPIKE Prime + Pybricks (Python)</div>
-			<div class="badge">2 drive motors + 2 arm motors</div>
-			<div class="badge">Every run logged</div>
-		</div>
+		<dl class="spec" aria-label="Robot specs">
+			<div><dt>Hub</dt><dd>SPIKE Prime</dd><small>Python, with Pybricks</small></div>
+			<div><dt>Motors</dt><dd>2 + 2</dd><small>drive on ports A, E · arms on B, F</small></div>
+			<div><dt>Wheels</dt><dd>55 mm</dd><small>1 mm of driving = 2.08° of wheel</small></div>
+			<div><dt>Track width</dt><dd>137.5 mm</dd><small>found with turn tests, used by the code</small></div>
+			<div><dt>Top speed</dt><dd>480 mm/s</dd><small>speeds up at 3,000 mm/s²</small></div>
+			<div><dt>Turning speed</dt><dd>300 °/s</dd><small>at 100% speed</small></div>
+			<div><dt>Control loop</dt><dd>up to 200 /s</dd><small>a 5 ms wait after each check</small></div>
+			<div><dt>Arm gears</dt><dd>0.6 and 1.67</dd><small>motor degrees for 1 arm degree, left and right</small></div>
+			<div><dt>Control code</dt><dd>1,412 lines</dd><small>two Python files, notes included</small></div>
+			<div><dt>Runs</dt><dd>6 + 1</dd><small>six mission runs and one crossing run</small></div>
+			<div><dt>Runs saved</dt><dd>680</dd><small>6,746 moves, Oct 27 to Dec 19</small></div>
+			<div><dt>Battery check</dt><dd>7.5 V</dd><small>below this, the hub light turns orange</small></div>
+		</dl>
 
 		<main>
-			<section class="card season" aria-labelledby="easy-title">
+			<section class="card season" aria-labelledby="robot-title">
+				<h2 id="robot-title">Our robot and attachments</h2>
+				<div class="robotpics">
+					<figure><img decoding="async" width="900" height="611" src="img/bioglow/robot-talk/robot-side.webp" alt="Our robot on the BIOGLOW field, seen from the side. It is low, with black tires and colorful beams." /><figcaption>Low to the ground, so it doesn't tip over and it drives straighter.</figcaption></figure>
+					<figure><img decoding="async" width="1300" height="963" src="img/bioglow/robot-talk/robot-top.webp" alt="Our robot from above: two black wheels, two tan arm gears in the middle and the white hub." /><figcaption>From above: two drive wheels, two arm gears and the hub.</figcaption></figure>
+				</div>
+				<h3>Five attachments, five ways to connect</h3>
+				<p>A lot of teams use one big plate that every attachment snaps onto. We don't. Each attachment has its own way to connect to the robot, so we can build it exactly for its mission. These are our first versions. We call them <b>Iteration 1</b> (December 11), so we can compare when we change them.</p>
+				<div class="atts">
+					<figure><img loading="lazy" decoding="async" width="675" height="900" src="img/bioglow/attachments-v1/attachment-1-v1.webp" alt="Attachment 1. A yellow and a black frame with a long brown arm, a black blade and a yellow hook." /><figcaption><b>1.</b> Long arm with a black blade, and an arm with a hook</figcaption></figure>
+					<figure><img loading="lazy" decoding="async" width="675" height="900" src="img/bioglow/attachments-v1/attachment-2-v1.webp" alt="Attachment 2. A geared arm with a green and yellow hook on its own frame." /><figcaption><b>2.</b> Geared arm with a green and yellow hook</figcaption></figure>
+					<figure><img loading="lazy" decoding="async" width="675" height="900" src="img/bioglow/attachments-v1/attachment-3-v1.webp" alt="Attachment 3. A blue frame with an orange and black arm that reaches down to a yellow hook." /><figcaption><b>3.</b> Blue frame with an arm that reaches down</figcaption></figure>
+					<figure><img loading="lazy" decoding="async" width="675" height="900" src="img/bioglow/attachments-v1/attachment-4-v1.webp" alt="Attachment 4. A blue frame with a long gray and yellow arm that reaches to the side." /><figcaption><b>4.</b> Blue frame with a long side arm</figcaption></figure>
+					<figure><img loading="lazy" decoding="async" width="675" height="900" src="img/bioglow/attachments-v1/attachment-5-v1.webp" alt="Attachment 5. A frame with a red and white fork in front and an orange cup on a rod." /><figcaption><b>5.</b> Red and white fork, and an orange cup</figcaption></figure>
+				</div>
+				<h3>Our runs, in match order</h3>
+				<p>Tricky missions can throw the robot off course. So those get their own run (★): the robot comes back and starts fresh.</p>
+				<div class="tablewrap">
+					<table>
+						<thead><tr><th>Order</th><th>Run</th><th>Missions</th><th>Side of the field</th></tr></thead>
+						<tbody>
+							<tr><td>1</td><td class="num"><b>Run E</b></td><td>6, 7, 11, 12, 13</td><td>Blue</td></tr>
+							<tr><td>2</td><td class="num"><b>Run H</b></td><td>No mission: it drives the robot across the field</td><td>Blue to red</td></tr>
+							<tr><td>3</td><td class="num"><b>Run F ★</b></td><td>3</td><td>Red</td></tr>
+							<tr><td>4</td><td class="num"><b>Run B ★</b></td><td>2</td><td>Red</td></tr>
+							<tr><td>5</td><td class="num"><b>Run A</b></td><td>4, 5</td><td>Red</td></tr>
+							<tr><td>6</td><td class="num"><b>Run D</b></td><td>8, 9</td><td>Red</td></tr>
+							<tr><td>7</td><td class="num"><b>Run G</b></td><td>1, then across the field</td><td>Red</td></tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+
+			<section class="card" aria-labelledby="system-title">
+				<h2 id="system-title">How the whole system fits together</h2>
+				<p>A run file says <b>what</b> to do. The control code works out <b>how</b>. The sensors tell it what really happened, and every move is saved so we can check it later.</p>
+				<div class="scroll" tabindex="0" role="group" aria-label="Diagram"><svg viewBox="0 0 960 420" role="img" aria-label="System diagram. Seven run files call robot.py, which calls robot_master.py, which runs four motors. The gyro, battery and motor angles go back to robot_master.py. After each move a log line goes to the laptop: collect_runs.py saves one CSV file for each run and the dashboard shows it. Then we change one thing and test again." class="dia "><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#073e77"/></marker></defs><rect x="10" y="10" width="940" height="250" rx="4" fill="#eef3f8" stroke="#b9c4d2" stroke-width="1.2"/><text x="22" y="30" font-size="12.5" font-weight="700" letter-spacing="1" fill="#073e77">ON THE ROBOT (SPIKE PRIME HUB)</text><rect x="10" y="290" width="940" height="120" rx="4" fill="#eef3f8" stroke="#b9c4d2" stroke-width="1.2"/><text x="22" y="310" font-size="12.5" font-weight="700" letter-spacing="1" fill="#073e77">ON THE LAPTOP</text><rect x="30" y="50" width="185" height="84" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="122.5" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Run_A … Run_H</text><text x="122.5" y="107" text-anchor="middle" font-size="13.5" fill="#4a5a6e">our missions · 191 lines</text><rect x="265" y="50" width="185" height="84" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="357.5" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">robot.py</text><text x="357.5" y="107" text-anchor="middle" font-size="13.5" fill="#4a5a6e">easy commands · 341 lines</text><rect x="500" y="50" width="210" height="84" rx="3" fill="#073e77" stroke="#073e77" stroke-width="1.6"/><text x="605.0" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">robot_master.py</text><text x="605.0" y="107" text-anchor="middle" font-size="13.5" fill="#fff">control code · 1,071 lines</text><rect x="775" y="50" width="160" height="84" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="855.0" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">4 motors</text><text x="855.0" y="107" text-anchor="middle" font-size="13.5" fill="#4a5a6e">drive A, E · arms B, F</text><path d="M215 92H263" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M450 92H498" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><text x="239" y="82" text-anchor="middle" font-size="12" font-weight="400" fill="#4a5a6e">drive()</text><text x="474" y="82" text-anchor="middle" font-size="12" font-weight="400" fill="#4a5a6e">mm, °</text><path d="M710 80H773" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><text x="742" y="72" text-anchor="middle" font-size="12" font-weight="400" fill="#4a5a6e">speed</text><rect x="775" y="180" width="160" height="62" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="855.0" y="207" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">Motor sensors</text><text x="855.0" y="226" text-anchor="middle" font-size="13.5" fill="#4a5a6e">angle of each motor</text><rect x="565" y="180" width="145" height="62" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="637.5" y="207" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">Gyro, battery</text><text x="637.5" y="226" text-anchor="middle" font-size="13.5" fill="#4a5a6e">in the hub</text><path d="M855 134V178" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M637 180V136" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M775 211H742V118H712" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M530 134V318" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><text x="522" y="282" text-anchor="end" font-size="13" font-weight="400" fill="#4a5a6e">one log line after each move</text><rect x="500" y="320" width="210" height="70" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="605.0" y="351" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">collect_runs.py</text><text x="605.0" y="370" text-anchor="middle" font-size="13.5" fill="#4a5a6e">listens and saves</text><rect x="265" y="320" width="185" height="70" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="357.5" y="351" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">CSV files</text><text x="357.5" y="370" text-anchor="middle" font-size="13.5" fill="#4a5a6e">680 runs saved</text><rect x="30" y="320" width="185" height="70" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="122.5" y="351" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">Dashboard</text><text x="122.5" y="370" text-anchor="middle" font-size="13.5" fill="#4a5a6e">planned next to measured</text><path d="M500 355H452" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M265 355H217" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M190 320V136" fill="none" stroke="#073e77" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ah)"/><text x="200" y="240" text-anchor="start" font-size="13" font-weight="400" fill="#4a5a6e">change one thing, test again</text></svg></div><p class="swipe">Swipe the drawing sideways to see all of it.</p>
+				<p class="sub">Line counts are from December 22, 2026, with notes and blank lines.</p>
+			</section>
+
+			<section class="card" aria-labelledby="work-title">
+				<h2 id="work-title">Our team at work</h2>
+				<div class="people">
+					<figure><img loading="lazy" decoding="async" width="900" height="1152" src="img/people/coding.webp" alt="A student types code on a laptop, next to LEGO models." /><figcaption>Coding on the laptop, October 24.</figcaption></figure>
+					<figure><img loading="lazy" decoding="async" width="900" height="1152" src="img/people/robot-check.webp" alt="Two students get the robot ready in the home area of the field." /><figcaption>Getting the robot ready for a run, November 14.</figcaption></figure>
+					<figure><img loading="lazy" decoding="async" width="900" height="960" src="img/people/robot-hands.webp" alt="Hands set the robot down in the home area." /><figcaption>Setting the robot down in the home area, November 14.</figcaption></figure>
+				</div>
+				<div class="people two">
+					<figure><img loading="lazy" decoding="async" width="1000" height="1007" src="img/people/start-run.webp" alt="A student holds a laptop and reaches for a robot on the BIOGLOW field." /><figcaption>Getting a robot ready at class, October 24.</figcaption></figure>
+					<figure><img loading="lazy" decoding="async" width="752" height="767" src="img/people/practice-tournament.webp" alt="Students in a gym at a practice tournament. One looks at a phone." /><figcaption>At our practice tournament, December 13.</figcaption></figure>
+				</div>
+			</section>
+
+			<section class="card" aria-labelledby="easy-title">
 				<h2 id="easy-title">How we program: easy commands</h2>
-				<p>Our coach wrote two files for us. <code>robot_master.py</code> does all the hard math. <code>robot.py</code> turns it into easy commands. We write each mission run in its own short file, using only the easy commands. Here is an example run:</p>
+				<p>Our robot runs custom Python code. One file, <code>robot_master.py</code>, does all the hard math. Another file, <code>robot.py</code>, turns it into easy commands. We write each mission run in its own short file, using the easy commands. Here is an example:</p>
 <pre><code>from robot import *
 
 gears(left=[20, [12, 12], 12])  <span class="c"># the gears on the left arm, motor first</span>
@@ -101,7 +143,8 @@ turn(90)            <span class="c"># turn right 90 degrees</span>
 left_arm(90)        <span class="c"># move the left arm to 90 degrees</span>
 drive(-300)         <span class="c"># back 300 mm</span>
 finish()            <span class="c"># relax the arms and print a summary</span></code></pre>
-				<h3>The cheat sheet</h3>
+				<details>
+					<summary>The cheat sheet: every command</summary>
 				<p>The top of <code>robot.py</code> is a cheat sheet, so nobody has to remember every command. The main rule is easy: <b>+ means forward or right, − means backward or left.</b></p>
 				<div class="tablewrap">
 					<table>
@@ -114,43 +157,82 @@ finish()            <span class="c"># relax the arms and print a summary</span><
 							<tr><td><code>left_arm(90)</code></td><td>Move an arm <b>to</b> an angle. The code works out the gears for us.</td></tr>
 							<tr><td><code>left_arm.by(-20)</code></td><td>Move an arm <b>by</b> an amount from where it is.</td></tr>
 							<tr><td><code>left_arm(90, wait=False)</code></td><td>Start the arm and keep going, so the arm moves while the robot drives.</td></tr>
+							<tr><td><code>left_arm(90, speed=60, accel=1500, decel=900)</code></td><td>An arm move tuned in our Arm Lab: how fast it goes, speeds up and slows down.</td></tr>
+							<tr><td><code>left_arm.homing("up")</code></td><td>Before the run, find the arm's top stop instead of the bottom one.</td></tr>
 							<tr><td><code>square()</code></td><td>Back gently into a wall to straighten up.</td></tr>
 							<tr><td><code>start("Run 1")</code> / <code>finish()</code></td><td>Start and end every run. The name is what the dashboard shows.</td></tr>
 						</tbody>
 					</table>
 				</div>
-				<p style="margin-top:10px;">Arms have gears between the motor and the arm. We just type the gear teeth in order, like <code>[20, [12, 12], 12]</code> (two gears on the same axle go in brackets), and the code turns "move the arm to 90°" into the right number of motor degrees.</p>
+				</details>
 			</section>
 
 			<section class="card" aria-labelledby="straight-title">
-				<h2 id="straight-title">How the robot drives straight: gyro + PID</h2>
-				<p>Two motors never turn at exactly the same speed, and wheels slip a little. If the robot just turned both motors on, it would curve. So <code>robot_master.py</code> checks and fixes the direction about every 5 milliseconds (200 times a second).</p>
-				<div class="loop">
-					<div><b>1. Measure</b>The gyro sensor in the hub says which way the robot is pointing.</div>
-					<div><b>2. Compare</b>How far is that from the direction it should be pointing? That difference is the "error".</div>
-					<div><b>3. Fix</b>Speed up one wheel and slow down the other to turn back.</div>
-					<div><b>4. Repeat</b>Do it again, about 200 times a second.</div>
+				<h2 id="straight-title">The control loop: how the robot drives straight</h2>
+				<p>Two motors never turn at exactly the same speed, and wheels slip a little. So the code measures, compares and fixes, then waits 5 ms and does it again: up to 200 times a second.</p>
+				<div class="scroll" tabindex="0" role="group" aria-label="Diagram"><svg viewBox="0 0 1000 520" role="img" aria-label="Control loop for driving straight. The speed plan gives a planned speed, with a small feed-forward push, plus 6 times the distance error. The target heading minus the gyro heading gives a heading error. P is 15 times that error and D is 0.1 times the turning speed. The fix is added to the left wheel and taken away from the right wheel. D is taken away, so it calms the turn. Wheel sensors and the gyro measure what happened and the loop repeats." class="dia "><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#073e77"/></marker></defs><text x="20" y="34" text-anchor="start" font-size="13" font-weight="700" fill="#073e77">DISTANCE: how far, how fast</text><text x="20" y="266" text-anchor="start" font-size="13" font-weight="700" fill="#073e77">HEADING: which way we point</text><rect x="20" y="50" width="170" height="80" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="105.0" y="86" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">Speed plan</text><text x="105.0" y="105" text-anchor="middle" font-size="13.5" fill="#4a5a6e">speed up · cruise · slow</text><rect x="250" y="50" width="175" height="80" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="337.5" y="86" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">Feed-forward</text><text x="337.5" y="105" text-anchor="middle" font-size="13.5" fill="#4a5a6e">speed + 0.01 s × accel.</text><path d="M190 90H248" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M425 90H484" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><rect x="250" y="160" width="175" height="62" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="337.5" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">P: 6 × error</text><text x="337.5" y="206" text-anchor="middle" font-size="13.5" fill="#4a5a6e">distance error, mm</text><path d="M105 130V182H248" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M425 180H500V106" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><circle cx="500" cy="90" r="14" fill="#fece00" stroke="#073e77" stroke-width="1.6"/><text x="500" y="96" text-anchor="middle" font-size="18" font-weight="700" fill="#0b1220">+</text><rect x="545" y="50" width="135" height="80" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="612.5" y="86" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">× 2.08</text><text x="612.5" y="105" text-anchor="middle" font-size="13.5" fill="#4a5a6e">mm → wheel °</text><path d="M514 90H543" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M680 90H744" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><rect x="20" y="290" width="170" height="80" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="105.0" y="326" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">Target heading</text><text x="105.0" y="345" text-anchor="middle" font-size="13.5" fill="#4a5a6e">for example 0°</text><rect x="250" y="282" width="175" height="54" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="337.5" y="305" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">P: 15 × error</text><text x="337.5" y="324" text-anchor="middle" font-size="13.5" fill="#4a5a6e">heading error, °</text><rect x="250" y="350" width="175" height="54" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="337.5" y="373" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">D: 0.1 × speed</text><text x="337.5" y="392" text-anchor="middle" font-size="13.5" fill="#4a5a6e">turning speed, °/s</text><path d="M190 306H248" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M425 309H500V314" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M425 377H500V346" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><text x="512" y="366" text-anchor="start" font-size="20" font-weight="700" fill="#0b1220">−</text><text x="512" y="310" text-anchor="start" font-size="18" font-weight="700" fill="#0b1220">+</text><circle cx="500" cy="330" r="14" fill="#fece00" stroke="#073e77" stroke-width="1.6"/><text x="500" y="336" text-anchor="middle" font-size="18" font-weight="700" fill="#0b1220">Σ</text><rect x="545" y="290" width="135" height="80" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="612.5" y="326" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">× 2.5</text><text x="612.5" y="345" text-anchor="middle" font-size="13.5" fill="#4a5a6e">robot ° → wheel °</text><path d="M514 330H543" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M680 330H744" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><circle cx="720" cy="90" r="4" fill="#073e77"/><circle cx="700" cy="330" r="4" fill="#073e77"/><path d="M720 90V280H760V314" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M700 330V150H760V106" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><circle cx="760" cy="90" r="14" fill="#fece00" stroke="#073e77" stroke-width="1.6"/><text x="760" y="96" text-anchor="middle" font-size="18" font-weight="700" fill="#0b1220">+</text><circle cx="760" cy="330" r="14" fill="#fece00" stroke="#073e77" stroke-width="1.6"/><text x="760" y="336" text-anchor="middle" font-size="18" font-weight="700" fill="#0b1220">−</text><rect x="820" y="50" width="150" height="80" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="895.0" y="86" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">Left motor</text><text x="895.0" y="105" text-anchor="middle" font-size="13.5" fill="#4a5a6e">port A</text><rect x="820" y="290" width="150" height="80" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="895.0" y="326" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">Right motor</text><text x="895.0" y="345" text-anchor="middle" font-size="13.5" fill="#4a5a6e">port E</text><path d="M774 90H818" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M774 330H818" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><rect x="250" y="440" width="175" height="56" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="337.5" y="464" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">Gyro</text><text x="337.5" y="483" text-anchor="middle" font-size="13.5" fill="#4a5a6e">measured heading</text><rect x="545" y="440" width="180" height="56" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="635.0" y="464" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">Wheel sensors</text><text x="635.0" y="483" text-anchor="middle" font-size="13.5" fill="#4a5a6e">measured distance</text><path d="M970 90H985V330M970 330H985V468" fill="none" stroke="#073e77" stroke-width="1.8"/><path d="M985 468H727" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M985 468V510H337V498" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><text x="860" y="460" text-anchor="middle" font-size="13.5" font-weight="400" fill="#4a5a6e">the robot moves</text><path d="M545 468H458V208H427" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M337 440V406" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M250 468H222V322H248" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/></svg></div><p class="swipe">Swipe the drawing sideways to see all of it.</p>
+				<h3>One example</h3>
+				<p>The robot points 1° too far right. P multiplies that error by 15, and 2.5 changes robot degrees into wheel degrees.</p>
+				<div class="eq">1° × 15 × 2.5 = 37.5 °/s<br/>left wheel: 37.5 °/s slower · right wheel: 37.5 °/s faster</div>
+				<div class="tablewrap">
+					<table>
+						<thead><tr><th>Part</th><th>What it does</th><th>Driving straight</th><th>Turns</th><th>Arms</th></tr></thead>
+						<tbody>
+							<tr><td><b>P</b></td><td>Far off? Push harder.</td><td>heading 15, distance 6</td><td>8</td><td>4 × the normal setting</td></tr>
+							<tr><td><b>I</b></td><td>Still a little off? Keep pushing.</td><td>not used</td><td>not used</td><td>normal setting</td></tr>
+							<tr><td><b>D</b></td><td>Moving back fast? Ease off, so it doesn't wobble.</td><td>0.1</td><td>not used</td><td>normal setting</td></tr>
+							<tr><td><b>Feed-forward</b></td><td>We know it must speed up, so push a little early.</td><td>0.01 s</td><td>0.01 s</td><td>not set by our code</td></tr>
+						</tbody>
+					</table>
 				</div>
-				<h3>PID, explained</h3>
-				<ul>
-					<li><b>P (proportional):</b> the bigger the error, the bigger the fix. A little off = a small fix. Far off = a big fix.</li>
-					<li><b>D (derivative):</b> watch how fast the robot is turning. If it is already swinging back, ease off so it doesn't wobble from side to side.</li>
-					<li><b>I (integral):</b> if a small error stays for a long time, push a bit harder. Our arms use this (through the motor's own controller) so they don't sag under a load.</li>
-				</ul>
-				<h3>More tricks in the library</h3>
+				<p class="sub">The arms use the controller inside Pybricks, with our settings. "Normal setting" is what Pybricks starts with.</p>
+				<h3>The speed plan</h3>
+				<p>Every drive speeds up, cruises and slows down. This is Run A's 866 mm drive, worked out from the code's settings. It is the <b>plan</b>, not a measurement: our log saves only the end of each move.</p>
+				<div class="scroll" tabindex="0" role="group" aria-label="Diagram"><svg viewBox="0 0 910 300" role="img" aria-label="Line chart of planned speed over time for an 866 millimeter drive. At 60 percent it climbs to 288 millimeters per second, cruises, and stops after 3.10 seconds. At 100 percent it climbs to 480 and stops after 1.96 seconds." class="dia "><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#073e77"/></marker></defs><path d="M70 250H890" stroke="#8a97a8"/><text x="62" y="255.0" text-anchor="end" font-size="13" font-weight="400" fill="#4a5a6e">0</text><path d="M70 208H890" stroke="#dfe5ec"/><text x="62" y="213.0" text-anchor="end" font-size="13" font-weight="400" fill="#4a5a6e">100</text><path d="M70 166H890" stroke="#dfe5ec"/><text x="62" y="171.0" text-anchor="end" font-size="13" font-weight="400" fill="#4a5a6e">200</text><path d="M70 124H890" stroke="#dfe5ec"/><text x="62" y="129.0" text-anchor="end" font-size="13" font-weight="400" fill="#4a5a6e">300</text><path d="M70 82H890" stroke="#dfe5ec"/><text x="62" y="87.0" text-anchor="end" font-size="13" font-weight="400" fill="#4a5a6e">400</text><path d="M70 40H890" stroke="#dfe5ec"/><text x="62" y="45.0" text-anchor="end" font-size="13" font-weight="400" fill="#4a5a6e">500</text><path d="M70 250V256" stroke="#8a97a8"/><text x="70" y="273" text-anchor="middle" font-size="13" font-weight="400" fill="#4a5a6e">0 s</text><path d="M320 250V256" stroke="#8a97a8"/><text x="320" y="273" text-anchor="middle" font-size="13" font-weight="400" fill="#4a5a6e">1 s</text><path d="M570 250V256" stroke="#8a97a8"/><text x="570" y="273" text-anchor="middle" font-size="13" font-weight="400" fill="#4a5a6e">2 s</text><path d="M820 250V256" stroke="#8a97a8"/><text x="820" y="273" text-anchor="middle" font-size="13" font-weight="400" fill="#4a5a6e">3 s</text><text x="14" y="24" text-anchor="start" font-size="13" font-weight="700" fill="#0b1220">Planned speed (mm/s)</text><text x="890" y="292" text-anchor="end" font-size="13" font-weight="400" fill="#4a5a6e">Time</text><path d="M70 250L110.0 48.4H521.0L561.0 250" fill="none" stroke="#c4570a" stroke-width="2.4" stroke-linejoin="round"/><text x="157.5" y="39.400000000000006" text-anchor="start" font-size="14" font-weight="700" fill="#0b1220">100% speed: 480 mm/s, done in 1.96 s</text><path d="M70 250L94.0 129.0H821.7L845.7 250" fill="none" stroke="#2f6fb0" stroke-width="2.4" stroke-linejoin="round"/><text x="157.5" y="120.04000000000002" text-anchor="start" font-size="14" font-weight="700" fill="#0b1220">60% speed (Run A): 288 mm/s, done in 3.10 s</text></svg></div><p class="swipe">Swipe the drawing sideways to see all of it.</p>
+				<details>
+					<summary>More tricks in the control code</summary>
 				<ul>
 					<li><b>A speed plan:</b> every drive speeds up smoothly, cruises, then slows down to stop exactly at the distance. The code knows where the robot <i>should</i> be at each moment and catches up if it falls behind.</li>
 					<li><b>Turns don't add up errors:</b> every turn is measured from where the robot is <i>supposed</i> to be facing, not where it ended up, so a small miss doesn't grow over a run.</li>
 					<li><b>Start-up checks:</b> before a run it checks the battery and waits until the robot is perfectly still before it zeroes the gyro.</li>
 					<li><b>Wall squaring:</b> <code>square()</code> backs gently into a wall until both wheels touch, which fixes any gyro drift.</li>
-					<li><b>Arm homing:</b> at the start, an arm lowers gently onto its stop and calls that spot 0, so arm angles mean the same thing every run.</li>
+					<li><b>Arm homing:</b> at the start, an arm moves gently onto a stop, so the code knows where it is and arm angles mean the same thing every run.</li>
+					<li><b>Slip warning:</b> if the wheels and the gyro disagree by more than 4°, the code warns us that a wheel slipped.</li>
 					<li><b>Safety stops:</b> if the robot turns way off course, or an arm gets stuck, the code stops it and prints a note instead of crashing into things.</li>
 				</ul>
+				</details>
+			</section>
+
+			<section class="card" aria-labelledby="gear-title">
+				<h2 id="gear-title">Gear math: motor degrees to arm degrees</h2>
+				<p>There are gears between each motor and its arm. We count the teeth and type them in, starting at the motor. The code multiplies the gear steps and gets the ratio.</p>
+				<div class="two">
+					<div><svg viewBox="0 0 420 300" role="img" aria-label="Left arm: motor gear 20 teeth, then 12 and 12 teeth on one axle, then arm gear 12 teeth. The arm turns 1.67 times faster than the motor." class="dia "><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#073e77"/></marker></defs><text x="14" y="24" text-anchor="start" font-size="13" font-weight="700" fill="#073e77">LEFT ARM</text><path d="M152.8 107.0L160.9 108.9L160.9 115.1L152.8 117.0L151.5 125.1L158.7 129.4L156.7 135.3L148.4 134.6L144.7 141.9L150.2 148.2L146.5 153.3L138.8 150.0L133.0 155.8L136.3 163.5L131.2 167.2L124.9 161.7L117.6 165.4L118.3 173.7L112.4 175.7L108.1 168.5L100.0 169.8L98.1 177.9L91.9 177.9L90.0 169.8L81.9 168.5L77.6 175.7L71.7 173.7L72.4 165.4L65.1 161.7L58.8 167.2L53.7 163.5L57.0 155.8L51.2 150.0L43.5 153.3L39.8 148.2L45.3 141.9L41.6 134.6L33.3 135.3L31.3 129.4L38.5 125.1L37.2 117.0L29.1 115.1L29.1 108.9L37.2 107.0L38.5 98.9L31.3 94.6L33.3 88.7L41.6 89.4L45.3 82.1L39.8 75.8L43.5 70.7L51.2 74.0L57.0 68.2L53.7 60.5L58.8 56.8L65.1 62.3L72.4 58.6L71.7 50.3L77.6 48.3L81.9 55.5L90.0 54.2L91.9 46.1L98.1 46.1L100.0 54.2L108.1 55.5L112.4 48.3L118.3 50.3L117.6 58.6L124.9 62.3L131.2 56.8L136.3 60.5L133.0 68.2L138.8 74.0L146.5 70.7L150.2 75.8L144.7 82.1L148.4 89.4L156.7 88.7L158.7 94.6L151.5 98.9Z" fill="#cfdcea" stroke="#0b1220" stroke-width="1.5"/><circle cx="95" cy="112" r="5" fill="#0b1220"/><path d="M227.1 107.2L235.3 108.8L235.3 115.2L227.1 116.8L225.0 124.3L231.4 129.7L228.2 135.3L220.3 132.6L214.8 138.1L217.5 146.0L211.9 149.2L206.5 142.8L199.0 144.9L197.4 153.1L191.0 153.1L189.4 144.9L181.9 142.8L176.5 149.2L170.9 146.0L173.6 138.1L168.1 132.6L160.2 135.3L157.0 129.7L163.4 124.3L161.3 116.8L153.1 115.2L153.1 108.8L161.3 107.2L163.4 99.7L157.0 94.3L160.2 88.7L168.1 91.4L173.6 85.9L170.9 78.0L176.5 74.8L181.9 81.2L189.4 79.1L191.0 70.9L197.4 70.9L199.0 79.1L206.5 81.2L211.9 74.8L217.5 78.0L214.8 85.9L220.3 91.4L228.2 88.7L231.4 94.3L225.0 99.7Z" fill="#fff" stroke="#0b1220" stroke-width="1.5"/><circle cx="194.2" cy="112" r="5" fill="#0b1220"/><circle cx="194.2" cy="112" r="17" fill="#fece00" stroke="#0b1220" stroke-width="1.5"/><circle cx="194.2" cy="112" r="5" fill="#0b1220"/><path d="M301.5 107.2L309.7 108.8L309.7 115.2L301.5 116.8L299.4 124.3L305.8 129.7L302.6 135.3L294.7 132.6L289.2 138.1L291.9 146.0L286.3 149.2L280.9 142.8L273.4 144.9L271.8 153.1L265.4 153.1L263.8 144.9L256.3 142.8L250.9 149.2L245.3 146.0L248.0 138.1L242.5 132.6L234.6 135.3L231.4 129.7L237.8 124.3L235.7 116.8L227.5 115.2L227.5 108.8L235.7 107.2L237.8 99.7L231.4 94.3L234.6 88.7L242.5 91.4L248.0 85.9L245.3 78.0L250.9 74.8L256.3 81.2L263.8 79.1L265.4 70.9L271.8 70.9L273.4 79.1L280.9 81.2L286.3 74.8L291.9 78.0L289.2 85.9L294.7 91.4L302.6 88.7L305.8 94.3L299.4 99.7Z" fill="#cfdcea" stroke="#0b1220" stroke-width="1.5"/><circle cx="268.6" cy="112" r="5" fill="#0b1220"/><text x="95" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#0b1220">20T</text><text x="95" y="224" text-anchor="middle" font-size="13" font-weight="400" fill="#4a5a6e">motor</text><text x="194.2" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#0b1220">12T + 12T</text><text x="194.2" y="224" text-anchor="middle" font-size="13" font-weight="400" fill="#4a5a6e">one axle</text><text x="268.6" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#0b1220">12T</text><text x="268.6" y="224" text-anchor="middle" font-size="13" font-weight="400" fill="#4a5a6e">arm</text><text x="14" y="258" text-anchor="start" font-size="15.5" font-weight="700" fill="#0b1220">(12 ÷ 20) × (12 ÷ 12) = 0.6 motor ° per arm °</text><text x="14" y="282" text-anchor="start" font-size="14" font-weight="400" fill="#4a5a6e">The arm turns 1.67 times faster than the motor.</text></svg><pre><code>gears(left=[20, [12, 12], 12])</code></pre></div>
+					<div><svg viewBox="0 0 420 300" role="img" aria-label="Right arm: motor gear 12 teeth, then 20 and 12 teeth on one axle, then arm gear 12 teeth. The arm turns slower, so it can push harder." class="dia "><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#073e77"/></marker></defs><text x="14" y="24" text-anchor="start" font-size="13" font-weight="700" fill="#073e77">RIGHT ARM</text><path d="M127.9 107.2L136.1 108.8L136.1 115.2L127.9 116.8L125.8 124.3L132.2 129.7L129.0 135.3L121.1 132.6L115.6 138.1L118.3 146.0L112.7 149.2L107.3 142.8L99.8 144.9L98.2 153.1L91.8 153.1L90.2 144.9L82.7 142.8L77.3 149.2L71.7 146.0L74.4 138.1L68.9 132.6L61.0 135.3L57.8 129.7L64.2 124.3L62.1 116.8L53.9 115.2L53.9 108.8L62.1 107.2L64.2 99.7L57.8 94.3L61.0 88.7L68.9 91.4L74.4 85.9L71.7 78.0L77.3 74.8L82.7 81.2L90.2 79.1L91.8 70.9L98.2 70.9L99.8 79.1L107.3 81.2L112.7 74.8L118.3 78.0L115.6 85.9L121.1 91.4L129.0 88.7L132.2 94.3L125.8 99.7Z" fill="#cfdcea" stroke="#0b1220" stroke-width="1.5"/><circle cx="95" cy="112" r="5" fill="#0b1220"/><path d="M252.0 107.0L260.1 108.9L260.1 115.1L252.0 117.0L250.7 125.1L257.9 129.4L255.9 135.3L247.6 134.6L243.9 141.9L249.4 148.2L245.7 153.3L238.0 150.0L232.2 155.8L235.5 163.5L230.4 167.2L224.1 161.7L216.8 165.4L217.5 173.7L211.6 175.7L207.3 168.5L199.2 169.8L197.3 177.9L191.1 177.9L189.2 169.8L181.1 168.5L176.8 175.7L170.9 173.7L171.6 165.4L164.3 161.7L158.0 167.2L152.9 163.5L156.2 155.8L150.4 150.0L142.7 153.3L139.0 148.2L144.5 141.9L140.8 134.6L132.5 135.3L130.5 129.4L137.7 125.1L136.4 117.0L128.3 115.1L128.3 108.9L136.4 107.0L137.7 98.9L130.5 94.6L132.5 88.7L140.8 89.4L144.5 82.1L139.0 75.8L142.7 70.7L150.4 74.0L156.2 68.2L152.9 60.5L158.0 56.8L164.3 62.3L171.6 58.6L170.9 50.3L176.8 48.3L181.1 55.5L189.2 54.2L191.1 46.1L197.3 46.1L199.2 54.2L207.3 55.5L211.6 48.3L217.5 50.3L216.8 58.6L224.1 62.3L230.4 56.8L235.5 60.5L232.2 68.2L238.0 74.0L245.7 70.7L249.4 75.8L243.9 82.1L247.6 89.4L255.9 88.7L257.9 94.6L250.7 98.9Z" fill="#fff" stroke="#0b1220" stroke-width="1.5"/><circle cx="194.2" cy="112" r="5" fill="#0b1220"/><path d="M227.1 107.2L235.3 108.8L235.3 115.2L227.1 116.8L225.0 124.3L231.4 129.7L228.2 135.3L220.3 132.6L214.8 138.1L217.5 146.0L211.9 149.2L206.5 142.8L199.0 144.9L197.4 153.1L191.0 153.1L189.4 144.9L181.9 142.8L176.5 149.2L170.9 146.0L173.6 138.1L168.1 132.6L160.2 135.3L157.0 129.7L163.4 124.3L161.3 116.8L153.1 115.2L153.1 108.8L161.3 107.2L163.4 99.7L157.0 94.3L160.2 88.7L168.1 91.4L173.6 85.9L170.9 78.0L176.5 74.8L181.9 81.2L189.4 79.1L191.0 70.9L197.4 70.9L199.0 79.1L206.5 81.2L211.9 74.8L217.5 78.0L214.8 85.9L220.3 91.4L228.2 88.7L231.4 94.3L225.0 99.7Z" fill="#fece00" stroke="#0b1220" stroke-width="1.5"/><circle cx="194.2" cy="112" r="5" fill="#0b1220"/><path d="M301.5 107.2L309.7 108.8L309.7 115.2L301.5 116.8L299.4 124.3L305.8 129.7L302.6 135.3L294.7 132.6L289.2 138.1L291.9 146.0L286.3 149.2L280.9 142.8L273.4 144.9L271.8 153.1L265.4 153.1L263.8 144.9L256.3 142.8L250.9 149.2L245.3 146.0L248.0 138.1L242.5 132.6L234.6 135.3L231.4 129.7L237.8 124.3L235.7 116.8L227.5 115.2L227.5 108.8L235.7 107.2L237.8 99.7L231.4 94.3L234.6 88.7L242.5 91.4L248.0 85.9L245.3 78.0L250.9 74.8L256.3 81.2L263.8 79.1L265.4 70.9L271.8 70.9L273.4 79.1L280.9 81.2L286.3 74.8L291.9 78.0L289.2 85.9L294.7 91.4L302.6 88.7L305.8 94.3L299.4 99.7Z" fill="#cfdcea" stroke="#0b1220" stroke-width="1.5"/><circle cx="268.6" cy="112" r="5" fill="#0b1220"/><text x="95" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#0b1220">12T</text><text x="95" y="224" text-anchor="middle" font-size="13" font-weight="400" fill="#4a5a6e">motor</text><text x="194.2" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#0b1220">20T + 12T</text><text x="194.2" y="224" text-anchor="middle" font-size="13" font-weight="400" fill="#4a5a6e">one axle</text><text x="268.6" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#0b1220">12T</text><text x="268.6" y="224" text-anchor="middle" font-size="13" font-weight="400" fill="#4a5a6e">arm</text><text x="14" y="258" text-anchor="start" font-size="15.5" font-weight="700" fill="#0b1220">(20 ÷ 12) × (12 ÷ 12) = 1.67 motor ° per arm °</text><text x="14" y="282" text-anchor="start" font-size="14" font-weight="400" fill="#4a5a6e">The arm turns slower, so it can push harder.</text></svg><pre><code>gears(right=[12, [20, 12], 12])</code></pre></div>
+				</div>
+				<h3>Two real moves from Run A</h3>
+				<div class="eq">left_arm(132) → 132 × 0.6 = 79.2 motor degrees<br/>right_arm(-90) → −90 × 1.67 = −150 motor degrees</div>
+				<div class="calc">
+					<label for="gear-in">Try it: move an arm by <output id="gear-deg" for="gear-in">90°</output></label>
+					<input id="gear-in" type="range" min="0" max="180" step="5" value="90" />
+					<div>Left motor turns <b id="gear-l">54°</b> · Right motor turns <b id="gear-r">150°</b></div>
+				</div>
 			</section>
 
 			<section class="card" aria-labelledby="tuning-title">
-				<h2 id="tuning-title">Tuning experiments: what we tried and what we learned</h2>
-				<p>The settings in <code>robot_master.py</code> came from a series of small test programs. Each one changes <b>one number at a time</b> and checks what happens.</p>
+				<h2 id="tuning-title">Engineering log: problem, evidence, change, result</h2>
+				<p>Open a line to see the details.</p>
+				<div class="log">
+					<details><summary><span>Oct</span> The robot drove past every distance</summary><dl><dt>Problem</dt><dd>Drives went too far.</dd><dt>Evidence</dt><dd>The motors could not speed up as fast as the speed plan asked. Their normal limit was 2,000 °/s².</dd><dt>Change</dt><dd>We raised the limit to 20,000 °/s².</dd><dt>Result</dt><dd>On October 27, Run A's 700 mm drive ended between 699.5 and 700.5 mm, 5 times out of 5 (measured by the wheels).</dd></dl></details>
+					<details><summary><span>Oct</span> Fast turns went too far</summary><dl><dt>Problem</dt><dd>At 500 °/s, turns passed the target.</dd><dt>Evidence</dt><dd>They missed by 2 to 4°.</dd><dt>Change</dt><dd>Turning speed went down to 300 °/s.</dd><dt>Result</dt><dd>We did not save a before-and-after test for this one. In later tests, most turns were within 2°.</dd></dl></details>
+					<details><summary><span>Oct 27</span> The arm was "done" too early</summary><dl><dt>Problem</dt><dd>The next command started while the arm was still swinging.</dd><dt>Evidence</dt><dd>The left arm was sent to 90° and logged at 96.7° to 101.7°.</dd><dt>Change</dt><dd>A move is done only when the motor is within 2° and slower than 20 °/s.</dd><dt>Result</dt><dd>The code now waits for the arm to settle.</dd></dl></details>
+					<details><summary><span>Dec 2</span> Turns lagged behind the plan</summary><dl><dt>Problem</dt><dd>Turns missed on November 14.</dd><dt>Evidence</dt><dd>133 turns: middle miss 1.55°, average 1.96°.</dd><dt>Change</dt><dd>Feed-forward: a small extra push while speeding up (0.01 s × acceleration).</dd><dt>Result</dt><dd>December 5, 98 turns: middle miss 0.65°, average 0.87°. The two days had different turns, so it is not a perfect comparison.</dd></dl></details>
+					<details><summary><span>Dec 5</span> The arm stopped before its real stop</summary><dl><dt>Problem</dt><dd>Homing found a false bottom, so every angle was wrong.</dd><dt>Evidence</dt><dd>The last 15° before the stop need 40 to 64 mNm. We pushed with only 50.</dd><dt>Change</dt><dd>Homing now pushes with up to 100 mNm.</dd><dt>Result</dt><dd>In 3 of 3 range tests at 100 mNm it found the same stop, within 3°.</dd></dl></details>
+					<details><summary><span>Dec 12–13</span> Arms get stuck on the field <b class=open>still open</b></summary><dl><dt>Problem</dt><dd>An arm runs out of time before it reaches its angle.</dd><dt>Evidence</dt><dd>On December 13 this happened on 13 of 86 right arm moves. We have not proved what blocks it.</dd><dt>Change</dt><dd>Already in the code: after the planned time plus 0.8 s, the code gives up on that move, holds the arm where it is, and the run goes on.</dd><dt>Result</dt><dd>The run continues, but the mission can fail.</dd></dl></details>
+					<details><summary><span>Dec 19</span> Run B's last turn stops short <b class=open>still open</b></summary><dl><dt>Problem</dt><dd>The 75° turn ended at 62.8° on average in 26 tries. The middle try was about 70°.</dd><dt>Evidence</dt><dd>The wheels turned over 15° more than the gyro measured, on all 72 of Run B's 40° and 75° turns that day. On big turns from December 5 to 13 the usual difference was 1.9°. That is a sign of slipping wheels. All 46 runs also had a low battery.</dd><dt>Change</dt><dd>Nothing yet. We will charge the battery first, then change one thing at a time.</dd><dt>Result</dt><dd>We don't know the reason yet. Run B also got a new arm that day.</dd></dl></details>
+				</div>
+				<details>
+					<summary>The small tests behind the settings</summary>
 				<div class="tablewrap">
 					<table>
 						<thead><tr><th>What was tried</th><th>What it showed</th></tr></thead>
@@ -166,19 +248,54 @@ finish()            <span class="c"># relax the arms and print a summary</span><
 						</tbody>
 					</table>
 				</div>
-				<h3>Surprises that changed the settings</h3>
-				<ul>
-					<li><b>The robot overshot every distance.</b> The motors' normal acceleration limit was too gentle, so the wheels couldn't follow the speed plan. Raising the limit fixed it.</li>
-					<li><b>Our first top speed was impossible.</b> 650 mm per second was set, but the motors top out near 540. It is now 480.</li>
-					<li><b>Fast turns overshot by 2–4°.</b> Turning speed went down from 500 to 300 degrees per second.</li>
-					<li><b>The tape measure was not the best answer.</b> One turning number measured with a tape measure was 2.73, but testing showed 2.5 works better.</li>
-					<li><b>Batteries matter.</b> Tuning was done on a charged battery, so the robot now warns us (and turns its light orange) when the battery is low.</li>
-				</ul>
+					<p>The code's turning number was 2.73 with a tape measure, but turn tests showed 2.5 works better. 2.5 × 55 mm = the 137.5 mm track width above.</p>
+				</details>
+			</section>
+
+			<section class="card" aria-labelledby="explore-title">
+				<h2 id="explore-title">Run explorer: step through a real run</h2>
+				<p>Pick a run, then press Play or move the slider. The dashed line is the plan. The solid line is what the robot's sensors measured.</p>
+				<div class="ex">
+					<div id="ex-pick" role="group" aria-label="Choose a run"></div>
+					<p id="ex-why" style="margin:10px 0 0;"></p>
+					<div class="exgrid">
+						<div>
+							<div id="ex-map"><noscript>The run explorer needs JavaScript.</noscript></div>
+							<div class="key"><span><i class="ln" style="border-top-style:dashed;border-color:#c4570a"></i>Planned</span><span><i class="ln" style="border-color:#2f6fb0"></i>Measured</span><span>Grid: 100 mm</span></div>
+						</div>
+						<div class="read" aria-live="polite">
+							<span id="ex-step" class="sub"></span>
+							<b id="ex-cmd"></b>
+							<dl><dt>Planned</dt><dd id="ex-plan"></dd><dt>Measured</dt><dd id="ex-got"></dd><dt>Missed by</dt><dd id="ex-err"></dd><dt>Time</dt><dd id="ex-time"></dd><dt>Check</dt><dd id="ex-state"></dd></dl>
+							<p id="ex-slip" class="bad"></p>
+						</div>
+					</div>
+					<div class="ctl"><button type="button" id="ex-play">▶ Play</button><button type="button" id="ex-prev" aria-label="Step back">←</button><input id="ex-range" type="range" min="0" max="10" value="0" aria-label="Step" /><button type="button" id="ex-next" aria-label="Step forward">→</button></div>
+					<h3>How far each move missed</h3>
+					<div id="ex-miss" class="chart"></div>
+				</div>
+				<details><summary>Every move in this run, as a table</summary><div class="tablewrap"><table><thead><tr><th>Step</th><th>Command</th><th>Planned</th><th>Measured</th><th>Missed by</th><th>Check</th></tr></thead><tbody id="ex-table"></tbody></table></div></details>
+				<p class="sub">Good: drives within 3 mm, turns within 1°, arms within 2°. Close: within 8 mm, 2.5° and 5°. The measured path is worked out from the wheels and the gyro, not from a camera. It is not a field map. These are the runs as they were that day; the code has changed since.</p>
+			</section>
+
+			<section class="card" aria-labelledby="charts-title">
+				<h2 id="charts-title">What our test data shows</h2>
+				<h3>Long drives: all 93 ended within 1° and 3 mm of the plan</h3>
+				<p>Every drive of 80 to 90 cm from December 5 to 13.</p>
+				<div class="two"><div id="h-head" class="chart"></div><div id="h-dist" class="chart"></div></div>
+				<p class="sub">Heading is measured by the gyro. Distance is measured by the wheels, so a slipping wheel would not show here.</p>
+				<h3>Turns: most are close, but a few big misses matter</h3>
+				<p>Each dot is one turn of 10° or more. The black line is the middle turn of that day.</p>
+				<div class="key"><span><i style="background:#2f6fb0"></i>One turn</span><span><i style="background:#c4570a"></i>Run B's 75° turn, December 19</span><span><i class="md" style="background:#0b1220"></i>Middle turn (median)</span></div>
+				<div id="turn-strip" class="chart"></div>
+				<p><b>December 19:</b> the average miss was 5.5°, but the middle miss was only 1.4°. Three turns failed badly (by 28°, 72° and 97°) and pulled the average up. That is why we look at every turn, not just the average.</p>
+				<details><summary>The turn numbers, as a table</summary><div class="tablewrap"><table><thead><tr><th>Day</th><th>Turns</th><th>Middle miss</th><th>Average miss</th><th>Within 2°</th><th>Worst</th></tr></thead><tbody id="turn-table"></tbody></table></div></details>
+				<p class="sub">The days used different runs and different turns, so this is not a perfect before-and-after test.</p>
 			</section>
 
 			<section class="card" aria-labelledby="data-title">
 				<h2 id="data-title">The run dashboard: every run is logged</h2>
-				<p>After every move, the robot prints one line of data: how far it really drove, what each wheel did, what the gyro says, the arm angle and the time. When we run from our laptop, a small program saves each run as a spreadsheet file (CSV), and a dashboard page shows them all.</p>
+				<p>After every move, the robot prints one line of data: how far it really drove, what each wheel did, what the gyro says, the arm angle and the time. When we run from our laptop, a small program saves each run as a spreadsheet file (CSV), and a dashboard page shows them.</p>
 				<figure>
 					<a href="robot-code/2026-27/robot-data/dashboard.html#run=2026-10-27_212817_RUN-A_4&amp;name=RUN%20A"><img loading="lazy" decoding="async" width="1280" height="860" src="img/bioglow/robot-run-dashboard.webp" alt="Screenshot of the robot run dashboard showing five tries of Run A. One try is open: driving off by 0.5 mm (Great), turning off by 0.9 degrees (Great), arms off by 8.3 degrees (Needs work), and a table of all ten moves with planned and real values." /></a>
 					<figcaption>The dashboard showing one try of Run A. Each move has a "planned" and a "did" number, and green, yellow or red tells us if it was close enough.</figcaption>
@@ -193,28 +310,31 @@ finish()            <span class="c"># relax the arms and print a summary</span><
 					<li><b>The fix:</b> now an arm move only counts as done when the arm is within 2 motor degrees of its target and has almost stopped moving.</li>
 					<li>The right arm also got stuck on one try. It was measured 3 times with a setup program, and its homing direction was fixed the next day.</li>
 				</ul>
+				<p class="sub">The dashboard and files below are a copy with our October 27 runs.</p>
 				<a class="btn blue" href="robot-code/2026-27/robot-data/dashboard.html">Open the run dashboard</a>
-				<a class="btn plain" href="https://github.com/gio1880/AI-Future-1-Website/tree/main/robot-code/2026-27/robot-data/runs" target="_blank" rel="noreferrer">All run files (CSV)</a>
+				<a class="btn plain" href="https://github.com/gio1880/AI-Future-1-Website/tree/main/robot-code/2026-27/robot-data/runs" target="_blank" rel="noreferrer">October 27 run files (CSV)</a>
 			</section>
 
 			<section class="card" aria-labelledby="status-title">
 				<h2 id="status-title">Where we are now</h2>
 				<ul>
-					<li>The easy commands, the driving and arm library, and the run logging all work.</li>
-					<li>Our first mission run (Run A) is written and tested. More mission runs are next.</li>
-					<li>Both arms are set up with their gears. The right arm's range is measured; the left arm's top limit is still a placeholder.</li>
+					<li><b>Working:</b> all six mission runs and the crossing run are written, and we have test data for each one.</li>
+					<li><b>Working:</b> the left arm's range was measured on December 5, and we tune arm moves in our Arm Lab.</li>
+					<li><b>To fix:</b> Run B's last turn stops short (the wheels seem to slip), arms sometimes get stuck, and Run A doesn't work often enough yet.</li>
+					<li><b>To do:</b> charge the battery before every practice, and test the Run B turn again.</li>
 				</ul>
 				<p style="margin:0;">Our next event is the <b>NYC FIRST Founders Edition Qualifier 2 on January 10, 2027</b>.</p>
 			</section>
 
 			<section class="card" aria-labelledby="code-title">
 				<h2 id="code-title">Our code on GitHub</h2>
+				<p>This is a copy from October 29. Our newer code is not in it yet.</p>
 				<ul class="files">
 					<li><a href="https://github.com/gio1880/AI-Future-1-Website/blob/main/robot-code/2026-27/robot.py" target="_blank" rel="noreferrer">robot.py</a>: the easy commands and the cheat sheet</li>
 					<li><a href="https://github.com/gio1880/AI-Future-1-Website/blob/main/robot-code/2026-27/robot_master.py" target="_blank" rel="noreferrer">robot_master.py</a>: gyro-straight driving, PID, arm homing, gear ratios, run logging</li>
-					<li><a href="https://github.com/gio1880/AI-Future-1-Website/blob/main/robot-code/2026-27/run_easy_template.py" target="_blank" rel="noreferrer">run_easy_template.py</a> and <a href="https://github.com/gio1880/AI-Future-1-Website/blob/main/robot-code/2026-27/Run_A.py" target="_blank" rel="noreferrer">Run_A.py</a>: a template and our first mission run</li>
+					<li><a href="https://github.com/gio1880/AI-Future-1-Website/blob/main/robot-code/2026-27/run_easy_template.py" target="_blank" rel="noreferrer">run_easy_template.py</a> and <a href="https://github.com/gio1880/AI-Future-1-Website/blob/main/robot-code/2026-27/Run_A.py" target="_blank" rel="noreferrer">Run_A.py</a>: a template and the first version of Run A</li>
 					<li><a href="https://github.com/gio1880/AI-Future-1-Website/tree/main/robot-code/2026-27/tuning-tests" target="_blank" rel="noreferrer">tuning-tests/</a>: the PID and feed-forward experiments</li>
-					<li><a href="https://github.com/gio1880/AI-Future-1-Website/tree/main/robot-code/2026-27/robot-data" target="_blank" rel="noreferrer">robot-data/</a>: the run saver, the dashboard and every run</li>
+					<li><a href="https://github.com/gio1880/AI-Future-1-Website/tree/main/robot-code/2026-27/robot-data" target="_blank" rel="noreferrer">robot-data/</a>: the run saver, the dashboard and our October 27 runs</li>
 					<li><a href="https://github.com/gio1880/AI-Future-1-Website/tree/main/robot-code/2026-27" target="_blank" rel="noreferrer">The whole 2026–27 code folder</a></li>
 				</ul>
 			</section>
@@ -232,6 +352,8 @@ finish()            <span class="c"># relax the arms and print a summary</span><
 			Built by AI Future 1 with help from Claude.
 		</footer>
 	</div>
+	<script defer src="js/robot-lab-data.js?v=2026-12-22"></script>
+	<script defer src="js/robot-lab.js?v=2026-12-22"></script>
 	<script src="js/team-mode.js" data-present="bioglow-robot-judging.html"></script>
 </body>
 </html>
