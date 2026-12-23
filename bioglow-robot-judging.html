@@ -270,6 +270,15 @@
 		@media screen and (max-width:860px){ .gal.four{ grid-template-columns:repeat(2,minmax(0,1fr)); } .gal.four img{ height:170px; } .sides img, .pair img{ height:210px; } .split.lab img{ max-height:34vh; } .gal.duo img{ height:120px; } .gal.duo img.m3d{ height:80px; } }
 		@media screen and (max-width:560px){ .sides, .pair{ grid-template-columns:1fr; } .proof{ flex-direction:column; gap:2px; } .proof span{ text-align:center; } }
 
+		/* Real values on the slides, and backup slides (press B) */
+		ol.path li code{ display:block; margin-top:8px; font:700 clamp(13px,1.15vw,17px)/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:var(--blue); }
+		.slide .credit{ max-width:none; } @media screen and (max-height:760px) and (min-width:861px){ .visual.runa svg{ max-height:52vh; } }
+		.backup .visual svg{ max-height:70vh; max-height:70dvh; background:#fff; border:1px solid #b9c4d2; border-radius:6px; padding:8px; box-sizing:border-box; width:100%; }
+		.gears{ display:grid; grid-template-columns:1fr 1fr; gap:18px; max-width:1100px; margin:0 auto; }
+		table.log{ border-collapse:collapse; margin:10px auto; background:#fff; border:1px solid #b9c4d2; font-size:clamp(15px,1.6vw,23px); text-align:left; } table.log th, table.log td{ padding:.32em 1em; border-bottom:1px solid #dfe5ec; } table.log td{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; } table.log td:nth-child(n+2), table.log th:nth-child(n+2){ text-align:right; } table.log .bad td{ background:#fff3f4; font-weight:700; }
+		@media screen and (max-width:860px){ .gears{ grid-template-columns:1fr; } table.log th, table.log td{ padding:.4em .5em; } table.log{ font-size:14px; } .backup .scroll{ overflow-x:auto; } .backup .scroll svg{ width:760px; max-width:none; max-height:none; } }
+		@media print{ ol.path li code{ font-size:16px; } .backup .visual svg{ max-height:540px; } .slide.backup::after{ content:"AI Future 1 · Team 65773 · Backup"; } }
+
 		/* Printing: Letter paper, landscape, one slide on each page. */
 		@page{ size:11in 8.5in; margin:0; }
 		@media print{
@@ -496,11 +505,12 @@
 				<p class="kicker">4 · Code 1: what is PID?</p>
 				<h2 class="t">PID is like riding a bike</h2>
 				<div class="pid small">
-					<div><b>P</b><span>Far off? Steer harder.<small>driving + arms</small></span></div>
-					<div><b>I</b><span>Still a little off? Keep pushing.<small>arms only</small></span></div>
-					<div><b>D</b><span>Don’t swing too far the other way.<small>driving + arms</small></span></div>
+					<div><b>P</b><span>Far off? Steer harder.<small>driving: 15 for each 1° off</small></span></div>
+					<div><b>I</b><span>Still a little off? Keep pushing.<small>driving: not used · arms: yes</small></span></div>
+					<div><b>D</b><span>Don’t swing too far the other way.<small>driving: 0.1 × turning speed</small></span></div>
 				</div>
 				<div class="visual" data-robot-anim="nudge"></div>
+				<p class="note-small">A drawing of the idea, not a measurement. The numbers are the settings in our code.</p>
 				<p class="line wide one">Our driving uses <b>P and D</b>. Our arms use <b>all three</b>.</p>
 			</div>
 		</section>
@@ -510,11 +520,12 @@
 				<p class="kicker">4 · Code 1: the gyro</p>
 				<h2 class="t">About 200 times a second</h2>
 				<ol class="path">
-					<li><span class="when">1</span><b>Measure</b> the gyro says which way we point</li>
-					<li><span class="when">2</span><b>Compare</b> how far off are we?</li>
-					<li><span class="when">3</span><b>Fix</b> speed up one wheel, slow the other</li>
-					<li><span class="when">4</span><b>Repeat</b></li>
+					<li><span class="when">1</span><b>Measure</b> the gyro says which way we point <code>1° right</code></li>
+					<li><span class="when">2</span><b>Compare</b> how far off are we? <code>0° − 1° = −1°</code></li>
+					<li><span class="when">3</span><b>Fix</b> speed up one wheel, slow the other <code>left −37.5 °/s<br/>right +37.5 °/s</code></li>
+					<li><span class="when">4</span><b>Repeat</b> up to 200 times a second <code>wait 5 ms</code></li>
 				</ol>
+				<p class="note-small">Example: 1° off × 15 (our P) × 2.5 (robot degrees to wheel degrees) = 37.5 °/s</p>
 				<div class="proof"><b>64 of 64</b><span>long drives (86 cm) ended less than 1° off, Dec 5 to 13</span></div>
 				<p class="line wide" style="margin-top:18px;">The gyro is a sensor in the hub that works like a compass. If the wheels and the gyro disagree, our code warns us: a wheel slipped.</p>
 			</div>
@@ -527,7 +538,7 @@
 				<h2 class="t">Homing: reset to zero</h2>
 				<div class="visual" data-robot-anim="homing"></div>
 				<p class="line wide">Our arms use PID too. That’s new this year. After homing, the robot knows where the arm is.</p>
-				<p class="note-small">In Run A the left arm goes up to its top stop instead. The numbers still count from the bottom.</p>
+				<p class="note-small">The motor turns slowly (60 °/s) and pushes gently (100 mNm at most) until it can’t move for about 0.15 s. In Run A the left arm goes up to its top stop instead. The code calls that spot 191°, counted from the bottom.</p>
 			</div>
 		</section>
 
@@ -567,7 +578,7 @@ drive(-194, 30)           <em># back up</em>
 ...
 finish()</pre>
 				</div>
-				<p class="note-small">Run A (missions 4 + 5), saved Dec 21. The drawing shows the planned moves, sped up. Some arm settings are left out.</p>
+				<p class="note-small">Run A (missions 4 + 5), saved Dec 21. The drawing shows the planned moves, sped up. Some arm settings are left out.<br/><b>drive(866, 60)</b> = 866 mm at 60% of 480 mm/s = 288 mm/s · <b>turn(14)</b> = 14° right · <b>turn(-12)</b> = 12° left</p>
 				<p class="line wide one">The hard code lives in one file, so all of us can write runs.</p>
 			</div>
 		</section>
@@ -605,7 +616,7 @@ finish()</pre>
 				<p class="kicker">7 · Testing</p>
 				<h2 class="t">The data found the problem</h2>
 				<div class="visual">
-					<svg viewBox="0 0 1000 340" role="img" class="svgtext" aria-label="Bar chart: how far our turns missed on average each practice day. November 14: 2.0 degrees. After the fix, December 5: 0.9, December 6: 0.5, December 11: 1.0, December 12: 1.1, December 13: 1.1. December 19: 5.5, when Run B's last turn stopped short.">
+					<svg viewBox="0 0 1000 366" role="img" class="svgtext" aria-label="Bar chart: how far our turns missed on average each practice day. November 14: 2.0 degrees. After the fix, December 5: 0.9, December 6: 0.5, December 11: 1.0, December 12: 1.1, December 13: 1.1. December 19: 5.5, when Run B's last turn stopped short.">
 						<g text-anchor="middle" fill="#0b1220">
 							<rect x="30" y="239" width="60" height="51" rx="5" fill="#8b9bb0"/><text x="60" y="318" font-size="19">Oct 27</text>
 							<rect x="109" y="248" width="60" height="42" rx="5" fill="#8b9bb0"/><text x="139" y="318" font-size="19">Oct 28</text>
@@ -620,13 +631,15 @@ finish()</pre>
 							<rect x="820" y="242" width="60" height="48" rx="5" fill="#073e77"/><text x="850" y="318" font-size="19">Dec 13</text>
 							<rect x="899" y="59" width="60" height="231" rx="5" fill="#c46a00"/><text x="929" y="318" font-size="19">Dec 19</text>
 						</g>
+						<g text-anchor="middle" font-size="16" fill="#4a5a6e"><text x="60" y="340">n = 36</text><text x="139" y="340">n = 4</text><text x="218" y="340">n = 117</text><text x="297" y="340">n = 73</text><text x="376" y="340">n = 153</text><text x="455" y="340">n = 133</text><text x="534" y="340">n = 98</text><text x="613" y="340">n = 8</text><text x="692" y="340">n = 131</text><text x="771" y="340">n = 416</text><text x="850" y="340">n = 97</text><text x="929" y="340">n = 76</text></g>
+						<text x="24" y="24" font-size="19" font-weight="700" fill="#0b1220">Average turn miss (degrees)</text>
 						<line x1="20" y1="290" x2="980" y2="290" stroke="#0b1220" stroke-width="3"/>
 						<line x1="20" y1="248" x2="980" y2="248" stroke="#1d7a34" stroke-width="3" stroke-dasharray="10 7"/><text x="24" y="190" font-size="18" font-weight="700" fill="#1d7a34">Dashed line = 1° off</text>
 						<line x1="494" y1="50" x2="494" y2="290" stroke="#0b1220" stroke-width="3"/><rect x="490" y="22" width="230" height="38" rx="8" fill="#fece00"/><text x="605" y="49" font-size="23" font-weight="800" text-anchor="middle" fill="#0b1220">The fix: extra push</text>
 						<g text-anchor="middle" fill="#0b1220"><text x="60" y="229" font-size="22" font-weight="800" stroke="#f6f1e6" stroke-width="7" paint-order="stroke">1.2°</text><text x="139" y="238" font-size="22" font-weight="800" stroke="#f6f1e6" stroke-width="7" paint-order="stroke">1.0°</text><text x="218" y="229" font-size="22" font-weight="800" stroke="#f6f1e6" stroke-width="7" paint-order="stroke">1.2°</text><text x="297" y="229" font-size="22" font-weight="800" stroke="#f6f1e6" stroke-width="7" paint-order="stroke">1.2°</text><text x="376" y="124" font-size="22" font-weight="800" stroke="#f6f1e6" stroke-width="7" paint-order="stroke">3.7°</text><text x="455" y="198" font-size="22" font-weight="800" stroke="#f6f1e6" stroke-width="7" paint-order="stroke">2.0°</text><text x="534" y="243" font-size="22" font-weight="800" stroke="#f6f1e6" stroke-width="7" paint-order="stroke">0.9°</text><text x="613" y="260" font-size="22" font-weight="800" stroke="#f6f1e6" stroke-width="7" paint-order="stroke">0.5°</text><text x="692" y="240" font-size="22" font-weight="800" stroke="#f6f1e6" stroke-width="7" paint-order="stroke">1.0°</text><text x="771" y="233" font-size="22" font-weight="800" stroke="#f6f1e6" stroke-width="7" paint-order="stroke">1.1°</text><text x="850" y="232" font-size="22" font-weight="800" stroke="#f6f1e6" stroke-width="7" paint-order="stroke">1.1°</text><text x="929" y="49" font-size="22" font-weight="800" stroke="#f6f1e6" stroke-width="7" paint-order="stroke">5.5°</text></g>
 					</svg>
 				</div>
-				<p class="credit">How far our turns missed each practice day, on average.</p>
+				<p class="credit">Planned turn compared with the gyro, turns of 10° or more. n = turns measured that day. Days had different turns. Dec 19: average 5.5°, but the middle turn missed by 1.4°.</p>
 				<p class="line wide" style="margin-top:8px;">Nov 14: our turns missed by about 2°. So we gave the wheels a little extra push when they speed up. Next to fix: Run B’s big turn on Dec 19 stopped short.</p>
 			</div>
 		</section>
@@ -668,6 +681,31 @@ finish()</pre>
 				</ul>
 			</div>
 		</section>
+
+		<!-- ============ BACKUP SLIDES for judges' questions. Not in the count. Press B, or use the Backup button. ============ -->
+		<section class="slide backup" data-part="Control loop">
+			<div class="inner">
+				<h2 class="t">Backup: the control loop</h2>
+				<div class="visual scroll"><svg viewBox="0 0 1000 520" role="img" aria-label="Control loop for driving straight. The speed plan gives a planned speed, with a small feed-forward push, plus 6 times the distance error. The target heading minus the gyro heading gives a heading error. P is 15 times that error and D is 0.1 times the turning speed. The fix is added to the left wheel and taken away from the right wheel. D is taken away, so it calms the turn. Wheel sensors and the gyro measure what happened and the loop repeats." class="dia "><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#073e77"/></marker></defs><text x="20" y="34" text-anchor="start" font-size="13" font-weight="700" fill="#073e77">DISTANCE: how far, how fast</text><text x="20" y="266" text-anchor="start" font-size="13" font-weight="700" fill="#073e77">HEADING: which way we point</text><rect x="20" y="50" width="170" height="80" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="105.0" y="86" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">Speed plan</text><text x="105.0" y="105" text-anchor="middle" font-size="13.5" fill="#4a5a6e">speed up · cruise · slow</text><rect x="250" y="50" width="175" height="80" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="337.5" y="86" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">Feed-forward</text><text x="337.5" y="105" text-anchor="middle" font-size="13.5" fill="#4a5a6e">speed + 0.01 s × accel.</text><path d="M190 90H248" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M425 90H484" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><rect x="250" y="160" width="175" height="62" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="337.5" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">P: 6 × error</text><text x="337.5" y="206" text-anchor="middle" font-size="13.5" fill="#4a5a6e">distance error, mm</text><path d="M105 130V182H248" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M425 180H500V106" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><circle cx="500" cy="90" r="14" fill="#fece00" stroke="#073e77" stroke-width="1.6"/><text x="500" y="96" text-anchor="middle" font-size="18" font-weight="700" fill="#0b1220">+</text><rect x="545" y="50" width="135" height="80" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="612.5" y="86" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">× 2.08</text><text x="612.5" y="105" text-anchor="middle" font-size="13.5" fill="#4a5a6e">mm → wheel °</text><path d="M514 90H543" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M680 90H744" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><rect x="20" y="290" width="170" height="80" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="105.0" y="326" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">Target heading</text><text x="105.0" y="345" text-anchor="middle" font-size="13.5" fill="#4a5a6e">for example 0°</text><rect x="250" y="282" width="175" height="54" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="337.5" y="305" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">P: 15 × error</text><text x="337.5" y="324" text-anchor="middle" font-size="13.5" fill="#4a5a6e">heading error, °</text><rect x="250" y="350" width="175" height="54" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="337.5" y="373" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">D: 0.1 × speed</text><text x="337.5" y="392" text-anchor="middle" font-size="13.5" fill="#4a5a6e">turning speed, °/s</text><path d="M190 306H248" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M425 309H500V314" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M425 377H500V346" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><text x="512" y="366" text-anchor="start" font-size="20" font-weight="700" fill="#0b1220">−</text><text x="512" y="310" text-anchor="start" font-size="18" font-weight="700" fill="#0b1220">+</text><circle cx="500" cy="330" r="14" fill="#fece00" stroke="#073e77" stroke-width="1.6"/><text x="500" y="336" text-anchor="middle" font-size="18" font-weight="700" fill="#0b1220">Σ</text><rect x="545" y="290" width="135" height="80" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="612.5" y="326" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">× 2.5</text><text x="612.5" y="345" text-anchor="middle" font-size="13.5" fill="#4a5a6e">robot ° → wheel °</text><path d="M514 330H543" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M680 330H744" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><circle cx="720" cy="90" r="4" fill="#073e77"/><circle cx="700" cy="330" r="4" fill="#073e77"/><path d="M720 90V280H760V314" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M700 330V150H760V106" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><circle cx="760" cy="90" r="14" fill="#fece00" stroke="#073e77" stroke-width="1.6"/><text x="760" y="96" text-anchor="middle" font-size="18" font-weight="700" fill="#0b1220">+</text><circle cx="760" cy="330" r="14" fill="#fece00" stroke="#073e77" stroke-width="1.6"/><text x="760" y="336" text-anchor="middle" font-size="18" font-weight="700" fill="#0b1220">−</text><rect x="820" y="50" width="150" height="80" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="895.0" y="86" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">Left motor</text><text x="895.0" y="105" text-anchor="middle" font-size="13.5" fill="#4a5a6e">port A</text><rect x="820" y="290" width="150" height="80" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="895.0" y="326" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">Right motor</text><text x="895.0" y="345" text-anchor="middle" font-size="13.5" fill="#4a5a6e">port E</text><path d="M774 90H818" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M774 330H818" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><rect x="250" y="440" width="175" height="56" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="337.5" y="464" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">Gyro</text><text x="337.5" y="483" text-anchor="middle" font-size="13.5" fill="#4a5a6e">measured heading</text><rect x="545" y="440" width="180" height="56" rx="3" fill="#fff" stroke="#073e77" stroke-width="1.6"/><text x="635.0" y="464" text-anchor="middle" font-size="16" font-weight="700" fill="#0b1220">Wheel sensors</text><text x="635.0" y="483" text-anchor="middle" font-size="13.5" fill="#4a5a6e">measured distance</text><path d="M970 90H985V330M970 330H985V468" fill="none" stroke="#073e77" stroke-width="1.8"/><path d="M985 468H727" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M985 468V510H337V498" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><text x="860" y="460" text-anchor="middle" font-size="13.5" font-weight="400" fill="#4a5a6e">the robot moves</text><path d="M545 468H458V208H427" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M337 440V406" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/><path d="M250 468H222V322H248" fill="none" stroke="#073e77" stroke-width="1.8" marker-end="url(#ah)"/></svg></div>
+				<p class="note-small">Real settings from our code. It checks up to 200 times a second. Turns use a similar loop with P = 8.</p>
+			</div>
+		</section>
+
+		<section class="slide backup" data-part="Gear math">
+			<div class="inner">
+				<h2 class="t">Backup: gear math</h2>
+				<div class="visual gears"><svg viewBox="0 0 420 300" role="img" aria-label="Left arm: motor gear 20 teeth, then 12 and 12 teeth on one axle, then arm gear 12 teeth. The arm turns 1.67 times faster than the motor." class="dia "><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#073e77"/></marker></defs><text x="14" y="24" text-anchor="start" font-size="13" font-weight="700" fill="#073e77">LEFT ARM</text><path d="M152.8 107.0L160.9 108.9L160.9 115.1L152.8 117.0L151.5 125.1L158.7 129.4L156.7 135.3L148.4 134.6L144.7 141.9L150.2 148.2L146.5 153.3L138.8 150.0L133.0 155.8L136.3 163.5L131.2 167.2L124.9 161.7L117.6 165.4L118.3 173.7L112.4 175.7L108.1 168.5L100.0 169.8L98.1 177.9L91.9 177.9L90.0 169.8L81.9 168.5L77.6 175.7L71.7 173.7L72.4 165.4L65.1 161.7L58.8 167.2L53.7 163.5L57.0 155.8L51.2 150.0L43.5 153.3L39.8 148.2L45.3 141.9L41.6 134.6L33.3 135.3L31.3 129.4L38.5 125.1L37.2 117.0L29.1 115.1L29.1 108.9L37.2 107.0L38.5 98.9L31.3 94.6L33.3 88.7L41.6 89.4L45.3 82.1L39.8 75.8L43.5 70.7L51.2 74.0L57.0 68.2L53.7 60.5L58.8 56.8L65.1 62.3L72.4 58.6L71.7 50.3L77.6 48.3L81.9 55.5L90.0 54.2L91.9 46.1L98.1 46.1L100.0 54.2L108.1 55.5L112.4 48.3L118.3 50.3L117.6 58.6L124.9 62.3L131.2 56.8L136.3 60.5L133.0 68.2L138.8 74.0L146.5 70.7L150.2 75.8L144.7 82.1L148.4 89.4L156.7 88.7L158.7 94.6L151.5 98.9Z" fill="#cfdcea" stroke="#0b1220" stroke-width="1.5"/><circle cx="95" cy="112" r="5" fill="#0b1220"/><path d="M227.1 107.2L235.3 108.8L235.3 115.2L227.1 116.8L225.0 124.3L231.4 129.7L228.2 135.3L220.3 132.6L214.8 138.1L217.5 146.0L211.9 149.2L206.5 142.8L199.0 144.9L197.4 153.1L191.0 153.1L189.4 144.9L181.9 142.8L176.5 149.2L170.9 146.0L173.6 138.1L168.1 132.6L160.2 135.3L157.0 129.7L163.4 124.3L161.3 116.8L153.1 115.2L153.1 108.8L161.3 107.2L163.4 99.7L157.0 94.3L160.2 88.7L168.1 91.4L173.6 85.9L170.9 78.0L176.5 74.8L181.9 81.2L189.4 79.1L191.0 70.9L197.4 70.9L199.0 79.1L206.5 81.2L211.9 74.8L217.5 78.0L214.8 85.9L220.3 91.4L228.2 88.7L231.4 94.3L225.0 99.7Z" fill="#fff" stroke="#0b1220" stroke-width="1.5"/><circle cx="194.2" cy="112" r="5" fill="#0b1220"/><circle cx="194.2" cy="112" r="17" fill="#fece00" stroke="#0b1220" stroke-width="1.5"/><circle cx="194.2" cy="112" r="5" fill="#0b1220"/><path d="M301.5 107.2L309.7 108.8L309.7 115.2L301.5 116.8L299.4 124.3L305.8 129.7L302.6 135.3L294.7 132.6L289.2 138.1L291.9 146.0L286.3 149.2L280.9 142.8L273.4 144.9L271.8 153.1L265.4 153.1L263.8 144.9L256.3 142.8L250.9 149.2L245.3 146.0L248.0 138.1L242.5 132.6L234.6 135.3L231.4 129.7L237.8 124.3L235.7 116.8L227.5 115.2L227.5 108.8L235.7 107.2L237.8 99.7L231.4 94.3L234.6 88.7L242.5 91.4L248.0 85.9L245.3 78.0L250.9 74.8L256.3 81.2L263.8 79.1L265.4 70.9L271.8 70.9L273.4 79.1L280.9 81.2L286.3 74.8L291.9 78.0L289.2 85.9L294.7 91.4L302.6 88.7L305.8 94.3L299.4 99.7Z" fill="#cfdcea" stroke="#0b1220" stroke-width="1.5"/><circle cx="268.6" cy="112" r="5" fill="#0b1220"/><text x="95" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#0b1220">20T</text><text x="95" y="224" text-anchor="middle" font-size="13" font-weight="400" fill="#4a5a6e">motor</text><text x="194.2" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#0b1220">12T + 12T</text><text x="194.2" y="224" text-anchor="middle" font-size="13" font-weight="400" fill="#4a5a6e">one axle</text><text x="268.6" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#0b1220">12T</text><text x="268.6" y="224" text-anchor="middle" font-size="13" font-weight="400" fill="#4a5a6e">arm</text><text x="14" y="258" text-anchor="start" font-size="15.5" font-weight="700" fill="#0b1220">(12 ÷ 20) × (12 ÷ 12) = 0.6 motor ° per arm °</text><text x="14" y="282" text-anchor="start" font-size="14" font-weight="400" fill="#4a5a6e">The arm turns 1.67 times faster than the motor.</text></svg><svg viewBox="0 0 420 300" role="img" aria-label="Right arm: motor gear 12 teeth, then 20 and 12 teeth on one axle, then arm gear 12 teeth. The arm turns slower, so it can push harder." class="dia "><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#073e77"/></marker></defs><text x="14" y="24" text-anchor="start" font-size="13" font-weight="700" fill="#073e77">RIGHT ARM</text><path d="M127.9 107.2L136.1 108.8L136.1 115.2L127.9 116.8L125.8 124.3L132.2 129.7L129.0 135.3L121.1 132.6L115.6 138.1L118.3 146.0L112.7 149.2L107.3 142.8L99.8 144.9L98.2 153.1L91.8 153.1L90.2 144.9L82.7 142.8L77.3 149.2L71.7 146.0L74.4 138.1L68.9 132.6L61.0 135.3L57.8 129.7L64.2 124.3L62.1 116.8L53.9 115.2L53.9 108.8L62.1 107.2L64.2 99.7L57.8 94.3L61.0 88.7L68.9 91.4L74.4 85.9L71.7 78.0L77.3 74.8L82.7 81.2L90.2 79.1L91.8 70.9L98.2 70.9L99.8 79.1L107.3 81.2L112.7 74.8L118.3 78.0L115.6 85.9L121.1 91.4L129.0 88.7L132.2 94.3L125.8 99.7Z" fill="#cfdcea" stroke="#0b1220" stroke-width="1.5"/><circle cx="95" cy="112" r="5" fill="#0b1220"/><path d="M252.0 107.0L260.1 108.9L260.1 115.1L252.0 117.0L250.7 125.1L257.9 129.4L255.9 135.3L247.6 134.6L243.9 141.9L249.4 148.2L245.7 153.3L238.0 150.0L232.2 155.8L235.5 163.5L230.4 167.2L224.1 161.7L216.8 165.4L217.5 173.7L211.6 175.7L207.3 168.5L199.2 169.8L197.3 177.9L191.1 177.9L189.2 169.8L181.1 168.5L176.8 175.7L170.9 173.7L171.6 165.4L164.3 161.7L158.0 167.2L152.9 163.5L156.2 155.8L150.4 150.0L142.7 153.3L139.0 148.2L144.5 141.9L140.8 134.6L132.5 135.3L130.5 129.4L137.7 125.1L136.4 117.0L128.3 115.1L128.3 108.9L136.4 107.0L137.7 98.9L130.5 94.6L132.5 88.7L140.8 89.4L144.5 82.1L139.0 75.8L142.7 70.7L150.4 74.0L156.2 68.2L152.9 60.5L158.0 56.8L164.3 62.3L171.6 58.6L170.9 50.3L176.8 48.3L181.1 55.5L189.2 54.2L191.1 46.1L197.3 46.1L199.2 54.2L207.3 55.5L211.6 48.3L217.5 50.3L216.8 58.6L224.1 62.3L230.4 56.8L235.5 60.5L232.2 68.2L238.0 74.0L245.7 70.7L249.4 75.8L243.9 82.1L247.6 89.4L255.9 88.7L257.9 94.6L250.7 98.9Z" fill="#fff" stroke="#0b1220" stroke-width="1.5"/><circle cx="194.2" cy="112" r="5" fill="#0b1220"/><path d="M227.1 107.2L235.3 108.8L235.3 115.2L227.1 116.8L225.0 124.3L231.4 129.7L228.2 135.3L220.3 132.6L214.8 138.1L217.5 146.0L211.9 149.2L206.5 142.8L199.0 144.9L197.4 153.1L191.0 153.1L189.4 144.9L181.9 142.8L176.5 149.2L170.9 146.0L173.6 138.1L168.1 132.6L160.2 135.3L157.0 129.7L163.4 124.3L161.3 116.8L153.1 115.2L153.1 108.8L161.3 107.2L163.4 99.7L157.0 94.3L160.2 88.7L168.1 91.4L173.6 85.9L170.9 78.0L176.5 74.8L181.9 81.2L189.4 79.1L191.0 70.9L197.4 70.9L199.0 79.1L206.5 81.2L211.9 74.8L217.5 78.0L214.8 85.9L220.3 91.4L228.2 88.7L231.4 94.3L225.0 99.7Z" fill="#fece00" stroke="#0b1220" stroke-width="1.5"/><circle cx="194.2" cy="112" r="5" fill="#0b1220"/><path d="M301.5 107.2L309.7 108.8L309.7 115.2L301.5 116.8L299.4 124.3L305.8 129.7L302.6 135.3L294.7 132.6L289.2 138.1L291.9 146.0L286.3 149.2L280.9 142.8L273.4 144.9L271.8 153.1L265.4 153.1L263.8 144.9L256.3 142.8L250.9 149.2L245.3 146.0L248.0 138.1L242.5 132.6L234.6 135.3L231.4 129.7L237.8 124.3L235.7 116.8L227.5 115.2L227.5 108.8L235.7 107.2L237.8 99.7L231.4 94.3L234.6 88.7L242.5 91.4L248.0 85.9L245.3 78.0L250.9 74.8L256.3 81.2L263.8 79.1L265.4 70.9L271.8 70.9L273.4 79.1L280.9 81.2L286.3 74.8L291.9 78.0L289.2 85.9L294.7 91.4L302.6 88.7L305.8 94.3L299.4 99.7Z" fill="#cfdcea" stroke="#0b1220" stroke-width="1.5"/><circle cx="268.6" cy="112" r="5" fill="#0b1220"/><text x="95" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#0b1220">12T</text><text x="95" y="224" text-anchor="middle" font-size="13" font-weight="400" fill="#4a5a6e">motor</text><text x="194.2" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#0b1220">20T + 12T</text><text x="194.2" y="224" text-anchor="middle" font-size="13" font-weight="400" fill="#4a5a6e">one axle</text><text x="268.6" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#0b1220">12T</text><text x="268.6" y="224" text-anchor="middle" font-size="13" font-weight="400" fill="#4a5a6e">arm</text><text x="14" y="258" text-anchor="start" font-size="15.5" font-weight="700" fill="#0b1220">(20 ÷ 12) × (12 ÷ 12) = 1.67 motor ° per arm °</text><text x="14" y="282" text-anchor="start" font-size="14" font-weight="400" fill="#4a5a6e">The arm turns slower, so it can push harder.</text></svg></div>
+				<p class="line wide one">left_arm(132): 132 × 0.6 = <b>79.2</b> motor degrees<br/>right_arm(-90): −90 × 1.67 = <b>−150</b> motor degrees</p>
+			</div>
+		</section>
+
+		<section class="slide backup" data-part="Run log">
+			<div class="inner">
+				<h2 class="t">Backup: one real run log</h2>
+				<table class="log"><thead><tr><th>Command</th><th>Planned</th><th>Measured</th><th>Missed by</th></tr></thead><tbody><tr><td>drive(860, 60)</td><td>860 mm</td><td>857.9 mm</td><td>−2.1 mm</td></tr><tr><td>turn(12)</td><td>12°</td><td>12.8°</td><td>+0.8°</td></tr><tr><td>left_arm(39)</td><td>39°</td><td>35.0°</td><td>−4.0°</td></tr><tr><td>drive(50, 40)</td><td>50 mm</td><td>49.4 mm</td><td>−0.6 mm</td></tr><tr><td>turn(-12)</td><td>−12°</td><td>−11.5°</td><td>+0.5°</td></tr><tr><td>drive(-194, 30)</td><td>−194 mm</td><td>−194.4 mm</td><td>−0.4 mm</td></tr><tr><td>turn(-48)</td><td>−48°</td><td>−48.9°</td><td>−0.9°</td></tr><tr class=bad><td>right_arm(-90)</td><td>−90°</td><td>−61.2°</td><td>+28.8° stuck</td></tr></tbody></table>
+				<p class="note-small">Run A, December 13, 10:15 AM: 8 of its 16 moves. Measured by the robot’s own motors and gyro. The code has changed since.</p>
+			</div>
+		</section>
 	</main>
 
 	<nav class="controls" aria-label="Slide controls">
@@ -677,6 +715,7 @@ finish()</pre>
 		</div>
 		<div class="where" aria-live="polite"><b class="count">1 / 1</b> <span class="part hide-sm"></span></div>
 		<div class="group">
+			<button type="button" class="ghost" data-go="backup" aria-label="Backup slides for questions">Backup</button>
 			<button type="button" class="ghost hide-sm" data-go="print" aria-label="Print the slides">Print</button>
 			<button type="button" class="ghost hide-sm" data-go="full" aria-label="Full screen">Full screen</button>
 			<button type="button" data-go="next" aria-label="Next slide">Next →</button>
@@ -693,7 +732,8 @@ finish()</pre>
 	(function () {
 		/* Slide deck. Add ?all to the address to see every slide on one page. */
 		if (/[?&]all\b/.test(location.search)) return;
-		var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+		var slides = Array.prototype.slice.call(document.querySelectorAll(".slide")), last = 0;
+		var total = slides.filter(function (s) { return !s.classList.contains("backup"); }).length; /* backup slides come after these and are not counted */
 		var count = document.querySelector(".controls .count");
 		var part = document.querySelector(".controls .part");
 		var bar = document.querySelector(".progress");
@@ -701,16 +741,22 @@ finish()</pre>
 		document.body.classList.add("deck-on");
 
 		function show(n, fromHash) {
-			i = Math.max(0, Math.min(slides.length - 1, n));
+			var extra = n >= total; i = Math.max(0, Math.min(slides.length - 1, n));
+			if (!extra) last = i;
 			slides.forEach(function (s, k) { s.classList.toggle("active", k === i); s.setAttribute("aria-hidden", k === i ? "false" : "true"); });
 			slides[i].scrollTop = 0;
-			count.textContent = (i + 1) + " / " + slides.length;
+			count.textContent = extra ? "Backup " + (i - total + 1) + " / " + (slides.length - total) : (i + 1) + " / " + total;
+			document.querySelector("[data-go=backup]").textContent = extra ? "Back to talk" : "Backup";
 			part.textContent = "· " + (slides[i].getAttribute("data-part") || "");
-			bar.style.width = (100 * (i + 1) / slides.length) + "%";
-			if (!fromHash) history.replaceState(null, "", "#" + (i + 1));
+			bar.style.width = Math.min(100, 100 * (i + 1) / total) + "%";
+			if (!fromHash) history.replaceState(null, "", "#" + (extra ? "b" + (i - total + 1) : i + 1));
 		}
+		/* Next and Back stay inside the talk, or inside the backup slides. */
+		function step(d) { var n = i + d; if (i < total) show(Math.min(total - 1, n)); else if (n < total) show(last); else show(n); }
+		function backup() { show(i < total ? total : last); }
 		function fromHash() {
-			var n = parseInt(location.hash.slice(1), 10);
+			var b = /^#b(\d)$/.exec(location.hash); if (b) return show(total + +b[1] - 1, true);
+			var n = parseInt(location.hash.slice(1), 10); if (n > total) n = total;
 			show(isNaN(n) ? 0 : n - 1, true);
 		}
 		function full() {
@@ -721,23 +767,24 @@ finish()</pre>
 		document.addEventListener("keydown", function (e) {
 			if (e.altKey || e.ctrlKey || e.metaKey) return;
 			var k = e.key;
-			if (k === "ArrowRight" || k === "ArrowDown" || k === "PageDown" || (k === " " && !e.shiftKey) || k === "Enter") { e.preventDefault(); show(i + 1); }
-			else if (k === "ArrowLeft" || k === "ArrowUp" || k === "PageUp" || (k === " " && e.shiftKey) || k === "Backspace") { e.preventDefault(); show(i - 1); }
+			if (k === "ArrowRight" || k === "ArrowDown" || k === "PageDown" || (k === " " && !e.shiftKey) || k === "Enter") { e.preventDefault(); step(1); }
+			else if (k === "ArrowLeft" || k === "ArrowUp" || k === "PageUp" || (k === " " && e.shiftKey) || k === "Backspace") { e.preventDefault(); step(-1); }
 			else if (k === "Home") { e.preventDefault(); show(0); }
-			else if (k === "End") { e.preventDefault(); show(slides.length - 1); }
+			else if (k === "End") { e.preventDefault(); show(total - 1); }
+			else if (k === "b" || k === "B") { backup(); }
 			else if (k === "f" || k === "F") { full(); }
 		});
 		document.querySelector(".controls").addEventListener("click", function (e) {
 			var b = e.target.closest("[data-go]");
 			if (!b) return;
 			var g = b.getAttribute("data-go");
-			if (g === "next") show(i + 1); else if (g === "prev") show(i - 1); else if (g === "print") window.print(); else full();
+			if (g === "next") step(1); else if (g === "prev") step(-1); else if (g === "backup") backup(); else if (g === "print") window.print(); else full();
 		});
 		/* A click on a slide moves forward (on a laptop). Links still work. */
 		document.getElementById("deck").addEventListener("click", function (e) {
 			if (e.target.closest("a, button")) return;
 			if (window.matchMedia("(max-width: 860px)").matches) return;
-			show(i + 1);
+			step(1);
 		});
 		/* Swipe left or right on a phone or tablet. */
 		var x0 = null, y0 = null;
@@ -745,7 +792,7 @@ finish()</pre>
 		document.addEventListener("touchend", function (e) {
 			if (x0 === null) return;
 			var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
-			if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) show(i + (dx < 0 ? 1 : -1));
+			if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
 			x0 = null;
 		});
 		/* Printing shows finished pictures: turn on anything that waits for its slide to open. */
