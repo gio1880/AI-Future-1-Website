@@ -219,6 +219,12 @@
 			.slide > .inner{ max-width:none; }
 			.visual svg, .visual svg[class]{ max-height:460px !important; } .visual img{ width:auto; max-height:500px; }
 		}
+		/* Photos of our team, next to the words. */
+		.withpic{ display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:clamp(16px,2.6vw,40px); align-items:center; max-width:1240px; margin:0 auto; } .withpic .shot{ display:block; width:100%; height:clamp(220px,50vh,520px); object-fit:cover; object-position:50% 35%; border-radius:14px; }
+		.shot.end{ display:block; margin:18px auto 0; width:auto; max-width:100%; height:clamp(180px,42vh,440px); object-fit:cover; border-radius:14px; }
+		.shotcap{ font-size:clamp(14px,1.3vw,18px); color:var(--soft); margin:8px 0 0; }
+		@media screen and (max-width:860px){ .withpic{ grid-template-columns:1fr; } .withpic .shot{ height:30vh; } .shot.end{ height:30vh; } }
+		@media print{ .withpic .shot{ height:470px; } .shot.end{ height:400px; } .shotcap{ font-size:18px; } }
 	</style>
 </head>
 <body>
@@ -875,6 +881,8 @@
 				<div class="logo" aria-hidden="true"></div>
 				<p class="big">Thank you!</p>
 				<p class="line wide" style="margin-top:16px;">Do you have any questions?</p>
+				<img class="shot end" width="1400" height="990" src="img/people/team-aroc.webp" alt="Our team in AI Future shirts at our booth, holding robots we built." />
+				<p class="shotcap">Our team at AROC, June 2026</p>
 				<p class="team">AI Future 1 · Team 65773 · Queens · aifuture1.org</p>
 			</div>
 		</section>
